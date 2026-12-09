@@ -23,12 +23,18 @@ public sealed record AcademicDto(
     LevelRef? Level,
     GroupRef? Group,
     BatchRef? Batch,
+    InstitutionRefDto? Institution,
+    IReadOnlyList<OptionalSubjectDto> OptionalSubjects,
     string? InstitutionName,
     string? SscRoll,
     string? SscRegNo,
     string? SscBoard,
     int? SscPassingYear,
     DateTime? CompletedAt);
+
+/// <summary>An institution picked from the catalogue list (id is its public id, in_…).</summary>
+public sealed record InstitutionRefDto(string Id, string NameBn, string NameEn);
+public sealed record OptionalSubjectDto(string Code, string NameBn, string NameEn);
 
 public sealed record UpdateProfileRequest(string Name, DateOnly? DateOfBirth, string? Gender, string? Address);
 public sealed record SetPhotoRequest(string FileId);
@@ -42,7 +48,11 @@ public sealed record UpdateAcademicRequest(
     string? SscRoll,
     string? SscRegNo,
     string? SscBoard,
-    int? SscPassingYear);
+    int? SscPassingYear,
+    /// <summary>Optional (4th) subject codes; must be optional subjects of the batch. Null or empty = none.</summary>
+    IReadOnlyList<string>? OptionalSubjectCodes = null,
+    /// <summary>Institution picked from GET /institutions (in_…); null = only the typed name.</summary>
+    string? InstitutionId = null);
 
 public sealed record SettingsDto(
     string Language,
@@ -83,7 +93,16 @@ public sealed class UpdateAcademicRequestValidator : AbstractValidator<UpdateAca
         RuleFor(x => x.SscRegNo).MaximumLength(20).Matches("^[0-9]*$").WithMessage("Registration number has digits only.");
         RuleFor(x => x.SscBoard).MaximumLength(50);
         RuleFor(x => x.SscPassingYear).InclusiveBetween(1990, 2100).When(x => x.SscPassingYear is not null);
+        RuleFor(x => x.OptionalSubjectCodes!.Count).LessThanOrEqualTo(MaxOptionalSubjects)
+            .OverridePropertyName(nameof(UpdateAcademicRequest.OptionalSubjectCodes))
+            .When(x => x.OptionalSubjectCodes is not null)
+            .WithMessage("Choose at most one optional (4th) subject.");
+        RuleForEach(x => x.OptionalSubjectCodes).NotEmpty().MaximumLength(20);
+        RuleFor(x => x.InstitutionId).MaximumLength(12);
     }
+
+    /// <summary>HSC and SSC have one 4th subject (mockup 03: "ঐচ্ছিক বিষয় (৪র্থ বিষয়)").</summary>
+    public const int MaxOptionalSubjects = 1;
 }
 
 public sealed class SettingsDtoValidator : AbstractValidator<SettingsDto>

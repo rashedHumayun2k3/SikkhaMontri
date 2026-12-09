@@ -34,4 +34,36 @@ internal sealed class CatalogueApi(CatalogueDbContext db) : ICatalogueApi
             .Select(b => new BatchRef(b.PublicId, b.NameBn, b.NameEn, b.ExamYear, b.Kind)).FirstOrDefaultAsync(ct);
         return new AcademicDescription(level, group, batch);
     }
+
+    public async Task<IReadOnlyList<SubjectInfo>?> ResolveOptionalSubjectsAsync(long batchId, long? groupId,
+        IReadOnlyCollection<string> codes, CancellationToken ct = default)
+    {
+        if (codes.Count == 0) return [];
+        var found = await db.BatchSubjects.AsNoTracking()
+            .Where(x => x.BatchId == batchId && x.IsOptional && (x.GroupId == null || x.GroupId == groupId) && codes.Contains(x.Subject!.Code))
+            .Where(x => x.Subject!.IsActive)
+            .OrderBy(x => x.SortOrder)
+            .Select(x => new SubjectInfo(x.SubjectId, x.Subject!.Code, x.Subject.NameBn, x.Subject.NameEn))
+            .ToListAsync(ct);
+        var distinct = found.DistinctBy(s => s.Id).ToList();
+        return distinct.Count == codes.Distinct().Count() ? distinct : null;
+    }
+
+    public async Task<IReadOnlyList<SubjectInfo>> DescribeSubjectsAsync(IReadOnlyCollection<long> subjectIds, CancellationToken ct = default)
+    {
+        if (subjectIds.Count == 0) return [];
+        return await db.Subjects.IgnoreQueryFilters().AsNoTracking()
+            .Where(s => subjectIds.Contains(s.Id))
+            .OrderBy(s => s.SortOrder)
+            .Select(s => new SubjectInfo(s.Id, s.Code, s.NameBn, s.NameEn))
+            .ToListAsync(ct);
+    }
+
+    public Task<InstitutionInfo?> ResolveInstitutionAsync(string publicId, CancellationToken ct = default) =>
+        db.Institutions.AsNoTracking().Where(i => i.PublicId == publicId)
+            .Select(i => new InstitutionInfo(i.Id, i.PublicId, i.NameBn, i.NameEn)).FirstOrDefaultAsync(ct);
+
+    public Task<InstitutionInfo?> DescribeInstitutionAsync(long institutionId, CancellationToken ct = default) =>
+        db.Institutions.IgnoreQueryFilters().AsNoTracking().Where(i => i.Id == institutionId)
+            .Select(i => new InstitutionInfo(i.Id, i.PublicId, i.NameBn, i.NameEn)).FirstOrDefaultAsync(ct);
 }

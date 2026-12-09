@@ -339,6 +339,41 @@ namespace SikkhaMontri.Modules.Identity.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SikkhaMontri.Modules.Identity.Domain.UserOptionalSubject", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<long>("SubjectId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("subject_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.Property<long>("UserId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("user_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_user_optional_subjects");
+
+                    b.HasIndex("UserId", "SubjectId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_user_optional_subjects_user_id_subject_id");
+
+                    b.ToTable("user_optional_subjects", "identity");
+                });
+
             modelBuilder.Entity("SikkhaMontri.Modules.Identity.Domain.UserSession", b =>
                 {
                     b.Property<long>("Id")
@@ -518,6 +553,16 @@ namespace SikkhaMontri.Modules.Identity.Infrastructure.Migrations
                         .HasConstraintName("fk_user_auth_providers_users_user_id");
                 });
 
+            modelBuilder.Entity("SikkhaMontri.Modules.Identity.Domain.UserOptionalSubject", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Identity.Domain.User", null)
+                        .WithMany("OptionalSubjects")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_user_optional_subjects_users_user_id");
+                });
+
             modelBuilder.Entity("SikkhaMontri.Modules.Identity.Domain.UserSession", b =>
                 {
                     b.HasOne("SikkhaMontri.Modules.Identity.Domain.User", "User")
@@ -543,6 +588,8 @@ namespace SikkhaMontri.Modules.Identity.Infrastructure.Migrations
             modelBuilder.Entity("SikkhaMontri.Modules.Identity.Domain.User", b =>
                 {
                     b.Navigation("AcademicProfile");
+
+                    b.Navigation("OptionalSubjects");
 
                     b.Navigation("Settings");
                 });

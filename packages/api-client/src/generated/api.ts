@@ -4,6 +4,23 @@
  */
 
 export interface paths {
+    "/v1/institutions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Institutions: filter by type, admission category, admission target or text (q); cursor paged. */
+        get: operations["GetInstitutions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/catalog/levels": {
         parameters: {
             query?: never;
@@ -12,6 +29,56 @@ export interface paths {
             cookie?: never;
         };
         get: operations["GetCatalogLevels"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/catalog/subjects": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Subjects for a batch and (optionally) a group. */
+        get: operations["GetCatalogSubjects"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/catalog/subjects/{code}/tree": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Papers > chapters > topics of a subject. */
+        get: operations["GetCatalogSubjectTree"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/catalog/standards": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetCatalogStandards"];
         put?: never;
         post?: never;
         delete?: never;
@@ -172,6 +239,8 @@ export interface components {
             level: components["schemas"]["LevelRef"];
             group: components["schemas"]["GroupRef"];
             batch: components["schemas"]["BatchRef"];
+            institution: components["schemas"]["InstitutionRefDto"];
+            optionalSubjects: components["schemas"]["OptionalSubjectDto"][];
             institutionName: string | null;
             sscRoll: string | null;
             sscRegNo: string | null;
@@ -181,6 +250,12 @@ export interface components {
             /** Format: date-time */
             completedAt: string | null;
         } | null;
+        AdmissionUnitDto: {
+            id: string;
+            nameBn: string;
+            nameEn: string;
+            groupCode: string | null;
+        };
         ApiMeta: {
             nextCursor: string | null;
             /** Format: date-time */
@@ -188,6 +263,10 @@ export interface components {
         };
         ApiResponseOfAuthResponse: {
             data: components["schemas"]["AuthResponse"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfIReadOnlyListOfInstitutionDto: {
+            data: components["schemas"]["InstitutionDto"][] | null;
             meta: components["schemas"]["ApiMeta"];
         };
         ApiResponseOfLevelsResponse: {
@@ -208,6 +287,18 @@ export interface components {
         };
         ApiResponseOfSettingsDto: {
             data: components["schemas"]["SettingsDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfStandardsResponse: {
+            data: components["schemas"]["StandardsResponse"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfSubjectsResponse: {
+            data: components["schemas"]["SubjectsResponse"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfSubjectTreeResponse: {
+            data: components["schemas"]["SubjectTreeResponse"];
             meta: components["schemas"]["ApiMeta"];
         };
         ApiResponseOfTokenPairResponse: {
@@ -243,6 +334,18 @@ export interface components {
             examYear: number;
             kind: string;
         } | null;
+        ChapterNode: {
+            code: string;
+            /** Format: int32 */
+            chapterNo: number;
+            nameBn: string;
+            nameEn: string;
+            /** Format: int32 */
+            questionCount: number;
+            /** Format: int32 */
+            solvedCount: number;
+            topics: components["schemas"]["TopicNode"][];
+        };
         DeviceInfo: {
             platform: string | null;
             name: string | null;
@@ -258,6 +361,22 @@ export interface components {
         };
         GroupRef: {
             code: string;
+            nameBn: string;
+            nameEn: string;
+        } | null;
+        InstitutionDto: {
+            id: string;
+            type: string;
+            nameBn: string;
+            nameEn: string;
+            shortName: string | null;
+            district: string | null;
+            isAdmissionTarget: boolean;
+            admissionCategory: string | null;
+            units: components["schemas"]["AdmissionUnitDto"][];
+        };
+        InstitutionRefDto: {
+            id: string;
             nameBn: string;
             nameEn: string;
         } | null;
@@ -290,6 +409,19 @@ export interface components {
             onboardingCompleted: boolean;
             academic: components["schemas"]["AcademicDto"];
         } | null;
+        OptionalSubjectDto: {
+            code: string;
+            nameBn: string;
+            nameEn: string;
+        };
+        PaperNode: {
+            code: string;
+            /** Format: int32 */
+            paperNo: number;
+            nameBn: string;
+            nameEn: string;
+            chapters: components["schemas"]["ChapterNode"][];
+        };
         PhotoResponse: {
             avatarUrl: string | null;
         } | null;
@@ -336,12 +468,62 @@ export interface components {
             whatsappPhone: string | null;
             whatsappOptIn: boolean;
         };
+        StandardDto: {
+            code: string;
+            nameBn: string;
+            nameEn: string;
+        };
+        StandardsResponse: {
+            standards: components["schemas"]["StandardDto"][];
+        } | null;
+        SubjectDto: {
+            code: string;
+            nameBn: string;
+            nameEn: string;
+            glyph: string;
+            colour: string;
+            isOptional: boolean;
+            isAdmissionOnly: boolean;
+            /** Format: int32 */
+            paperCount: number;
+            /** Format: int32 */
+            chapterCount: number;
+            /** Format: int32 */
+            questionCount: number;
+            /** Format: int32 */
+            solvedCount: number;
+        };
+        SubjectRef: {
+            code: string;
+            nameBn: string;
+            nameEn: string;
+            glyph: string;
+            colour: string;
+        };
+        SubjectsResponse: {
+            batch: components["schemas"]["BatchDto"];
+            groupCode: string | null;
+            subjects: components["schemas"]["SubjectDto"][];
+        } | null;
+        SubjectTreeResponse: {
+            subject: components["schemas"]["SubjectRef"];
+            papers: components["schemas"]["PaperNode"][];
+        } | null;
         TokenPairResponse: {
             accessToken: string;
             refreshToken: string;
             /** Format: int32 */
             expiresIn: number;
         } | null;
+        TopicNode: {
+            id: string;
+            nameBn: string;
+            nameEn: string;
+            /** Format: int32 */
+            questionCount: number;
+            /** Format: int32 */
+            solvedCount: number;
+        };
         UpdateAcademicRequest: {
             levelCode: string;
             groupCode: string | null;
@@ -352,6 +534,10 @@ export interface components {
             sscBoard: string | null;
             /** Format: int32 */
             sscPassingYear: number | null;
+            /** @default null */
+            optionalSubjectCodes: string[] | null;
+            /** @default null */
+            institutionId: string | null;
         };
         UpdateProfileRequest: {
             name: string;
@@ -374,6 +560,42 @@ export interface components {
 }
 export type $defs = Record<string, never>;
 export interface operations {
+    GetInstitutions: {
+        parameters: {
+            query?: {
+                Type?: string;
+                Category?: string;
+                AdmissionTarget?: boolean;
+                Q?: string;
+                Limit?: number;
+                Cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfIReadOnlyListOfInstitutionDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
     GetCatalogLevels: {
         parameters: {
             query?: never;
@@ -390,6 +612,110 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["ApiResponseOfLevelsResponse"];
+                };
+            };
+            /** @description Not Modified */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    GetCatalogSubjects: {
+        parameters: {
+            query: {
+                batchId: string;
+                group?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfSubjectsResponse"];
+                };
+            };
+            /** @description Not Modified */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetCatalogSubjectTree: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfSubjectTreeResponse"];
+                };
+            };
+            /** @description Not Modified */
+            304: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetCatalogStandards: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfStandardsResponse"];
                 };
             };
             /** @description Not Modified */

@@ -5,6 +5,82 @@
     "version": "v1"
   },
   "paths": {
+    "/v1/institutions": {
+      "get": {
+        "tags": [
+          "Catalogue"
+        ],
+        "summary": "Institutions: filter by type, admission category, admission target or text (q); cursor paged.",
+        "operationId": "GetInstitutions",
+        "parameters": [
+          {
+            "name": "Type",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Category",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "AdmissionTarget",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "name": "Q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "Cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfIReadOnlyListOfInstitutionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/catalog/levels": {
       "get": {
         "tags": [
@@ -18,6 +94,124 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/ApiResponseOfLevelsResponse"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not Modified"
+          }
+        }
+      }
+    },
+    "/v1/catalog/subjects": {
+      "get": {
+        "tags": [
+          "Catalogue"
+        ],
+        "summary": "Subjects for a batch and (optionally) a group.",
+        "operationId": "GetCatalogSubjects",
+        "parameters": [
+          {
+            "name": "batchId",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "group",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfSubjectsResponse"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not Modified"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/subjects/{code}/tree": {
+      "get": {
+        "tags": [
+          "Catalogue"
+        ],
+        "summary": "Papers > chapters > topics of a subject.",
+        "operationId": "GetCatalogSubjectTree",
+        "parameters": [
+          {
+            "name": "code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfSubjectTreeResponse"
+                }
+              }
+            }
+          },
+          "304": {
+            "description": "Not Modified"
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/catalog/standards": {
+      "get": {
+        "tags": [
+          "Catalogue"
+        ],
+        "operationId": "GetCatalogStandards",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfStandardsResponse"
                 }
               }
             }
@@ -465,6 +659,8 @@
           "level",
           "group",
           "batch",
+          "institution",
+          "optionalSubjects",
           "institutionName",
           "sscRoll",
           "sscRegNo",
@@ -482,6 +678,15 @@
           },
           "batch": {
             "$ref": "#/components/schemas/BatchRef"
+          },
+          "institution": {
+            "$ref": "#/components/schemas/InstitutionRefDto"
+          },
+          "optionalSubjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/OptionalSubjectDto"
+            }
           },
           "institutionName": {
             "type": "string",
@@ -512,6 +717,30 @@
         },
         "nullable": true
       },
+      "AdmissionUnitDto": {
+        "required": [
+          "id",
+          "nameBn",
+          "nameEn",
+          "groupCode"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "groupCode": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "ApiMeta": {
         "required": [
           "nextCursor",
@@ -538,6 +767,25 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/AuthResponse"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfIReadOnlyListOfInstitutionDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InstitutionDto"
+            },
+            "nullable": true
           },
           "meta": {
             "$ref": "#/components/schemas/ApiMeta"
@@ -613,6 +861,51 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/SettingsDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfStandardsResponse": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/StandardsResponse"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfSubjectsResponse": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SubjectsResponse"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfSubjectTreeResponse": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SubjectTreeResponse"
           },
           "meta": {
             "$ref": "#/components/schemas/ApiMeta"
@@ -740,6 +1033,47 @@
         },
         "nullable": true
       },
+      "ChapterNode": {
+        "required": [
+          "code",
+          "chapterNo",
+          "nameBn",
+          "nameEn",
+          "questionCount",
+          "solvedCount",
+          "topics"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "chapterNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "questionCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "solvedCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopicNode"
+            }
+          }
+        }
+      },
       "DeviceInfo": {
         "required": [
           "platform",
@@ -801,6 +1135,75 @@
         "type": "object",
         "properties": {
           "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          }
+        },
+        "nullable": true
+      },
+      "InstitutionDto": {
+        "required": [
+          "id",
+          "type",
+          "nameBn",
+          "nameEn",
+          "shortName",
+          "district",
+          "isAdmissionTarget",
+          "admissionCategory",
+          "units"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "shortName": {
+            "type": "string",
+            "nullable": true
+          },
+          "district": {
+            "type": "string",
+            "nullable": true
+          },
+          "isAdmissionTarget": {
+            "type": "boolean"
+          },
+          "admissionCategory": {
+            "type": "string",
+            "nullable": true
+          },
+          "units": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AdmissionUnitDto"
+            }
+          }
+        }
+      },
+      "InstitutionRefDto": {
+        "required": [
+          "id",
+          "nameBn",
+          "nameEn"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
             "type": "string"
           },
           "nameBn": {
@@ -939,6 +1342,56 @@
           }
         },
         "nullable": true
+      },
+      "OptionalSubjectDto": {
+        "required": [
+          "code",
+          "nameBn",
+          "nameEn"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          }
+        }
+      },
+      "PaperNode": {
+        "required": [
+          "code",
+          "paperNo",
+          "nameBn",
+          "nameEn",
+          "chapters"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "paperNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChapterNode"
+            }
+          }
+        }
       },
       "PhotoResponse": {
         "required": [
@@ -1108,6 +1561,165 @@
           }
         }
       },
+      "StandardDto": {
+        "required": [
+          "code",
+          "nameBn",
+          "nameEn"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          }
+        }
+      },
+      "StandardsResponse": {
+        "required": [
+          "standards"
+        ],
+        "type": "object",
+        "properties": {
+          "standards": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StandardDto"
+            }
+          }
+        },
+        "nullable": true
+      },
+      "SubjectDto": {
+        "required": [
+          "code",
+          "nameBn",
+          "nameEn",
+          "glyph",
+          "colour",
+          "isOptional",
+          "isAdmissionOnly",
+          "paperCount",
+          "chapterCount",
+          "questionCount",
+          "solvedCount"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "glyph": {
+            "type": "string"
+          },
+          "colour": {
+            "type": "string"
+          },
+          "isOptional": {
+            "type": "boolean"
+          },
+          "isAdmissionOnly": {
+            "type": "boolean"
+          },
+          "paperCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "chapterCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "questionCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "solvedCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "SubjectRef": {
+        "required": [
+          "code",
+          "nameBn",
+          "nameEn",
+          "glyph",
+          "colour"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "glyph": {
+            "type": "string"
+          },
+          "colour": {
+            "type": "string"
+          }
+        }
+      },
+      "SubjectsResponse": {
+        "required": [
+          "batch",
+          "groupCode",
+          "subjects"
+        ],
+        "type": "object",
+        "properties": {
+          "batch": {
+            "$ref": "#/components/schemas/BatchDto"
+          },
+          "groupCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectDto"
+            }
+          }
+        },
+        "nullable": true
+      },
+      "SubjectTreeResponse": {
+        "required": [
+          "subject",
+          "papers"
+        ],
+        "type": "object",
+        "properties": {
+          "subject": {
+            "$ref": "#/components/schemas/SubjectRef"
+          },
+          "papers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PaperNode"
+            }
+          }
+        },
+        "nullable": true
+      },
       "TokenPairResponse": {
         "required": [
           "accessToken",
@@ -1128,6 +1740,35 @@
           }
         },
         "nullable": true
+      },
+      "TopicNode": {
+        "required": [
+          "id",
+          "nameBn",
+          "nameEn",
+          "questionCount",
+          "solvedCount"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "questionCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "solvedCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
       },
       "UpdateAcademicRequest": {
         "required": [
@@ -1171,6 +1812,19 @@
           "sscPassingYear": {
             "type": "integer",
             "format": "int32",
+            "nullable": true
+          },
+          "optionalSubjectCodes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": null,
+            "nullable": true
+          },
+          "institutionId": {
+            "type": "string",
+            "default": null,
             "nullable": true
           }
         }

@@ -32,6 +32,7 @@ export function TextField({ label, error, prefix, icon, style, ...rest }: TextFi
         <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', height: 48, borderRadius: radius.md, borderWidth: 1, borderColor, backgroundColor: colors.surface, paddingHorizontal: 14, gap: 8 }}>
           {icon}
           <TextInput
+            accessibilityLabel={label}
             placeholderTextColor={colors.text3}
             onFocus={(e) => { setFocused(true); rest.onFocus?.(e); }}
             onBlur={(e) => { setFocused(false); rest.onBlur?.(e); }}

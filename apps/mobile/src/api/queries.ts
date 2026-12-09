@@ -17,6 +17,26 @@ export function useLevels() {
   });
 }
 
+/** Subjects a batch (and group) sees — onboarding's optional subjects and the question bank (mockup 05). */
+export function useSubjects(batchId: string | null | undefined, group: string | null | undefined) {
+  return useQuery({
+    queryKey: ['subjects', batchId, group ?? null],
+    enabled: !!batchId,
+    queryFn: () => call(api.GET('/v1/catalog/subjects', { params: { query: { batchId: batchId!, group: group ?? undefined } } })),
+    staleTime: 24 * 60 * 60 * 1000,
+  });
+}
+
+/** Papers > chapters > topics of a subject (mockup 06). */
+export function useSubjectTree(code: string | undefined) {
+  return useQuery({
+    queryKey: ['subjectTree', code],
+    enabled: !!code,
+    queryFn: () => call(api.GET('/v1/catalog/subjects/{code}/tree', { params: { path: { code: code! } } })),
+    staleTime: 24 * 60 * 60 * 1000,
+  });
+}
+
 export function useMe() {
   const signedIn = useAuth((s) => s.status === 'signedIn');
   return useQuery({ queryKey: keys.me, queryFn: () => call(api.GET('/v1/me')), enabled: signedIn, staleTime: 60_000 });

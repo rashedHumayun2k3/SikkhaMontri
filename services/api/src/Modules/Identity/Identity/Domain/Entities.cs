@@ -59,6 +59,7 @@ public sealed class User : Entity, IHasPublicId
 
     public UserAcademicProfile? AcademicProfile { get; set; }
     public UserSettings? Settings { get; set; }
+    public List<UserOptionalSubject> OptionalSubjects { get; set; } = [];
 }
 
 /// <summary>identity.user_auth_providers — sign-in methods linked to a user.</summary>
@@ -107,7 +108,7 @@ public sealed class UserSession : Entity, IHasPublicId
 public sealed class UserAcademicProfile : Entity
 {
     public long UserId { get; set; }
-    /// <summary>Catalogue institution (T2.1). Until then only <see cref="InstitutionName"/> is used.</summary>
+    /// <summary>Catalogue institution, when the student picked one from the list; otherwise only <see cref="InstitutionName"/>.</summary>
     public long? InstitutionId { get; set; }
     public string? InstitutionName { get; set; }
     public long? LevelId { get; set; }
@@ -119,6 +120,14 @@ public sealed class UserAcademicProfile : Entity
     public int? SscPassingYear { get; set; }
     /// <summary>Set the first time a batch is chosen: onboarding is done.</summary>
     public DateTime? CompletedAt { get; set; }
+}
+
+/// <summary>identity.user_optional_subjects — the optional (4th) subject choice (ACC-04).</summary>
+public sealed class UserOptionalSubject : Entity
+{
+    public long UserId { get; set; }
+    /// <summary>catalogue.subjects id, checked through ICatalogueApi (no cross-module foreign key).</summary>
+    public long SubjectId { get; set; }
 }
 
 public static class Themes

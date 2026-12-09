@@ -107,6 +107,133 @@ namespace SikkhaMontri.Modules.Catalogue.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.AdmissionUnit", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<long?>("GroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("group_id");
+
+                    b.Property<long>("InstitutionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("institution_id");
+
+                    b.Property<string>("NameBn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_bn");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_en");
+
+                    b.Property<string>("PublicId")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(12)")
+                        .HasColumnName("public_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_admission_units");
+
+                    b.HasIndex("GroupId")
+                        .HasDatabaseName("ix_admission_units_group_id");
+
+                    b.HasIndex("InstitutionId")
+                        .HasDatabaseName("ix_admission_units_institution_id");
+
+                    b.HasIndex("PublicId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_admission_units_public_id");
+
+                    b.ToTable("admission_units", "catalogue");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            InstitutionId = 2L,
+                            NameBn = "ক ইউনিট",
+                            NameEn = "Ka Unit",
+                            PublicId = "au_UfxPYNYUp",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 2L,
+                            InstitutionId = 2L,
+                            NameBn = "খ ইউনিট",
+                            NameEn = "Kha Unit",
+                            PublicId = "au_Dw6f2T4u4",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 3L,
+                            InstitutionId = 2L,
+                            NameBn = "গ ইউনিট",
+                            NameEn = "Ga Unit",
+                            PublicId = "au_86Dyv6SM7",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            InstitutionId = 9L,
+                            NameBn = "এ ইউনিট",
+                            NameEn = "A Unit",
+                            PublicId = "au_qYn2vCfgD",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            InstitutionId = 10L,
+                            NameBn = "সি ইউনিট",
+                            NameEn = "C Unit",
+                            PublicId = "au_uEczrAynD",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            InstitutionId = 18L,
+                            NameBn = "এফবিএস",
+                            NameEn = "FBS",
+                            PublicId = "au_BbhbYRkHS",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
             modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Batch", b =>
                 {
                     b.Property<long>("Id")
@@ -340,6 +467,1881 @@ namespace SikkhaMontri.Modules.Catalogue.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.BatchSubject", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("BatchId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("batch_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<long?>("GroupId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("group_id");
+
+                    b.Property<bool>("IsOptional")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_optional");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int")
+                        .HasColumnName("sort_order");
+
+                    b.Property<long>("SubjectId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("subject_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_batch_subjects");
+
+                    b.HasIndex("GroupId")
+                        .HasDatabaseName("ix_batch_subjects_group_id");
+
+                    b.HasIndex("SubjectId")
+                        .HasDatabaseName("ix_batch_subjects_subject_id");
+
+                    b.HasIndex("BatchId", "GroupId", "SubjectId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_batch_subjects_batch_id_group_id_subject_id")
+                        .HasFilter("[group_id] IS NOT NULL");
+
+                    b.ToTable("batch_subjects", "catalogue");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            BatchId = 1L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = false,
+                            SortOrder = 1,
+                            SubjectId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            BatchId = 1L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = false,
+                            SortOrder = 2,
+                            SubjectId = 2L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            BatchId = 1L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = true,
+                            SortOrder = 3,
+                            SubjectId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            BatchId = 1L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = true,
+                            SortOrder = 4,
+                            SubjectId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            BatchId = 1L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsOptional = false,
+                            SortOrder = 5,
+                            SubjectId = 5L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            BatchId = 1L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsOptional = false,
+                            SortOrder = 6,
+                            SubjectId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            BatchId = 1L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsOptional = false,
+                            SortOrder = 7,
+                            SubjectId = 7L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            BatchId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = false,
+                            SortOrder = 1,
+                            SubjectId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            BatchId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = false,
+                            SortOrder = 2,
+                            SubjectId = 2L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            BatchId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = true,
+                            SortOrder = 3,
+                            SubjectId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            BatchId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = true,
+                            SortOrder = 4,
+                            SubjectId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            BatchId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsOptional = false,
+                            SortOrder = 5,
+                            SubjectId = 5L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            BatchId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsOptional = false,
+                            SortOrder = 6,
+                            SubjectId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            BatchId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsOptional = false,
+                            SortOrder = 7,
+                            SubjectId = 7L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            BatchId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = false,
+                            SortOrder = 1,
+                            SubjectId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            BatchId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = false,
+                            SortOrder = 2,
+                            SubjectId = 2L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            BatchId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = false,
+                            SortOrder = 3,
+                            SubjectId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            BatchId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            GroupId = 1L,
+                            IsOptional = false,
+                            SortOrder = 4,
+                            SubjectId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            BatchId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsOptional = false,
+                            SortOrder = 6,
+                            SubjectId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            BatchId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsOptional = false,
+                            SortOrder = 5,
+                            SubjectId = 5L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            BatchId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsOptional = false,
+                            SortOrder = 8,
+                            SubjectId = 8L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Chapter", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<int>("ChapterNo")
+                        .HasColumnType("int")
+                        .HasColumnName("chapter_no");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(30)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("NameBn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("name_bn");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("name_en");
+
+                    b.Property<long>("PaperId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("paper_id");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int")
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_chapters");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_chapters_code");
+
+                    b.HasIndex("PaperId", "SortOrder")
+                        .HasDatabaseName("ix_chapters_paper_id_sort_order");
+
+                    b.ToTable("chapters", "catalogue");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            ChapterNo = 1,
+                            Code = "phys_1_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ভৌত জগৎ ও পরিমাপ",
+                            NameEn = "Physical World and Measurement",
+                            PaperId = 1L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            ChapterNo = 2,
+                            Code = "phys_1_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ভেক্টর",
+                            NameEn = "Vectors",
+                            PaperId = 1L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            ChapterNo = 3,
+                            Code = "phys_1_3",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "গতিবিদ্যা",
+                            NameEn = "Dynamics",
+                            PaperId = 1L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            ChapterNo = 4,
+                            Code = "phys_1_4",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "নিউটনিয়ান বলবিদ্যা",
+                            NameEn = "Newtonian Mechanics",
+                            PaperId = 1L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            ChapterNo = 5,
+                            Code = "phys_1_5",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "কাজ, শক্তি ও ক্ষমতা",
+                            NameEn = "Work, Energy and Power",
+                            PaperId = 1L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            ChapterNo = 6,
+                            Code = "phys_1_6",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "মহাকর্ষ ও অভিকর্ষ",
+                            NameEn = "Gravitation and Gravity",
+                            PaperId = 1L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            ChapterNo = 7,
+                            Code = "phys_1_7",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পদার্থের গাঠনিক ধর্ম",
+                            NameEn = "Structural Properties of Matter",
+                            PaperId = 1L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            ChapterNo = 8,
+                            Code = "phys_1_8",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পর্যাবৃত্ত গতি",
+                            NameEn = "Periodic Motion",
+                            PaperId = 1L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            ChapterNo = 9,
+                            Code = "phys_1_9",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "আদর্শ গ্যাস ও গ্যাসের গতিতত্ত্ব",
+                            NameEn = "Ideal Gas and Kinetic Theory",
+                            PaperId = 1L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            ChapterNo = 10,
+                            Code = "phys_1_10",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "তরঙ্গ",
+                            NameEn = "Waves",
+                            PaperId = 1L,
+                            SortOrder = 10,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            ChapterNo = 1,
+                            Code = "phys_2_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "তাপগতিবিদ্যা",
+                            NameEn = "Thermodynamics",
+                            PaperId = 2L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            ChapterNo = 2,
+                            Code = "phys_2_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "স্থির তড়িৎ",
+                            NameEn = "Static Electricity",
+                            PaperId = 2L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            ChapterNo = 3,
+                            Code = "phys_2_3",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "চল তড়িৎ",
+                            NameEn = "Current Electricity",
+                            PaperId = 2L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            ChapterNo = 4,
+                            Code = "phys_2_4",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "তড়িৎ প্রবাহের চৌম্বক ক্রিয়া ও চুম্বকত্ব",
+                            NameEn = "Magnetic Effects of Current and Magnetism",
+                            PaperId = 2L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            ChapterNo = 5,
+                            Code = "phys_2_5",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "তাড়িতচৌম্বকীয় আবেশ ও পরিবর্তী প্রবাহ",
+                            NameEn = "Electromagnetic Induction and Alternating Current",
+                            PaperId = 2L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            ChapterNo = 6,
+                            Code = "phys_2_6",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "জ্যামিতিক আলোকবিজ্ঞান",
+                            NameEn = "Geometrical Optics",
+                            PaperId = 2L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            ChapterNo = 7,
+                            Code = "phys_2_7",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ভৌত আলোকবিজ্ঞান",
+                            NameEn = "Physical Optics",
+                            PaperId = 2L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            ChapterNo = 8,
+                            Code = "phys_2_8",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "আধুনিক পদার্থবিজ্ঞানের সূচনা",
+                            NameEn = "Introduction to Modern Physics",
+                            PaperId = 2L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            ChapterNo = 9,
+                            Code = "phys_2_9",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পরমাণুর মডেল ও নিউক্লিয়ার পদার্থবিজ্ঞান",
+                            NameEn = "Atomic Models and Nuclear Physics",
+                            PaperId = 2L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            ChapterNo = 10,
+                            Code = "phys_2_10",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "সেমিকন্ডাক্টর ও ইলেকট্রনিক্স",
+                            NameEn = "Semiconductors and Electronics",
+                            PaperId = 2L,
+                            SortOrder = 10,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            ChapterNo = 11,
+                            Code = "phys_2_11",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "জ্যোতির্বিজ্ঞান",
+                            NameEn = "Astronomy",
+                            PaperId = 2L,
+                            SortOrder = 11,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            ChapterNo = 1,
+                            Code = "chem_1_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ল্যাবরেটরির নিরাপদ ব্যবহার",
+                            NameEn = "Safe Use of the Laboratory",
+                            PaperId = 3L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            ChapterNo = 2,
+                            Code = "chem_1_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "গুণগত রসায়ন",
+                            NameEn = "Qualitative Chemistry",
+                            PaperId = 3L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            ChapterNo = 3,
+                            Code = "chem_1_3",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "মৌলের পর্যায়বৃত্ত ধর্ম ও রাসায়নিক বন্ধন",
+                            NameEn = "Periodic Properties and Chemical Bonding",
+                            PaperId = 3L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            ChapterNo = 4,
+                            Code = "chem_1_4",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "রাসায়নিক পরিবর্তন",
+                            NameEn = "Chemical Change",
+                            PaperId = 3L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 26L,
+                            ChapterNo = 5,
+                            Code = "chem_1_5",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "কর্মমুখী রসায়ন",
+                            NameEn = "Vocational Chemistry",
+                            PaperId = 3L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 27L,
+                            ChapterNo = 1,
+                            Code = "chem_2_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পরিবেশ রসায়ন",
+                            NameEn = "Environmental Chemistry",
+                            PaperId = 4L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 28L,
+                            ChapterNo = 2,
+                            Code = "chem_2_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "জৈব রসায়ন",
+                            NameEn = "Organic Chemistry",
+                            PaperId = 4L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 29L,
+                            ChapterNo = 3,
+                            Code = "chem_2_3",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পরিমাণগত রসায়ন",
+                            NameEn = "Quantitative Chemistry",
+                            PaperId = 4L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 30L,
+                            ChapterNo = 4,
+                            Code = "chem_2_4",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "তড়িৎ রসায়ন",
+                            NameEn = "Electrochemistry",
+                            PaperId = 4L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 31L,
+                            ChapterNo = 5,
+                            Code = "chem_2_5",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "অর্থনৈতিক রসায়ন",
+                            NameEn = "Economic Chemistry",
+                            PaperId = 4L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 32L,
+                            ChapterNo = 1,
+                            Code = "hmath_1_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ম্যাট্রিক্স ও নির্ণায়ক",
+                            NameEn = "Matrices and Determinants",
+                            PaperId = 5L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 33L,
+                            ChapterNo = 2,
+                            Code = "hmath_1_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ভেক্টর",
+                            NameEn = "Vectors",
+                            PaperId = 5L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 34L,
+                            ChapterNo = 3,
+                            Code = "hmath_1_3",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "সরলরেখা",
+                            NameEn = "Straight Lines",
+                            PaperId = 5L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 35L,
+                            ChapterNo = 4,
+                            Code = "hmath_1_4",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বৃত্ত",
+                            NameEn = "Circles",
+                            PaperId = 5L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 36L,
+                            ChapterNo = 5,
+                            Code = "hmath_1_5",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বিন্যাস ও সমাবেশ",
+                            NameEn = "Permutations and Combinations",
+                            PaperId = 5L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 37L,
+                            ChapterNo = 6,
+                            Code = "hmath_1_6",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ত্রিকোণমিতিক অনুপাত",
+                            NameEn = "Trigonometric Ratios",
+                            PaperId = 5L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 38L,
+                            ChapterNo = 7,
+                            Code = "hmath_1_7",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "সংযুক্ত কোণের ত্রিকোণমিতিক অনুপাত",
+                            NameEn = "Trigonometric Ratios of Associated Angles",
+                            PaperId = 5L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 39L,
+                            ChapterNo = 8,
+                            Code = "hmath_1_8",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ফাংশন ও ফাংশনের লেখচিত্র",
+                            NameEn = "Functions and Graphs",
+                            PaperId = 5L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 40L,
+                            ChapterNo = 9,
+                            Code = "hmath_1_9",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "অন্তরীকরণ",
+                            NameEn = "Differentiation",
+                            PaperId = 5L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 41L,
+                            ChapterNo = 10,
+                            Code = "hmath_1_10",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "যোগজীকরণ",
+                            NameEn = "Integration",
+                            PaperId = 5L,
+                            SortOrder = 10,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 42L,
+                            ChapterNo = 1,
+                            Code = "hmath_2_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বাস্তব সংখ্যা ও অসমতা",
+                            NameEn = "Real Numbers and Inequalities",
+                            PaperId = 6L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 43L,
+                            ChapterNo = 2,
+                            Code = "hmath_2_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "যোগাশ্রয়ী প্রোগ্রাম",
+                            NameEn = "Linear Programming",
+                            PaperId = 6L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 44L,
+                            ChapterNo = 3,
+                            Code = "hmath_2_3",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "জটিল সংখ্যা",
+                            NameEn = "Complex Numbers",
+                            PaperId = 6L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 45L,
+                            ChapterNo = 4,
+                            Code = "hmath_2_4",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বহুপদী ও বহুপদী সমীকরণ",
+                            NameEn = "Polynomials and Polynomial Equations",
+                            PaperId = 6L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 46L,
+                            ChapterNo = 5,
+                            Code = "hmath_2_5",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "দ্বিপদী বিস্তৃতি",
+                            NameEn = "Binomial Expansion",
+                            PaperId = 6L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 47L,
+                            ChapterNo = 6,
+                            Code = "hmath_2_6",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "কণিক",
+                            NameEn = "Conics",
+                            PaperId = 6L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 48L,
+                            ChapterNo = 7,
+                            Code = "hmath_2_7",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বিপরীত ত্রিকোণমিতিক ফাংশন ও ত্রিকোণমিতিক সমীকরণ",
+                            NameEn = "Inverse Trigonometric Functions and Equations",
+                            PaperId = 6L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 49L,
+                            ChapterNo = 8,
+                            Code = "hmath_2_8",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "স্থিতিবিদ্যা",
+                            NameEn = "Statics",
+                            PaperId = 6L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 50L,
+                            ChapterNo = 9,
+                            Code = "hmath_2_9",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "সমতলে বস্তুকণার গতি",
+                            NameEn = "Motion of a Particle in a Plane",
+                            PaperId = 6L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 51L,
+                            ChapterNo = 10,
+                            Code = "hmath_2_10",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বিস্তার পরিমাপ ও সম্ভাবনা",
+                            NameEn = "Measures of Dispersion and Probability",
+                            PaperId = 6L,
+                            SortOrder = 10,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 52L,
+                            ChapterNo = 1,
+                            Code = "bio_1_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "কোষ ও এর গঠন",
+                            NameEn = "Cell and Its Structure",
+                            PaperId = 7L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 53L,
+                            ChapterNo = 2,
+                            Code = "bio_1_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "কোষ বিভাজন",
+                            NameEn = "Cell Division",
+                            PaperId = 7L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 54L,
+                            ChapterNo = 3,
+                            Code = "bio_1_3",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "কোষ রসায়ন",
+                            NameEn = "Cell Chemistry",
+                            PaperId = 7L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 55L,
+                            ChapterNo = 4,
+                            Code = "bio_1_4",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "অণুজীব",
+                            NameEn = "Microorganisms",
+                            PaperId = 7L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 56L,
+                            ChapterNo = 5,
+                            Code = "bio_1_5",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "শৈবাল ও ছত্রাক",
+                            NameEn = "Algae and Fungi",
+                            PaperId = 7L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 57L,
+                            ChapterNo = 6,
+                            Code = "bio_1_6",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ব্রায়োফাইটা ও টেরিডোফাইটা",
+                            NameEn = "Bryophyta and Pteridophyta",
+                            PaperId = 7L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 58L,
+                            ChapterNo = 7,
+                            Code = "bio_1_7",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "নগ্নবীজী ও আবৃতবীজী উদ্ভিদ",
+                            NameEn = "Gymnosperms and Angiosperms",
+                            PaperId = 7L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 59L,
+                            ChapterNo = 8,
+                            Code = "bio_1_8",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "টিস্যু ও টিস্যুতন্ত্র",
+                            NameEn = "Tissues and Tissue Systems",
+                            PaperId = 7L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 60L,
+                            ChapterNo = 9,
+                            Code = "bio_1_9",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "উদ্ভিদ শারীরতত্ত্ব",
+                            NameEn = "Plant Physiology",
+                            PaperId = 7L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 61L,
+                            ChapterNo = 10,
+                            Code = "bio_1_10",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "উদ্ভিদ প্রজনন",
+                            NameEn = "Plant Reproduction",
+                            PaperId = 7L,
+                            SortOrder = 10,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 62L,
+                            ChapterNo = 11,
+                            Code = "bio_1_11",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "জীবপ্রযুক্তি",
+                            NameEn = "Biotechnology",
+                            PaperId = 7L,
+                            SortOrder = 11,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 63L,
+                            ChapterNo = 12,
+                            Code = "bio_1_12",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "জীবের পরিবেশ, বিস্তার ও সংরক্ষণ",
+                            NameEn = "Environment, Distribution and Conservation",
+                            PaperId = 7L,
+                            SortOrder = 12,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 64L,
+                            ChapterNo = 1,
+                            Code = "bio_2_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "প্রাণীর বিভিন্নতা ও শ্রেণিবিন্যাস",
+                            NameEn = "Animal Diversity and Classification",
+                            PaperId = 8L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 65L,
+                            ChapterNo = 2,
+                            Code = "bio_2_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "প্রাণীর পরিচিতি",
+                            NameEn = "Introduction to Animals",
+                            PaperId = 8L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 66L,
+                            ChapterNo = 3,
+                            Code = "bio_2_3",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পরিপাক ও শোষণ",
+                            NameEn = "Digestion and Absorption",
+                            PaperId = 8L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 67L,
+                            ChapterNo = 4,
+                            Code = "bio_2_4",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "রক্ত ও সঞ্চালন",
+                            NameEn = "Blood and Circulation",
+                            PaperId = 8L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 68L,
+                            ChapterNo = 5,
+                            Code = "bio_2_5",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "শ্বসন ও শ্বাসক্রিয়া",
+                            NameEn = "Respiration",
+                            PaperId = 8L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 69L,
+                            ChapterNo = 6,
+                            Code = "bio_2_6",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বর্জ্য ও নিষ্কাশন",
+                            NameEn = "Excretion",
+                            PaperId = 8L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 70L,
+                            ChapterNo = 7,
+                            Code = "bio_2_7",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "চলন ও অঙ্গচালনা",
+                            NameEn = "Locomotion and Movement",
+                            PaperId = 8L,
+                            SortOrder = 7,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 71L,
+                            ChapterNo = 8,
+                            Code = "bio_2_8",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "সমন্বয় ও নিয়ন্ত্রণ",
+                            NameEn = "Coordination and Control",
+                            PaperId = 8L,
+                            SortOrder = 8,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 72L,
+                            ChapterNo = 9,
+                            Code = "bio_2_9",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "মানব জীবনের ধারাবাহিকতা",
+                            NameEn = "Continuity of Human Life",
+                            PaperId = 8L,
+                            SortOrder = 9,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 73L,
+                            ChapterNo = 10,
+                            Code = "bio_2_10",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "মানবদেহের প্রতিরক্ষা",
+                            NameEn = "Defence of the Human Body",
+                            PaperId = 8L,
+                            SortOrder = 10,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 74L,
+                            ChapterNo = 11,
+                            Code = "bio_2_11",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "জিনতত্ত্ব ও বিবর্তন",
+                            NameEn = "Genetics and Evolution",
+                            PaperId = 8L,
+                            SortOrder = 11,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 75L,
+                            ChapterNo = 12,
+                            Code = "bio_2_12",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "প্রাণীর আচরণ",
+                            NameEn = "Animal Behaviour",
+                            PaperId = 8L,
+                            SortOrder = 12,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 76L,
+                            ChapterNo = 1,
+                            Code = "ict_1_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "তথ্য ও যোগাযোগ প্রযুক্তি: বিশ্ব ও বাংলাদেশ প্রেক্ষিত",
+                            NameEn = "ICT: World and Bangladesh Perspective",
+                            PaperId = 13L,
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 77L,
+                            ChapterNo = 2,
+                            Code = "ict_1_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "কমিউনিকেশন সিস্টেমস ও নেটওয়ার্কিং",
+                            NameEn = "Communication Systems and Networking",
+                            PaperId = 13L,
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 78L,
+                            ChapterNo = 3,
+                            Code = "ict_1_3",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "সংখ্যা পদ্ধতি ও ডিজিটাল ডিভাইস",
+                            NameEn = "Number Systems and Digital Devices",
+                            PaperId = 13L,
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 79L,
+                            ChapterNo = 4,
+                            Code = "ict_1_4",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ওয়েব ডিজাইন পরিচিতি ও এইচটিএমএল",
+                            NameEn = "Introduction to Web Design and HTML",
+                            PaperId = 13L,
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 80L,
+                            ChapterNo = 5,
+                            Code = "ict_1_5",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "প্রোগ্রামিং ভাষা",
+                            NameEn = "Programming Languages",
+                            PaperId = 13L,
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 81L,
+                            ChapterNo = 6,
+                            Code = "ict_1_6",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ডেটাবেজ ম্যানেজমেন্ট সিস্টেম",
+                            NameEn = "Database Management Systems",
+                            PaperId = 13L,
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Institution", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AdmissionCategory")
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("admission_category");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("District")
+                        .HasMaxLength(60)
+                        .HasColumnType("nvarchar(60)")
+                        .HasColumnName("district");
+
+                    b.Property<bool>("IsAdmissionTarget")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_admission_target");
+
+                    b.Property<string>("LogoFileId")
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("logo_file_id");
+
+                    b.Property<string>("NameBn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("name_bn");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("name_en");
+
+                    b.Property<string>("PublicId")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(12)")
+                        .HasColumnName("public_id");
+
+                    b.Property<string>("ShortName")
+                        .HasMaxLength(40)
+                        .HasColumnType("nvarchar(40)")
+                        .HasColumnName("short_name");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int")
+                        .HasColumnName("sort_order");
+
+                    b.Property<string>("Type")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("type");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_institutions");
+
+                    b.HasIndex("PublicId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_institutions_public_id");
+
+                    b.HasIndex("Type", "SortOrder")
+                        .HasDatabaseName("ix_institutions_type_sort_order");
+
+                    b.HasIndex("IsAdmissionTarget", "AdmissionCategory", "SortOrder")
+                        .HasDatabaseName("ix_institutions_is_admission_target_admission_category_sort_order");
+
+                    b.ToTable("institutions", "catalogue", t =>
+                        {
+                            t.HasCheckConstraint("ck_institutions_admission_category", "admission_category IS NULL OR admission_category IN ('engineering','medical','university','business','job')");
+
+                            t.HasCheckConstraint("ck_institutions_type", "type IN ('school','college','madrasa','university','medical','board','exam_body')");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            AdmissionCategory = "engineering",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = true,
+                            NameBn = "বাংলাদেশ প্রকৌশল বিশ্ববিদ্যালয়",
+                            NameEn = "Bangladesh University of Engineering and Technology",
+                            PublicId = "in_xmyezRxPH",
+                            ShortName = "বুয়েট",
+                            SortOrder = 1,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            AdmissionCategory = "university",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = true,
+                            NameBn = "ঢাকা বিশ্ববিদ্যালয়",
+                            NameEn = "University of Dhaka",
+                            PublicId = "in_y8msVviFK",
+                            ShortName = "ঢাবি",
+                            SortOrder = 2,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            AdmissionCategory = "medical",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsAdmissionTarget = true,
+                            NameBn = "মেডিকেল ভর্তি পরীক্ষা",
+                            NameEn = "Medical Admission Test",
+                            PublicId = "in_T6LpSYvWc",
+                            ShortName = "মেডিকেল",
+                            SortOrder = 3,
+                            Type = "medical",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            AdmissionCategory = "medical",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsAdmissionTarget = true,
+                            NameBn = "ডেন্টাল ভর্তি পরীক্ষা",
+                            NameEn = "Dental Admission Test",
+                            PublicId = "in_r83zf8cSB",
+                            ShortName = "ডেন্টাল",
+                            SortOrder = 4,
+                            Type = "medical",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            AdmissionCategory = "engineering",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsAdmissionTarget = true,
+                            NameBn = "চুয়েট, কুয়েট ও রুয়েট গুচ্ছ",
+                            NameEn = "CKRUET Cluster",
+                            PublicId = "in_eTtkLDYMH",
+                            ShortName = "চুকুরুয়েট",
+                            SortOrder = 5,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            AdmissionCategory = "engineering",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "গাজীপুর",
+                            IsAdmissionTarget = true,
+                            NameBn = "ইসলামিক ইউনিভার্সিটি অব টেকনোলজি",
+                            NameEn = "Islamic University of Technology",
+                            PublicId = "in_utS7Wh5Pe",
+                            ShortName = "আইইউটি",
+                            SortOrder = 6,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            AdmissionCategory = "engineering",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = true,
+                            NameBn = "মিলিটারি ইনস্টিটিউট অব সায়েন্স অ্যান্ড টেকনোলজি",
+                            NameEn = "Military Institute of Science and Technology",
+                            PublicId = "in_NAtHk8SHa",
+                            ShortName = "এমআইএসটি",
+                            SortOrder = 7,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            AdmissionCategory = "engineering",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = true,
+                            NameBn = "বাংলাদেশ টেক্সটাইল বিশ্ববিদ্যালয়",
+                            NameEn = "Bangladesh University of Textiles",
+                            PublicId = "in_VY3qRLG57",
+                            ShortName = "বুটেক্স",
+                            SortOrder = 8,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            AdmissionCategory = "university",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = true,
+                            NameBn = "জাহাঙ্গীরনগর বিশ্ববিদ্যালয়",
+                            NameEn = "Jahangirnagar University",
+                            PublicId = "in_NwgbxzxYn",
+                            ShortName = "জাবি",
+                            SortOrder = 9,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            AdmissionCategory = "university",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "রাজশাহী",
+                            IsAdmissionTarget = true,
+                            NameBn = "রাজশাহী বিশ্ববিদ্যালয়",
+                            NameEn = "University of Rajshahi",
+                            PublicId = "in_Ya5dMpNtn",
+                            ShortName = "রাবি",
+                            SortOrder = 10,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            AdmissionCategory = "university",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "চট্টগ্রাম",
+                            IsAdmissionTarget = true,
+                            NameBn = "চট্টগ্রাম বিশ্ববিদ্যালয়",
+                            NameEn = "University of Chittagong",
+                            PublicId = "in_BvvDj6NLb",
+                            ShortName = "চবি",
+                            SortOrder = 11,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            AdmissionCategory = "university",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = true,
+                            NameBn = "জগন্নাথ বিশ্ববিদ্যালয়",
+                            NameEn = "Jagannath University",
+                            PublicId = "in_M7nz4fPbU",
+                            ShortName = "জবি",
+                            SortOrder = 12,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            AdmissionCategory = "university",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsAdmissionTarget = true,
+                            NameBn = "জিএসটি গুচ্ছ ভর্তি পরীক্ষা",
+                            NameEn = "GST Cluster Admission",
+                            PublicId = "in_V7U4rnQqx",
+                            ShortName = "জিএসটি",
+                            SortOrder = 13,
+                            Type = "exam_body",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            AdmissionCategory = "university",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsAdmissionTarget = true,
+                            NameBn = "কৃষি গুচ্ছ ভর্তি পরীক্ষা",
+                            NameEn = "Agriculture Cluster Admission",
+                            PublicId = "in_WkLgCmgid",
+                            ShortName = "কৃষি গুচ্ছ",
+                            SortOrder = 14,
+                            Type = "exam_body",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            AdmissionCategory = "business",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = true,
+                            NameBn = "ঢাকা বিশ্ববিদ্যালয় আইবিএ",
+                            NameEn = "IBA, University of Dhaka",
+                            PublicId = "in_rYYvPbUH6",
+                            ShortName = "আইবিএ",
+                            SortOrder = 15,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            AdmissionCategory = "medical",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = true,
+                            NameBn = "আর্মড ফোর্সেস মেডিকেল কলেজ",
+                            NameEn = "Armed Forces Medical College",
+                            PublicId = "in_gqyYMRBrS",
+                            ShortName = "এএফএমসি",
+                            SortOrder = 16,
+                            Type = "medical",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            AdmissionCategory = "medical",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsAdmissionTarget = true,
+                            NameBn = "নার্সিং ভর্তি পরীক্ষা",
+                            NameEn = "Nursing Admission Test",
+                            PublicId = "in_WvkmkG3hM",
+                            ShortName = "নার্সিং",
+                            SortOrder = 17,
+                            Type = "medical",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            AdmissionCategory = "university",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = true,
+                            NameBn = "বাংলাদেশ ইউনিভার্সিটি অব প্রফেশনালস",
+                            NameEn = "Bangladesh University of Professionals",
+                            PublicId = "in_zeCqQDUjA",
+                            ShortName = "বিইউপি",
+                            SortOrder = 18,
+                            Type = "university",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            AdmissionCategory = "job",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsAdmissionTarget = true,
+                            NameBn = "বিসিএস প্রিলিমিনারি",
+                            NameEn = "BCS Preliminary",
+                            PublicId = "in_d7tHGmfcj",
+                            ShortName = "বিসিএস",
+                            SortOrder = 19,
+                            Type = "exam_body",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            AdmissionCategory = "job",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            IsAdmissionTarget = true,
+                            NameBn = "শিক্ষক নিবন্ধন পরীক্ষা",
+                            NameEn = "NTRCA Teacher Registration",
+                            PublicId = "in_yqaFT7weY",
+                            ShortName = "শিক্ষক নিবন্ধন",
+                            SortOrder = 20,
+                            Type = "exam_body",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = false,
+                            NameBn = "ঢাকা বোর্ড",
+                            NameEn = "Dhaka Board",
+                            PublicId = "in_9MD9qY6pm",
+                            ShortName = "ঢাকা",
+                            SortOrder = 21,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "রাজশাহী",
+                            IsAdmissionTarget = false,
+                            NameBn = "রাজশাহী বোর্ড",
+                            NameEn = "Rajshahi Board",
+                            PublicId = "in_9jva7rwZa",
+                            ShortName = "রাজশাহী",
+                            SortOrder = 22,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "চট্টগ্রাম",
+                            IsAdmissionTarget = false,
+                            NameBn = "চট্টগ্রাম বোর্ড",
+                            NameEn = "Chattogram Board",
+                            PublicId = "in_DDLh5W9Rp",
+                            ShortName = "চট্টগ্রাম",
+                            SortOrder = 23,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "যশোর",
+                            IsAdmissionTarget = false,
+                            NameBn = "যশোর বোর্ড",
+                            NameEn = "Jashore Board",
+                            PublicId = "in_LT5w2fpWj",
+                            ShortName = "যশোর",
+                            SortOrder = 24,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "কুমিল্লা",
+                            IsAdmissionTarget = false,
+                            NameBn = "কুমিল্লা বোর্ড",
+                            NameEn = "Cumilla Board",
+                            PublicId = "in_dw8rntact",
+                            ShortName = "কুমিল্লা",
+                            SortOrder = 25,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 26L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "সিলেট",
+                            IsAdmissionTarget = false,
+                            NameBn = "সিলেট বোর্ড",
+                            NameEn = "Sylhet Board",
+                            PublicId = "in_XSPvAkMpi",
+                            ShortName = "সিলেট",
+                            SortOrder = 26,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 27L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "বরিশাল",
+                            IsAdmissionTarget = false,
+                            NameBn = "বরিশাল বোর্ড",
+                            NameEn = "Barishal Board",
+                            PublicId = "in_CVz5w3kGv",
+                            ShortName = "বরিশাল",
+                            SortOrder = 27,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 28L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "দিনাজপুর",
+                            IsAdmissionTarget = false,
+                            NameBn = "দিনাজপুর বোর্ড",
+                            NameEn = "Dinajpur Board",
+                            PublicId = "in_pX9D2WXJy",
+                            ShortName = "দিনাজপুর",
+                            SortOrder = 28,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 29L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ময়মনসিংহ",
+                            IsAdmissionTarget = false,
+                            NameBn = "ময়মনসিংহ বোর্ড",
+                            NameEn = "Mymensingh Board",
+                            PublicId = "in_geiqM7Epk",
+                            ShortName = "ময়মনসিংহ",
+                            SortOrder = 29,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 30L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = false,
+                            NameBn = "মাদ্রাসা বোর্ড",
+                            NameEn = "Madrasah Board",
+                            PublicId = "in_Jm79Ubfpy",
+                            ShortName = "মাদ্রাসা",
+                            SortOrder = 30,
+                            Type = "board",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 31L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = false,
+                            NameBn = "নমুনা সরকারি কলেজ",
+                            NameEn = "Sample Government College",
+                            PublicId = "in_BqCdc49uA",
+                            SortOrder = 31,
+                            Type = "college",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 32L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            District = "ঢাকা",
+                            IsAdmissionTarget = false,
+                            NameBn = "নমুনা উচ্চ বিদ্যালয়",
+                            NameEn = "Sample High School",
+                            PublicId = "in_gtg8d68Ze",
+                            SortOrder = 32,
+                            Type = "school",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
             modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Level", b =>
                 {
                     b.Property<long>("Id")
@@ -442,6 +2444,879 @@ namespace SikkhaMontri.Modules.Catalogue.Infrastructure.Migrations
                         });
                 });
 
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Paper", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("NameBn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_bn");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_en");
+
+                    b.Property<int>("PaperNo")
+                        .HasColumnType("int")
+                        .HasColumnName("paper_no");
+
+                    b.Property<long>("SubjectId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("subject_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_papers");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_papers_code");
+
+                    b.HasIndex("SubjectId", "PaperNo")
+                        .IsUnique()
+                        .HasDatabaseName("ix_papers_subject_id_paper_no");
+
+                    b.ToTable("papers", "catalogue");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Code = "phys_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পদার্থবিজ্ঞান ১ম পত্র",
+                            NameEn = "Physics 1st Paper",
+                            PaperNo = 1,
+                            SubjectId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Code = "phys_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পদার্থবিজ্ঞান ২য় পত্র",
+                            NameEn = "Physics 2nd Paper",
+                            PaperNo = 2,
+                            SubjectId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Code = "chem_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "রসায়ন ১ম পত্র",
+                            NameEn = "Chemistry 1st Paper",
+                            PaperNo = 1,
+                            SubjectId = 2L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            Code = "chem_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "রসায়ন ২য় পত্র",
+                            NameEn = "Chemistry 2nd Paper",
+                            PaperNo = 2,
+                            SubjectId = 2L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            Code = "hmath_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "উচ্চতর গণিত ১ম পত্র",
+                            NameEn = "Higher Mathematics 1st Paper",
+                            PaperNo = 1,
+                            SubjectId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            Code = "hmath_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "উচ্চতর গণিত ২য় পত্র",
+                            NameEn = "Higher Mathematics 2nd Paper",
+                            PaperNo = 2,
+                            SubjectId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            Code = "bio_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "জীববিজ্ঞান ১ম পত্র",
+                            NameEn = "Biology 1st Paper",
+                            PaperNo = 1,
+                            SubjectId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            Code = "bio_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "জীববিজ্ঞান ২য় পত্র",
+                            NameEn = "Biology 2nd Paper",
+                            PaperNo = 2,
+                            SubjectId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            Code = "bangla_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বাংলা ১ম পত্র",
+                            NameEn = "Bangla 1st Paper",
+                            PaperNo = 1,
+                            SubjectId = 5L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            Code = "bangla_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বাংলা ২য় পত্র",
+                            NameEn = "Bangla 2nd Paper",
+                            PaperNo = 2,
+                            SubjectId = 5L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            Code = "eng_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ইংরেজি ১ম পত্র",
+                            NameEn = "English 1st Paper",
+                            PaperNo = 1,
+                            SubjectId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            Code = "eng_2",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ইংরেজি ২য় পত্র",
+                            NameEn = "English 2nd Paper",
+                            PaperNo = 2,
+                            SubjectId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            Code = "ict_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "তথ্য ও যোগাযোগ প্রযুক্তি",
+                            NameEn = "ICT",
+                            PaperNo = 1,
+                            SubjectId = 7L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            Code = "gk_1",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "সাধারণ জ্ঞান",
+                            NameEn = "General Knowledge",
+                            PaperNo = 1,
+                            SubjectId = 8L,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.QuestionStandard", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("code");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("NameBn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_bn");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_en");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int")
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_question_standards");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_question_standards_code");
+
+                    b.ToTable("question_standards", "catalogue");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Code = "academic",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "একাডেমিক",
+                            NameEn = "Academic",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Code = "main_book",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "মূলবই",
+                            NameEn = "Main book",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Code = "engineering",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ইঞ্জিনিয়ারিং",
+                            NameEn = "Engineering",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            Code = "medical",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "মেডিকেল",
+                            NameEn = "Medical",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            Code = "varsity",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ভার্সিটি",
+                            NameEn = "Varsity",
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Subject", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("code");
+
+                    b.Property<string>("Colour")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("colour");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("Glyph")
+                        .IsRequired()
+                        .HasMaxLength(4)
+                        .HasColumnType("nvarchar(4)")
+                        .HasColumnName("glyph");
+
+                    b.Property<string>("IconFileId")
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("icon_file_id");
+
+                    b.Property<bool>("IsActive")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_active");
+
+                    b.Property<bool>("IsAdmissionOnly")
+                        .HasColumnType("bit")
+                        .HasColumnName("is_admission_only");
+
+                    b.Property<string>("NameBn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_bn");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("name_en");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int")
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_subjects");
+
+                    b.HasIndex("Code")
+                        .IsUnique()
+                        .HasDatabaseName("ix_subjects_code");
+
+                    b.ToTable("subjects", "catalogue");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            Code = "phys",
+                            Colour = "indigo",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Glyph = "প",
+                            IsActive = true,
+                            IsAdmissionOnly = false,
+                            NameBn = "পদার্থবিজ্ঞান",
+                            NameEn = "Physics",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            Code = "chem",
+                            Colour = "emerald",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Glyph = "র",
+                            IsActive = true,
+                            IsAdmissionOnly = false,
+                            NameBn = "রসায়ন",
+                            NameEn = "Chemistry",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            Code = "hmath",
+                            Colour = "amber",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Glyph = "∑",
+                            IsActive = true,
+                            IsAdmissionOnly = false,
+                            NameBn = "উচ্চতর গণিত",
+                            NameEn = "Higher Mathematics",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            Code = "bio",
+                            Colour = "rose",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Glyph = "জ",
+                            IsActive = true,
+                            IsAdmissionOnly = false,
+                            NameBn = "জীববিজ্ঞান",
+                            NameEn = "Biology",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            Code = "bangla",
+                            Colour = "violet",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Glyph = "অ",
+                            IsActive = true,
+                            IsAdmissionOnly = false,
+                            NameBn = "বাংলা",
+                            NameEn = "Bangla",
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            Code = "eng",
+                            Colour = "sky",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Glyph = "ই",
+                            IsActive = true,
+                            IsAdmissionOnly = false,
+                            NameBn = "ইংরেজি",
+                            NameEn = "English",
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            Code = "ict",
+                            Colour = "teal",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Glyph = "আ",
+                            IsActive = true,
+                            IsAdmissionOnly = false,
+                            NameBn = "তথ্য ও যোগাযোগ প্রযুক্তি",
+                            NameEn = "ICT",
+                            SortOrder = 7,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            Code = "gk",
+                            Colour = "slate",
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Glyph = "সা",
+                            IsActive = true,
+                            IsAdmissionOnly = true,
+                            NameBn = "সাধারণ জ্ঞান",
+                            NameEn = "General Knowledge",
+                            SortOrder = 8,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Topic", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<long>("ChapterId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("chapter_id");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<DateTime?>("DeletedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("deleted_at");
+
+                    b.Property<string>("NameBn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("name_bn");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("nvarchar(200)")
+                        .HasColumnName("name_en");
+
+                    b.Property<string>("PublicId")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(12)")
+                        .HasColumnName("public_id");
+
+                    b.Property<int>("SortOrder")
+                        .HasColumnType("int")
+                        .HasColumnName("sort_order");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_topics");
+
+                    b.HasIndex("PublicId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_topics_public_id");
+
+                    b.HasIndex("ChapterId", "SortOrder")
+                        .HasDatabaseName("ix_topics_chapter_id_sort_order");
+
+                    b.ToTable("topics", "catalogue");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "স্কেলার ও ভেক্টর রাশি",
+                            NameEn = "Scalar and Vector Quantities",
+                            PublicId = "t_VbBxEh7kKk",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ভেক্টরের প্রকারভেদ",
+                            NameEn = "Types of Vectors",
+                            PublicId = "t_uL6qb2aLmx",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ভেক্টরের যোগ ও বিয়োগ",
+                            NameEn = "Vector Addition and Subtraction",
+                            PublicId = "t_6hRiDij4pu",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ভেক্টরের বিভাজন",
+                            NameEn = "Resolution of Vectors",
+                            PublicId = "t_tVfZNb6f3G",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "আয়ত একক ভেক্টর",
+                            NameEn = "Rectangular Unit Vectors",
+                            PublicId = "t_pHpHNnA8y4",
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "অবস্থান ও সরণ ভেক্টর",
+                            NameEn = "Position and Displacement Vectors",
+                            PublicId = "t_2Cbfaa5mKG",
+                            SortOrder = 6,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "লব্ধি ভেক্টর",
+                            NameEn = "Resultant Vector",
+                            PublicId = "t_MjeZp8g9DP",
+                            SortOrder = 7,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "নদী-নৌকা সমস্যা",
+                            NameEn = "River–Boat Problems",
+                            PublicId = "t_iwKfVJPZ57",
+                            SortOrder = 8,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ডট গুণন",
+                            NameEn = "Dot Product",
+                            PublicId = "t_qsAnJD32ZJ",
+                            SortOrder = 9,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ক্রস গুণন",
+                            NameEn = "Cross Product",
+                            PublicId = "t_4H7xismtrz",
+                            SortOrder = 10,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ভেক্টর ক্যালকুলাস",
+                            NameEn = "Vector Calculus",
+                            PublicId = "t_wS55xjFzjX",
+                            SortOrder = 11,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "সরণ, বেগ ও ত্বরণ",
+                            NameEn = "Displacement, Velocity and Acceleration",
+                            PublicId = "t_F9gVG7ajy5",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "গতির সমীকরণ",
+                            NameEn = "Equations of Motion",
+                            PublicId = "t_83uxwxjjcz",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পড়ন্ত বস্তু",
+                            NameEn = "Falling Bodies",
+                            PublicId = "t_n6aJbb6Fhq",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "প্রক্ষেপক গতি",
+                            NameEn = "Projectile Motion",
+                            PublicId = "t_H36A7JCJ4s",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বৃত্তাকার গতি",
+                            NameEn = "Circular Motion",
+                            PublicId = "t_zu2GYfLakD",
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "পরমাণুর মডেল",
+                            NameEn = "Atomic Models",
+                            PublicId = "t_8KNc8fwPY3",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "কোয়ান্টাম সংখ্যা ও অরবিটাল",
+                            NameEn = "Quantum Numbers and Orbitals",
+                            PublicId = "t_kUPNvaVNxU",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ইলেকট্রন বিন্যাস",
+                            NameEn = "Electron Configuration",
+                            PublicId = "t_My2v7ZfArH",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "দ্রাব্যতা ও দ্রাব্যতা গুণফল",
+                            NameEn = "Solubility and Solubility Product",
+                            PublicId = "t_dVivwJENEh",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "শিখা পরীক্ষা",
+                            NameEn = "Flame Test",
+                            PublicId = "t_nuDmm5qjp3",
+                            SortOrder = 5,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ম্যাট্রিক্সের প্রকারভেদ",
+                            NameEn = "Types of Matrices",
+                            PublicId = "t_CjyfPGfy9Y",
+                            SortOrder = 1,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "ম্যাট্রিক্সের গুণন",
+                            NameEn = "Matrix Multiplication",
+                            PublicId = "t_UALRhggNbY",
+                            SortOrder = 2,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "নির্ণায়কের মান",
+                            NameEn = "Value of a Determinant",
+                            PublicId = "t_TkA2LAL5x5",
+                            SortOrder = 3,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            NameBn = "বিপরীত ম্যাট্রিক্স",
+                            NameEn = "Inverse Matrix",
+                            PublicId = "t_u893ctwU6K",
+                            SortOrder = 4,
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.AdmissionUnit", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Catalogue.Domain.AcademicGroup", "Group")
+                        .WithMany()
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_admission_units_academic_groups_group_id");
+
+                    b.HasOne("SikkhaMontri.Modules.Catalogue.Domain.Institution", "Institution")
+                        .WithMany("Units")
+                        .HasForeignKey("InstitutionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_admission_units_institutions_institution_id");
+
+                    b.Navigation("Group");
+
+                    b.Navigation("Institution");
+                });
+
             modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Batch", b =>
                 {
                     b.HasOne("SikkhaMontri.Modules.Catalogue.Domain.Level", "Level")
@@ -454,9 +3329,94 @@ namespace SikkhaMontri.Modules.Catalogue.Infrastructure.Migrations
                     b.Navigation("Level");
                 });
 
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.BatchSubject", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Catalogue.Domain.Batch", "Batch")
+                        .WithMany()
+                        .HasForeignKey("BatchId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_batch_subjects_batches_batch_id");
+
+                    b.HasOne("SikkhaMontri.Modules.Catalogue.Domain.AcademicGroup", "Group")
+                        .WithMany()
+                        .HasForeignKey("GroupId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .HasConstraintName("fk_batch_subjects_academic_groups_group_id");
+
+                    b.HasOne("SikkhaMontri.Modules.Catalogue.Domain.Subject", "Subject")
+                        .WithMany()
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_batch_subjects_subjects_subject_id");
+
+                    b.Navigation("Batch");
+
+                    b.Navigation("Group");
+
+                    b.Navigation("Subject");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Chapter", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Catalogue.Domain.Paper", "Paper")
+                        .WithMany("Chapters")
+                        .HasForeignKey("PaperId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_chapters_papers_paper_id");
+
+                    b.Navigation("Paper");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Paper", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Catalogue.Domain.Subject", "Subject")
+                        .WithMany("Papers")
+                        .HasForeignKey("SubjectId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_papers_subjects_subject_id");
+
+                    b.Navigation("Subject");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Topic", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Catalogue.Domain.Chapter", "Chapter")
+                        .WithMany("Topics")
+                        .HasForeignKey("ChapterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_topics_chapters_chapter_id");
+
+                    b.Navigation("Chapter");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Chapter", b =>
+                {
+                    b.Navigation("Topics");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Institution", b =>
+                {
+                    b.Navigation("Units");
+                });
+
             modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Level", b =>
                 {
                     b.Navigation("Batches");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Paper", b =>
+                {
+                    b.Navigation("Chapters");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Catalogue.Domain.Subject", b =>
+                {
+                    b.Navigation("Papers");
                 });
 #pragma warning restore 612, 618
         }

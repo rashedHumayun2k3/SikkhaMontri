@@ -16,6 +16,16 @@ public sealed class IdentityDbContext(DbContextOptions<IdentityDbContext> option
     public DbSet<UserSession> Sessions => Set<UserSession>();
     public DbSet<UserAcademicProfile> AcademicProfiles => Set<UserAcademicProfile>();
     public DbSet<UserSettings> UserSettings => Set<UserSettings>();
+    public DbSet<UserOptionalSubject> OptionalSubjects => Set<UserOptionalSubject>();
+}
+
+internal sealed class UserOptionalSubjectConfiguration : IEntityTypeConfiguration<UserOptionalSubject>
+{
+    public void Configure(EntityTypeBuilder<UserOptionalSubject> b)
+    {
+        b.ToTable("user_optional_subjects");
+        b.HasIndex(x => new { x.UserId, x.SubjectId }).IsUnique();
+    }
 }
 
 internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
@@ -43,6 +53,7 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         b.Property(x => x.Status).HasMaxLength(20).IsUnicode(false);
         b.HasOne(x => x.AcademicProfile).WithOne().HasForeignKey<UserAcademicProfile>(p => p.UserId).OnDelete(DeleteBehavior.Cascade);
         b.HasOne(x => x.Settings).WithOne().HasForeignKey<UserSettings>(s => s.UserId).OnDelete(DeleteBehavior.Cascade);
+        b.HasMany(x => x.OptionalSubjects).WithOne().HasForeignKey(o => o.UserId).OnDelete(DeleteBehavior.Cascade);
     }
 }
 

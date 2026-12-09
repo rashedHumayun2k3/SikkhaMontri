@@ -73,8 +73,9 @@ Legend: `[ ]` to do · `[x]` done · **Done when** = acceptance check
 
 ## M2 — Catalogue and question bank (backend + admin)
 
-- [ ] **T2.1 Catalogue tables and API.** Subjects, batch_subjects, papers, chapters, topics, institutions, admission units, standards; `GET /catalog/subjects`, `/catalog/subjects/{id}/tree`, `/catalog/standards`, `/institutions`.
+- [x] **T2.1 Catalogue tables and API.** Subjects, batch_subjects, papers, chapters, topics, institutions, admission units, standards; `GET /catalog/subjects`, `/catalog/subjects/{id}/tree`, `/catalog/standards`, `/institutions`.
   **Done when:** seeded HSC Science data returns correctly; responses are cached with ETag.
+  _Done (10 Dec 2026). Subjects, batch_subjects, papers, chapters, topics, question_standards, institutions, admission_units + SAMPLE seed (HSC Science: 4 science subjects with full NCTB chapter lists, Bangla, English, ICT, GK; topics for 4 chapters; 32 sample institutions incl. 10 boards). Endpoints cached with ETag. Also added the optional (4th) subject and institution link to `PUT /me/academic` (ACC-04) and the optional-subject chips to onboarding step 3. Additions to the DB doc: `subjects.glyph`, `institutions.admission_category`. Counts are 0 until T2.3/M6. 19 new tests (71 total)._
 - [ ] **T2.2 Admin catalogue screens** (ADM-02). CRUD for the catalogue tables.
   **Done when:** an editor can add a chapter and topic and see them in the API.
 - [ ] **T2.3 Question model and API** (QB-04, QB-05). Questions, options, statements, stimuli, CQ parts, standard tags, source papers and their questions; `GET /questions`, `/questions/{id}`, `/papers`, `/papers/{id}`. Answers hidden unless allowed.

@@ -17,6 +17,14 @@ export type LevelsResponse = NonNullable<ApiSchemas['LevelsResponse']>;
 export type LevelDto = NonNullable<ApiSchemas['LevelDto']>;
 export type GroupDto = NonNullable<ApiSchemas['GroupDto']>;
 export type BatchDto = NonNullable<ApiSchemas['BatchDto']>;
+export type SubjectsResponse = NonNullable<ApiSchemas['SubjectsResponse']>;
+export type SubjectDto = NonNullable<ApiSchemas['SubjectDto']>;
+export type SubjectTreeResponse = NonNullable<ApiSchemas['SubjectTreeResponse']>;
+export type PaperNode = NonNullable<ApiSchemas['PaperNode']>;
+export type ChapterNode = NonNullable<ApiSchemas['ChapterNode']>;
+export type TopicNode = NonNullable<ApiSchemas['TopicNode']>;
+export type StandardDto = NonNullable<ApiSchemas['StandardDto']>;
+export type InstitutionDto = NonNullable<ApiSchemas['InstitutionDto']>;
 export type FileDto = NonNullable<FilesSchemas['FileDto']>;
 export type CreateUploadResponse = NonNullable<FilesSchemas['CreateUploadResponse']>;
 

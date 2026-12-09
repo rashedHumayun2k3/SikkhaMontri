@@ -16,7 +16,7 @@ internal static class CurrentUserQuery
     {
         var id = current.PublicId;
         var query = db.Users.AsQueryable();
-        if (withDetails) query = query.Include(u => u.AcademicProfile).Include(u => u.Settings);
+        if (withDetails) query = query.Include(u => u.AcademicProfile).Include(u => u.Settings).Include(u => u.OptionalSubjects);
         var user = await query.FirstOrDefaultAsync(u => u.PublicId == id, ct);
         if (user is null || user.Status == UserStatuses.Deleted) throw Errors.Unauthenticated();
         if (user.Status == UserStatuses.Blocked) throw Errors.Forbidden(ErrorCodes.AccountBlocked);
@@ -39,7 +39,12 @@ public sealed class GetMe(IdentityDbContext db, ICurrentUser current, ICatalogue
         if (user.AcademicProfile is { } p)
         {
             var d = await catalogue.DescribeAsync(p.LevelId, p.GroupId, p.BatchId, ct);
-            academic = new AcademicDto(d.Level, d.Group, d.Batch, p.InstitutionName, p.SscRoll, p.SscRegNo, p.SscBoard,
+            var institution = p.InstitutionId is { } iid ? await catalogue.DescribeInstitutionAsync(iid, ct) : null;
+            var optional = await catalogue.DescribeSubjectsAsync(user.OptionalSubjects.Select(o => o.SubjectId).ToList(), ct);
+            academic = new AcademicDto(d.Level, d.Group, d.Batch,
+                institution is null ? null : new InstitutionRefDto(institution.PublicId, institution.NameBn, institution.NameEn),
+                optional.Select(s => new OptionalSubjectDto(s.Code, s.NameBn, s.NameEn)).ToList(),
+                p.InstitutionName, p.SscRoll, p.SscRegNo, p.SscBoard,
                 p.SscPassingYear, p.CompletedAt);
         }
         return new MeDto(user.PublicId, user.FullName, user.Phone, user.Email, user.AvatarUrl, user.DateOfBirth, user.Gender,
@@ -95,16 +100,34 @@ public sealed class UpdateAcademic(IdentityDbContext db, ICurrentUser current, I
         var choice = await catalogue.ResolveAcademicChoiceAsync(request.LevelCode, request.GroupCode, request.BatchId, ct)
             ?? throw Errors.Validation("batchId", "Choose a batch that belongs to the selected level.");
 
+        var optional = await catalogue.ResolveOptionalSubjectsAsync(choice.BatchId, choice.GroupId,
+                (request.OptionalSubjectCodes ?? []).Distinct().ToList(), ct)
+            ?? throw Errors.Validation("optionalSubjectCodes", "Choose an optional subject of your batch and group.");
+
+        InstitutionInfo? institution = null;
+        if (!string.IsNullOrEmpty(request.InstitutionId))
+        {
+            institution = await catalogue.ResolveInstitutionAsync(request.InstitutionId, ct)
+                ?? throw Errors.Validation("institutionId", "Institution not found.");
+        }
+
         var p = user.AcademicProfile ??= new UserAcademicProfile { UserId = user.Id };
+        p.InstitutionId = institution?.Id;
         p.LevelId = choice.LevelId;
         p.GroupId = choice.GroupId;
         p.BatchId = choice.BatchId;
-        p.InstitutionName = Clean(request.InstitutionName);
+        p.InstitutionName = Clean(request.InstitutionName) ?? institution?.NameBn;
         p.SscRoll = Clean(request.SscRoll);
         p.SscRegNo = Clean(request.SscRegNo);
         p.SscBoard = Clean(request.SscBoard);
         p.SscPassingYear = request.SscPassingYear;
         p.CompletedAt ??= clock.UtcNow;
+
+        var keep = optional.Select(s => s.Id).ToHashSet();
+        user.OptionalSubjects.RemoveAll(o => !keep.Contains(o.SubjectId));
+        foreach (var id in keep.Where(id => user.OptionalSubjects.All(o => o.SubjectId != id)))
+            user.OptionalSubjects.Add(new UserOptionalSubject { UserId = user.Id, SubjectId = id });
+
         await db.SaveChangesAsync(ct);
         return await GetMe.ToDto(user, catalogue, ct);
     }

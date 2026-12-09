@@ -6,9 +6,9 @@ namespace SikkhaMontri.Modules.Catalogue.Infrastructure;
 /// Starting catalogue (levels and groups from the onboarding mockup). Batches are SAMPLE data for
 /// local runs and tests; admins manage the real list later (ADM-02).
 /// </summary>
-internal static class CatalogueSeed
+internal static partial class CatalogueSeed
 {
-    private static readonly DateTime At = new(2026, 12, 9, 0, 0, 0, DateTimeKind.Utc);
+    private static DateTime At => new(2026, 12, 9, 0, 0, 0, DateTimeKind.Utc); // property: partial-class field init order is undefined
 
     public static readonly Level[] Levels =
     [

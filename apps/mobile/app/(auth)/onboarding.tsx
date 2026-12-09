@@ -5,7 +5,7 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect, useState } from 'react';
 import { ActivityIndicator, Pressable, Switch, View, useWindowDimensions } from 'react-native';
 import { errorText } from '@/api/errors';
-import { useLevels, useMe, useSetPhoto, useUpdateAcademic, useUpdateProfile } from '@/api/queries';
+import { useLevels, useMe, useSetPhoto, useSubjects, useUpdateAcademic, useUpdateProfile } from '@/api/queries';
 import { uploadFile } from '@/api/upload';
 import { AuthLayout } from '@/components/shell/AuthLayout';
 import { Avatar } from '@/components/ui/Avatar';
@@ -199,7 +199,8 @@ function StepBatch(props: {
                   style={{ width: `${100 / columns - 3}%`, flexGrow: 1, minHeight: 92, padding: space.md, gap: space.sm, borderRadius: radius.lg, borderWidth: 1.5,
                     borderColor: selected ? colors.primary : colors.border, backgroundColor: selected ? colors.primary50 : colors.surface }}>
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
-                    <LinearGradient colors={TILE_GRADIENTS[i % TILE_GRADIENTS.length]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
+                    <LinearGradient aria-hidden accessible={false} importantForAccessibility="no-hide-descendants"
+                      colors={TILE_GRADIENTS[i % TILE_GRADIENTS.length]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
                       style={{ width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' }}>
                       <Txt weight="bold" color="onPrimary" size="sm">{TILE_GLYPH[l.code] ?? l.nameBn.charAt(0)}</Txt>
                     </LinearGradient>
@@ -246,6 +247,9 @@ function StepExtras({ institution, setInstitution, choice }: {
   const { t, d } = useI18n();
   const { colors, space } = useTheme();
   const updateAcademic = useUpdateAcademic();
+  const subjects = useSubjects(choice.batchId, choice.groupCode);
+  const optionalSubjects = subjects.data?.subjects.filter((s) => s.isOptional) ?? [];
+  const [optional, setOptional] = useState<string | null>(null);
   const reminders = useSettings((s) => s.remindersOptIn);
   const setReminders = useSettings((s) => s.setRemindersOptIn);
   const setUser = useAuth((s) => s.setUser);
@@ -263,6 +267,8 @@ function StepExtras({ institution, setInstitution, choice }: {
         batchId: choice.batchId,
         institutionName: withExtras && institution.trim() ? institution.trim() : null,
         sscRoll: null, sscRegNo: null, sscBoard: null, sscPassingYear: null,
+        optionalSubjectCodes: withExtras && optional ? [optional] : [],
+        institutionId: null,
       });
       await setUser({ id: me.id, name: me.name, batchId: me.academic?.batch?.id ?? null }); // the gate opens Home
     } catch (e) {
@@ -276,7 +282,17 @@ function StepExtras({ institution, setInstitution, choice }: {
       <Header title={t('onboarding.s3Title')} subtitle={t('onboarding.s3Subtitle')} />
       <TextField label={t('onboarding.institution')} value={institution} onChangeText={setInstitution} placeholder={t('onboarding.institutionPlaceholder')}
         maxLength={200} icon={<Ionicons name="school-outline" size={18} color={colors.text3} />} />
-      {/* Optional (4th) subjects need the subjects catalogue (T2.1); the chips are added with it. */}
+      {optionalSubjects.length > 0 ? (
+        <View style={{ gap: space.sm }}>
+          <Txt size="sm" weight="semibold" color="text2">{t('onboarding.optionalSubject')}</Txt>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }} accessibilityRole="radiogroup">
+            {optionalSubjects.map((s) => (
+              <Chip key={s.code} label={d(s.nameBn)} selected={optional === s.code}
+                onPress={() => setOptional(optional === s.code ? null : s.code)} />
+            ))}
+          </View>
+        </View>
+      ) : null}
       <Card tight style={{ flexDirection: 'row', alignItems: 'center', gap: space.md }}>
         <Ionicons name="notifications-outline" size={22} color={colors.primary} />
         <Txt size="sm" style={{ flex: 1 }}>{t('onboarding.reminders')}</Txt>

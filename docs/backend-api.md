@@ -21,9 +21,13 @@ This file records the endpoints as built. The full design is still `backend-api.
 | `POST /v1/auth/logout` | 204. |
 | `GET /v1/me`, `PUT /v1/me` | Profile (`name`, `gender`, `dateOfBirth`, `address`). |
 | `PUT /v1/me/photo` `{ fileId }` | Attaches an `avatar` file through the File Service, detaches the previous one. |
-| `PUT /v1/me/academic` | `{ levelCode, groupCode?, batchId, institutionName?, ssc* }`; first save ends onboarding. |
+| `PUT /v1/me/academic` | `{ levelCode, groupCode?, batchId, institutionName?, ssc*, optionalSubjectCodes?, institutionId? }`; first save ends onboarding. At most one optional (4th) subject, and it must be optional for that batch and group (`optionalSubjectCodes` error otherwise). `GET /me` returns `academic.optionalSubjects` and `academic.institution`. |
 | `GET/PUT /v1/me/settings` | |
 | `GET /v1/catalog/levels` | Levels with groups and batches, `{ code, nameBn, nameEn, batches: [{ id, nameBn, nameEn, examYear, kind }] }`; ETag, `max-age=86400`. |
+| `GET /v1/catalog/subjects?batchId=&group=` | `{ batch, groupCode, subjects: [{ code, nameBn, nameEn, glyph, colour, isOptional, isAdmissionOnly, paperCount, chapterCount, questionCount, solvedCount }] }`. No `group` = every group's subjects. 404 unknown batch; 400 unknown group. ETag. |
+| `GET /v1/catalog/subjects/{code}/tree` | `{ subject, papers: [{ code, paperNo, nameBn, nameEn, chapters: [{ code, chapterNo, nameBn, nameEn, questionCount, solvedCount, topics: [{ id, nameBn, nameEn, questionCount, solvedCount }] }] }] }`. ETag. |
+| `GET /v1/catalog/standards` | `{ standards: [{ code, nameBn, nameEn }] }` — academic, main_book, engineering, medical, varsity. ETag. |
+| `GET /v1/institutions?type=&category=&admissionTarget=&q=&limit=&cursor=` | Cursor-paged list (`limit` 1–100, default 50) of `{ id, type, nameBn, nameEn, shortName, district, isAdmissionTarget, admissionCategory, units: [{ id, nameBn, nameEn, groupCode }] }`. |
 | `GET /.well-known/jwks.json`, `/.well-known/openid-configuration` | Public signing key. |
 | `GET /dev/sms-outbox` | Development only: OTP messages the fake SMS sender "sent". |
 
@@ -43,4 +47,7 @@ File error codes: `file_type_not_allowed`, `file_too_large`, `file_rejected`, `f
 
 - OTP valid 5 minutes, resend after 60 s (starting values; to confirm).
 - `otp_invalid` / `otp_expired` split, with `attemptsLeft`.
+- Subjects and chapters are addressed by their `code` (`phys`, `phys_1_2`), topics by a public id (`t_…`), institutions by `in_…`.
+- `questionCount` / `solvedCount` are 0 until questions (T2.3) and student stats (M6) exist.
+- `/catalog/subjects` takes `batchId` (and `group`) as query parameters instead of reading the signed-in user's profile, so one cached answer serves guests and students alike.
 - Level list follows the onboarding mockup (five tiles: ৫–৮, এসএসসি, দাখিল, এইচএসসি/অ্যাডমিশন, আলিম).

@@ -14,6 +14,10 @@ public static class CatalogueModule
             o.UseModuleSqlServer(connectionString, CatalogueDbContext.SchemaName, typeof(CatalogueDbContext).Assembly.GetName().Name!));
         services.AddMemoryCache();
         services.AddScoped<GetLevels>();
+        services.AddScoped<GetSubjects>();
+        services.AddScoped<GetSubjectTree>();
+        services.AddScoped<GetStandards>();
+        services.AddScoped<GetInstitutions>();
         services.AddScoped<ICatalogueApi, CatalogueApi>();
         return services;
     }
