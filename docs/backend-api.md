@@ -28,6 +28,10 @@ This file records the endpoints as built. The full design is still `backend-api.
 | `GET /v1/catalog/subjects/{code}/tree` | `{ subject, papers: [{ code, paperNo, nameBn, nameEn, chapters: [{ code, chapterNo, nameBn, nameEn, questionCount, solvedCount, topics: [{ id, nameBn, nameEn, questionCount, solvedCount }] }] }] }`. ETag. |
 | `GET /v1/catalog/standards` | `{ standards: [{ code, nameBn, nameEn }] }` — academic, main_book, engineering, medical, varsity. ETag. |
 | `GET /v1/institutions?type=&category=&admissionTarget=&q=&limit=&cursor=` | Cursor-paged list (`limit` 1–100, default 50) of `{ id, type, nameBn, nameEn, shortName, district, isAdmissionTarget, admissionCategory, units: [{ id, nameBn, nameEn, groupCode }] }`. |
+| `GET /v1/questions?subject=&chapter=&topic=&standard=&type=&difficulty=&includeAnswers=&limit=&cursor=` | Published questions (Guest). At least one of subject/chapter/topic. Without a token: at most `guest.question_sample` (10) and no paging (a cursor gives 401). `QuestionDto { id, type, version, body, stimulus?, stimulusOrder, options[{label, body, isCorrect?}], statements[{numeral, body}], cqParts[{part, kind, marks, body, answer?}], answer?, difficulty, marks, subject, chapter?, topic?, standards[], sources[{paperId, label}] }`. Answers only with `includeAnswers=true`. |
+| `GET /v1/questions/{id}?includeAnswers=` | One published question; drafts are 404. |
+| `GET /v1/papers?subject=&paper=&institution=&kind=&year=&filter=&limit=&cursor=` | Published past papers, newest first: `{ id, kind, titleBn, year, sessionLabel, filter, institution?, subject?, durationMin, totalMarks, questionCount, isFree }`. |
+| `GET /v1/papers/{id}?includeAnswers=` | `{ paper, questions: [{ no, marks, question }] }` in paper order. |
 | `GET /.well-known/jwks.json`, `/.well-known/openid-configuration` | Public signing key. |
 | `GET /dev/sms-outbox` | Development only: OTP messages the fake SMS sender "sent". |
 
@@ -50,4 +54,6 @@ File error codes: `file_type_not_allowed`, `file_too_large`, `file_rejected`, `f
 - Subjects and chapters are addressed by their `code` (`phys`, `phys_1_2`), topics by a public id (`t_…`), institutions by `in_…`.
 - `questionCount` / `solvedCount` are 0 until questions (T2.3) and student stats (M6) exist.
 - `/catalog/subjects` takes `batchId` (and `group`) as query parameters instead of reading the signed-in user's profile, so one cached answer serves guests and students alike.
+- Question wording lives in `question_versions.body_json` (body, options, statements, CQ parts, answer) as an immutable snapshot, as the admin doc asks; the database design's `question_options`, `question_statements` and `cq_parts` tables are folded into that JSON. Students only see `published_version`.
+- `isFree` on papers is returned but not enforced until Premium (M8).
 - Level list follows the onboarding mockup (five tiles: ৫–৮, এসএসসি, দাখিল, এইচএসসি/অ্যাডমিশন, আলিম).

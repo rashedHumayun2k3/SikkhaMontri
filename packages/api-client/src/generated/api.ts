@@ -87,6 +87,73 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Published questions by subject, chapter, topic, standard, type or difficulty; answers only with includeAnswers=true. */
+        get: operations["GetQuestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/questions/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get: operations["GetQuestion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/papers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Past board and admission papers, newest first. */
+        get: operations["GetPapers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/papers/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** A paper with its questions in order (read mode). */
+        get: operations["GetPaper"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/otp/send": {
         parameters: {
             query?: never;
@@ -269,6 +336,14 @@ export interface components {
             data: components["schemas"]["InstitutionDto"][] | null;
             meta: components["schemas"]["ApiMeta"];
         };
+        ApiResponseOfIReadOnlyListOfPaperSummaryDto: {
+            data: components["schemas"]["PaperSummaryDto"][] | null;
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfIReadOnlyListOfQuestionDto: {
+            data: components["schemas"]["QuestionDto"][] | null;
+            meta: components["schemas"]["ApiMeta"];
+        };
         ApiResponseOfLevelsResponse: {
             data: components["schemas"]["LevelsResponse"];
             meta: components["schemas"]["ApiMeta"];
@@ -277,8 +352,16 @@ export interface components {
             data: components["schemas"]["MeDto"];
             meta: components["schemas"]["ApiMeta"];
         };
+        ApiResponseOfPaperDetailDto: {
+            data: components["schemas"]["PaperDetailDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
         ApiResponseOfPhotoResponse: {
             data: components["schemas"]["PhotoResponse"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfQuestionDto: {
+            data: components["schemas"]["QuestionDto2"];
             meta: components["schemas"]["ApiMeta"];
         };
         ApiResponseOfSendOtpResponse: {
@@ -346,6 +429,14 @@ export interface components {
             solvedCount: number;
             topics: components["schemas"]["TopicNode"][];
         };
+        CqPartDto: {
+            part: string;
+            kind: string;
+            /** Format: double */
+            marks: number;
+            body: string;
+            answer: string | null;
+        };
         DeviceInfo: {
             platform: string | null;
             name: string | null;
@@ -375,6 +466,11 @@ export interface components {
             admissionCategory: string | null;
             units: components["schemas"]["AdmissionUnitDto"][];
         };
+        InstitutionRef: {
+            id: string;
+            nameBn: string;
+            shortName: string | null;
+        } | null;
         InstitutionRefDto: {
             id: string;
             nameBn: string;
@@ -409,11 +505,30 @@ export interface components {
             onboardingCompleted: boolean;
             academic: components["schemas"]["AcademicDto"];
         } | null;
+        NodeRef: {
+            id: string;
+            nameBn: string;
+            nameEn: string;
+        };
+        NodeRef2: {
+            id: string;
+            nameBn: string;
+            nameEn: string;
+        } | null;
         OptionalSubjectDto: {
             code: string;
             nameBn: string;
             nameEn: string;
         };
+        OptionDto: {
+            label: string;
+            body: string;
+            isCorrect: boolean | null;
+        };
+        PaperDetailDto: {
+            paper: components["schemas"]["PaperSummaryDto"];
+            questions: components["schemas"]["PaperQuestionDto"][];
+        } | null;
         PaperNode: {
             code: string;
             /** Format: int32 */
@@ -421,6 +536,31 @@ export interface components {
             nameBn: string;
             nameEn: string;
             chapters: components["schemas"]["ChapterNode"][];
+        };
+        PaperQuestionDto: {
+            /** Format: int32 */
+            no: number;
+            /** Format: double */
+            marks: number | null;
+            question: components["schemas"]["QuestionDto"];
+        };
+        PaperSummaryDto: {
+            id: string;
+            kind: string;
+            titleBn: string;
+            /** Format: int32 */
+            year: number;
+            sessionLabel: string | null;
+            filter: string | null;
+            institution: components["schemas"]["InstitutionRef"];
+            subject: components["schemas"]["NodeRef2"];
+            /** Format: int32 */
+            durationMin: number | null;
+            /** Format: double */
+            totalMarks: number | null;
+            /** Format: int32 */
+            questionCount: number;
+            isFree: boolean;
         };
         PhotoResponse: {
             avatarUrl: string | null;
@@ -433,6 +573,52 @@ export interface components {
             detail?: string | null;
             instance?: string | null;
         };
+        QuestionDto: {
+            id: string;
+            type: string;
+            /** Format: int32 */
+            version: number;
+            body: string;
+            stimulus: components["schemas"]["StimulusDto"];
+            /** Format: int32 */
+            stimulusOrder: number | null;
+            options: components["schemas"]["OptionDto"][];
+            statements: components["schemas"]["StatementDto"][];
+            cqParts: components["schemas"]["CqPartDto"][];
+            answer: string | null;
+            /** Format: int32 */
+            difficulty: number;
+            /** Format: double */
+            marks: number;
+            subject: components["schemas"]["NodeRef"];
+            chapter: components["schemas"]["NodeRef2"];
+            topic: components["schemas"]["NodeRef2"];
+            standards: string[];
+            sources: components["schemas"]["SourceTagDto"][];
+        };
+        QuestionDto2: {
+            id: string;
+            type: string;
+            /** Format: int32 */
+            version: number;
+            body: string;
+            stimulus: components["schemas"]["StimulusDto"];
+            /** Format: int32 */
+            stimulusOrder: number | null;
+            options: components["schemas"]["OptionDto"][];
+            statements: components["schemas"]["StatementDto"][];
+            cqParts: components["schemas"]["CqPartDto"][];
+            answer: string | null;
+            /** Format: int32 */
+            difficulty: number;
+            /** Format: double */
+            marks: number;
+            subject: components["schemas"]["NodeRef"];
+            chapter: components["schemas"]["NodeRef2"];
+            topic: components["schemas"]["NodeRef2"];
+            standards: string[];
+            sources: components["schemas"]["SourceTagDto"][];
+        } | null;
         RefreshRequest: {
             refreshToken: string;
         };
@@ -468,6 +654,10 @@ export interface components {
             whatsappPhone: string | null;
             whatsappOptIn: boolean;
         };
+        SourceTagDto: {
+            paperId: string;
+            label: string;
+        };
         StandardDto: {
             code: string;
             nameBn: string;
@@ -475,6 +665,14 @@ export interface components {
         };
         StandardsResponse: {
             standards: components["schemas"]["StandardDto"][];
+        } | null;
+        StatementDto: {
+            numeral: string;
+            body: string;
+        };
+        StimulusDto: {
+            id: string;
+            body: string;
         } | null;
         SubjectDto: {
             code: string;
@@ -724,6 +922,158 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    GetQuestions: {
+        parameters: {
+            query?: {
+                Subject?: string;
+                Chapter?: string;
+                Topic?: string;
+                Standard?: string;
+                Type?: string;
+                Difficulty?: number;
+                IncludeAnswers?: boolean;
+                Limit?: number;
+                Cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfIReadOnlyListOfQuestionDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetQuestion: {
+        parameters: {
+            query?: {
+                includeAnswers?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfQuestionDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetPapers: {
+        parameters: {
+            query?: {
+                Subject?: string;
+                Paper?: string;
+                Institution?: string;
+                Kind?: string;
+                Year?: number;
+                Filter?: string;
+                Limit?: number;
+                Cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfIReadOnlyListOfPaperSummaryDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetPaper: {
+        parameters: {
+            query?: {
+                includeAnswers?: boolean;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfPaperDetailDto"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
             };
         };
     };

@@ -14,6 +14,8 @@ using SikkhaMontri.BuildingBlocks.Time;
 using SikkhaMontri.Modules.Admin;
 using SikkhaMontri.Modules.Catalogue;
 using SikkhaMontri.Modules.Catalogue.Api;
+using SikkhaMontri.Modules.Questions;
+using SikkhaMontri.Modules.Questions.Api;
 using SikkhaMontri.Modules.Identity;
 using SikkhaMontri.Modules.Identity.Api;
 using SikkhaMontri.Modules.Identity.Application.Jobs;
@@ -41,6 +43,7 @@ builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.DefaultIgnore
 // Modules
 builder.Services.AddAdminModule(connectionString);
 builder.Services.AddCatalogueModule(connectionString);
+builder.Services.AddQuestionsModule(connectionString);
 builder.Services.AddIdentityModule(builder.Configuration, connectionString);
 
 // Auth: student tokens (aud sm-app). Admin tokens (sm-admin) arrive with T1.8.
@@ -118,6 +121,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapHealthChecks("/health").AllowAnonymous();
 app.MapCatalogueEndpoints();
+app.MapQuestionEndpoints();
 app.MapIdentityEndpoints(app.Environment);
 
 if (jobsEnabled)

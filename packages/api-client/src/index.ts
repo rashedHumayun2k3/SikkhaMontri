@@ -25,6 +25,11 @@ export type ChapterNode = NonNullable<ApiSchemas['ChapterNode']>;
 export type TopicNode = NonNullable<ApiSchemas['TopicNode']>;
 export type StandardDto = NonNullable<ApiSchemas['StandardDto']>;
 export type InstitutionDto = NonNullable<ApiSchemas['InstitutionDto']>;
+export type QuestionDto = NonNullable<ApiSchemas['QuestionDto']>;
+export type OptionDto = NonNullable<ApiSchemas['OptionDto']>;
+export type CqPartDto = NonNullable<ApiSchemas['CqPartDto']>;
+export type PaperSummaryDto = NonNullable<ApiSchemas['PaperSummaryDto']>;
+export type PaperDetailDto = NonNullable<ApiSchemas['PaperDetailDto']>;
 export type FileDto = NonNullable<FilesSchemas['FileDto']>;
 export type CreateUploadResponse = NonNullable<FilesSchemas['CreateUploadResponse']>;
 

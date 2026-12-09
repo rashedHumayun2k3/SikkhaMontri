@@ -337,6 +337,15 @@ namespace SikkhaMontri.Modules.Admin.Infrastructure.Migrations
                             Key = "app.min_version",
                             UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
                             Value = "\"0.0.0\""
+                        },
+                        new
+                        {
+                            Id = 31L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Questions a guest sees per list without signing in",
+                            Key = "guest.question_sample",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Value = "10"
                         });
                 });
 #pragma warning restore 612, 618

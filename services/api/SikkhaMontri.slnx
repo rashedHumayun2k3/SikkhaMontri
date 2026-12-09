@@ -8,6 +8,8 @@
     <Project Path="src/Modules/Admin/Contracts/SikkhaMontri.Modules.Admin.Contracts.csproj" />
     <Project Path="src/Modules/Catalogue/Catalogue/SikkhaMontri.Modules.Catalogue.csproj" />
     <Project Path="src/Modules/Catalogue/Contracts/SikkhaMontri.Modules.Catalogue.Contracts.csproj" />
+    <Project Path="src/Modules/Questions/Questions/SikkhaMontri.Modules.Questions.csproj" />
+    <Project Path="src/Modules/Questions/Contracts/SikkhaMontri.Modules.Questions.Contracts.csproj" />
     <Project Path="src/Modules/Identity/Identity/SikkhaMontri.Modules.Identity.csproj" />
     <Project Path="src/Modules/Identity/Contracts/SikkhaMontri.Modules.Identity.Contracts.csproj" />
   </Folder>

@@ -6,6 +6,7 @@
   <ItemGroup>
     <ProjectReference Include="..\..\..\BuildingBlocks\SikkhaMontri.BuildingBlocks.csproj" />
     <ProjectReference Include="..\Contracts\SikkhaMontri.Modules.Catalogue.Contracts.csproj" />
+    <ProjectReference Include="..\..\Questions\Contracts\SikkhaMontri.Modules.Questions.Contracts.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />

@@ -12,6 +12,7 @@
     <ProjectReference Include="..\Modules\Admin\Admin\SikkhaMontri.Modules.Admin.csproj" />
     <ProjectReference Include="..\Modules\Catalogue\Catalogue\SikkhaMontri.Modules.Catalogue.csproj" />
     <ProjectReference Include="..\Modules\Identity\Identity\SikkhaMontri.Modules.Identity.csproj" />
+    <ProjectReference Include="..\Modules\Questions\Questions\SikkhaMontri.Modules.Questions.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Hangfire.AspNetCore" />

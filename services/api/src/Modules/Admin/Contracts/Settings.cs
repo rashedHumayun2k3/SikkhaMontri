@@ -60,6 +60,9 @@ public static class SettingKeys
     // App
     public static readonly SettingKey<string> AppMinVersion = new("app.min_version", "0.0.0", "Oldest app version allowed (X-App-Version); older gets 426");
 
+    // Guests (requirement analysis: guests browse subjects and "a sample of questions")
+    public static readonly SettingKey<int> GuestQuestionSample = new("guest.question_sample", 10, "Questions a guest sees per list without signing in");
+
     /// <summary>Every key with its default, for seeding.</summary>
     public static IEnumerable<(string Name, object Default, string Description)> All() =>
         typeof(SettingKeys).GetFields()

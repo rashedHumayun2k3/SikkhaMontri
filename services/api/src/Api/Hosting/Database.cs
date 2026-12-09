@@ -2,6 +2,7 @@ using Microsoft.EntityFrameworkCore;
 using SikkhaMontri.Modules.Admin.Infrastructure;
 using SikkhaMontri.Modules.Catalogue.Infrastructure;
 using SikkhaMontri.Modules.Identity.Infrastructure;
+using SikkhaMontri.Modules.Questions.Infrastructure;
 
 namespace SikkhaMontri.Api.Hosting;
 
@@ -16,6 +17,7 @@ public static class Database
             scope.ServiceProvider.GetRequiredService<AdminDbContext>(),
             scope.ServiceProvider.GetRequiredService<CatalogueDbContext>(),
             scope.ServiceProvider.GetRequiredService<IdentityDbContext>(),
+            scope.ServiceProvider.GetRequiredService<QuestionsDbContext>(),
         ];
         foreach (var db in contexts) await db.Database.MigrateAsync(ct);
     }

@@ -3,12 +3,12 @@ using Microsoft.EntityFrameworkCore;
 using SikkhaMontri.BuildingBlocks.Errors;
 using SikkhaMontri.Modules.Catalogue.Domain;
 using SikkhaMontri.Modules.Catalogue.Infrastructure;
+using SikkhaMontri.Modules.Questions.Contracts;
 
 namespace SikkhaMontri.Modules.Catalogue.Application;
 
 // ---------- DTOs ----------
-// questionCount / solvedCount are 0 until questions (T2.3) and per-student stats (M6) exist; the fields are in the
-// contract now so the app's screens do not change shape later.
+// questionCount = published questions (from the Questions module). solvedCount stays 0 until per-student stats (M6).
 
 public sealed record SubjectsResponse(BatchDto Batch, string? GroupCode, IReadOnlyList<SubjectDto> Subjects);
 public sealed record SubjectDto(string Code, string NameBn, string NameEn, string Glyph, string Colour, bool IsOptional,
@@ -33,7 +33,7 @@ public sealed record InstitutionQuery(string? Type, string? Category, bool? Admi
 // ---------- use cases ----------
 
 /// <summary>GET /catalog/subjects?batchId=&amp;group= — the subjects a batch (and group) sees. No group = every group's subjects.</summary>
-public sealed class GetSubjects(CatalogueDbContext db)
+public sealed class GetSubjects(CatalogueDbContext db, IQuestionStats stats)
 {
     public async Task<SubjectsResponse> HandleAsync(string batchId, string? groupCode, CancellationToken ct)
     {
@@ -52,19 +52,21 @@ public sealed class GetSubjects(CatalogueDbContext db)
             .Where(x => x.Subject!.IsActive && x.Subject.DeletedAt == null)
             .Select(x => new
             {
-                x.SortOrder, x.IsOptional, x.Subject!.Code, x.Subject.NameBn, x.Subject.NameEn, x.Subject.Glyph, x.Subject.Colour,
+                x.SortOrder, x.IsOptional, x.SubjectId, x.Subject!.Code, x.Subject.NameBn, x.Subject.NameEn, x.Subject.Glyph, x.Subject.Colour,
                 x.Subject.IsAdmissionOnly,
                 PaperCount = x.Subject.Papers.Count(p => p.DeletedAt == null),
                 ChapterCount = x.Subject.Papers.Where(p => p.DeletedAt == null).SelectMany(p => p.Chapters).Count(c => c.DeletedAt == null),
             })
             .ToListAsync(ct);
 
+        var counts = await stats.CountPublishedAsync(ct);
         // A subject listed for several groups appears once; it is optional only if every listing says so.
         var subjects = rows.GroupBy(r => r.Code)
             .Select(g => (First: g.OrderBy(r => r.SortOrder).First(), Optional: g.All(r => r.IsOptional)))
             .OrderBy(x => x.First.SortOrder)
             .Select(x => new SubjectDto(x.First.Code, x.First.NameBn, x.First.NameEn, x.First.Glyph, x.First.Colour, x.Optional,
-                x.First.IsAdmissionOnly, x.First.PaperCount, x.First.ChapterCount, 0, 0))
+                x.First.IsAdmissionOnly, x.First.PaperCount, x.First.ChapterCount,
+                counts.BySubject.GetValueOrDefault(x.First.SubjectId), 0))
             .ToList();
 
         return new SubjectsResponse(new BatchDto(batch.PublicId, batch.NameBn, batch.NameEn, batch.ExamYear, batch.Kind),
@@ -73,7 +75,7 @@ public sealed class GetSubjects(CatalogueDbContext db)
 }
 
 /// <summary>GET /catalog/subjects/{code}/tree — papers &gt; chapters &gt; topics.</summary>
-public sealed class GetSubjectTree(CatalogueDbContext db)
+public sealed class GetSubjectTree(CatalogueDbContext db, IQuestionStats stats)
 {
     public async Task<SubjectTreeResponse> HandleAsync(string code, CancellationToken ct)
     {
@@ -87,18 +89,19 @@ public sealed class GetSubjectTree(CatalogueDbContext db)
                     p.Code, p.PaperNo, p.NameBn, p.NameEn,
                     Chapters = p.Chapters.OrderBy(c => c.SortOrder).Select(c => new
                     {
-                        c.Code, c.ChapterNo, c.NameBn, c.NameEn,
-                        Topics = c.Topics.OrderBy(t => t.SortOrder).Select(t => new { t.PublicId, t.NameBn, t.NameEn }).ToList(),
+                        c.Id, c.Code, c.ChapterNo, c.NameBn, c.NameEn,
+                        Topics = c.Topics.OrderBy(t => t.SortOrder).Select(t => new { t.Id, t.PublicId, t.NameBn, t.NameEn }).ToList(),
                     }).ToList(),
                 }).ToList(),
             })
             .AsSplitQuery()
             .FirstOrDefaultAsync(ct) ?? throw Errors.NotFound("Subject not found.");
 
+        var counts = await stats.CountPublishedAsync(ct);
         return new SubjectTreeResponse(subject.Ref, subject.Papers
             .Select(p => new PaperNode(p.Code, p.PaperNo, p.NameBn, p.NameEn, p.Chapters
-                .Select(c => new ChapterNode(c.Code, c.ChapterNo, c.NameBn, c.NameEn, 0, 0,
-                    c.Topics.Select(t => new TopicNode(t.PublicId, t.NameBn, t.NameEn, 0, 0)).ToList()))
+                .Select(c => new ChapterNode(c.Code, c.ChapterNo, c.NameBn, c.NameEn, counts.ByChapter.GetValueOrDefault(c.Id), 0,
+                    c.Topics.Select(t => new TopicNode(t.PublicId, t.NameBn, t.NameEn, counts.ByTopic.GetValueOrDefault(t.Id), 0)).ToList()))
                 .ToList()))
             .ToList());
     }
