@@ -1,0 +1,18 @@
+{
+  "name": "sikkhamontri",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "api-client:generate": "npm run generate --workspace @sikkhamontri/api-client",
+    "mobile": "npm run web:local --workspace @sikkhamontri/mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

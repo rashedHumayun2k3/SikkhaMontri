@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Catalogue module: levels, groups, batches (M1). Subjects, papers, chapters, topics, institutions come in T2.1. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\SikkhaMontri.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\Contracts\SikkhaMontri.Modules.Catalogue.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

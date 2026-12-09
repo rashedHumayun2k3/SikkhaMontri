@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="bn" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>পরীক্ষা চলছে · SikkhaMontri UX</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hind-siliguri@5/400.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hind-siliguri@5/500.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hind-siliguri@5/600.css"><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/hind-siliguri@5/700.css">
+<style>
+:root{
+  /* brand */
+  --primary:#4F46E5; --primary-600:#4338CA; --primary-50:#EEF0FF; --on-primary:#fff;
+  --accent:#F59E0B; --accent-50:#FFF6E5;
+  --success:#10B981; --success-50:#E7F8F1;
+  --danger:#EF4444; --danger-50:#FDECEC;
+  --info:#0EA5E9; --info-50:#E6F5FD;
+  --purple:#8B5CF6; --pink:#EC4899; --teal:#14B8A6;
+  /* neutrals */
+  --bg:#F5F6FA; --surface:#FFFFFF; --surface-2:#F0F2F7; --border:#E3E6EE;
+  --text:#0F172A; --text-2:#475569; --text-3:#94A3B8;
+  /* shape */
+  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px; --r-full:999px;
+  --shadow:0 1px 2px rgba(15,23,42,.05),0 4px 16px rgba(15,23,42,.06);
+  --tabbar-h:68px; --topbar-h:56px;
+  --font:"Hind Siliguri","Noto Sans Bengali",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+[data-theme="dark"]{
+  --primary:#6D6AF6; --primary-600:#5B57F0; --primary-50:rgba(109,106,246,.16);
+  --accent-50:rgba(245,158,11,.14); --success-50:rgba(16,185,129,.14);
+  --danger-50:rgba(239,68,68,.14); --info-50:rgba(14,165,233,.14);
+  --bg:#0B1020; --surface:#121A2E; --surface-2:#1A2440; --border:#26324D;
+  --text:#E8ECF5; --text-2:#A9B3C7; --text-3:#6C7791;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 6px 20px rgba(0,0,0,.25);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15px;line-height:1.5;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+input,select,textarea{font:inherit;color:inherit}
+.ic{flex:none;display:inline-block;vertical-align:middle}
+
+/* ---------- app shell ---------- */
+.app{min-height:100vh;display:flex}
+.rail{display:none}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.topbar{position:sticky;top:0;z-index:20;height:var(--topbar-h);display:flex;align-items:center;gap:8px;
+  padding:0 12px 0 8px;background:color-mix(in srgb,var(--surface) 92%,transparent);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar .title{font-weight:600;font-size:17px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.topbar .logo{flex:1}
+.icon-btn{width:40px;height:40px;border-radius:var(--r-full);display:inline-grid;place-items:center;color:var(--text-2);position:relative}
+.icon-btn:hover{background:var(--surface-2)}
+.icon-btn .dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:var(--danger);border:2px solid var(--surface)}
+.stat-pill{display:inline-flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:var(--r-full);
+  background:var(--surface-2);font-weight:600;font-size:13px}
+.stat-pill.flame{color:#EA580C}.stat-pill.pts{color:#B45309}
+[data-theme="dark"] .stat-pill.flame{color:#FB923C}[data-theme="dark"] .stat-pill.pts{color:#FBBF24}
+.content{flex:1;width:100%;max-width:1080px;margin:0 auto;padding:16px 16px calc(var(--tabbar-h) + 24px)}
+.no-tabbar .content{padding-bottom:24px}
+.logo-mark{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:18px;letter-spacing:-.2px}
+.logo-mark .lm{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--primary),var(--purple));font-size:17px}
+
+/* bottom tab bar (mobile) */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;height:var(--tabbar-h);display:flex;align-items:stretch;
+  background:var(--surface);border-top:1px solid var(--border);padding-bottom:env(safe-area-inset-bottom)}
+.tabbar a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  font-size:11.5px;color:var(--text-3);font-weight:500}
+.tabbar a.active{color:var(--primary)}
+.tabbar a.fab{position:relative}
+.tabbar a.fab .fab-in{width:52px;height:52px;margin-top:-26px;border-radius:50%;display:grid;place-items:center;color:#fff;
+  background:linear-gradient(135deg,var(--primary),var(--purple));box-shadow:0 6px 18px rgba(79,70,229,.4);border:4px solid var(--bg)}
+
+/* desktop side rail */
+@media (min-width:900px){
+  .rail{display:flex;flex-direction:column;gap:4px;width:248px;flex:none;position:sticky;top:0;height:100vh;
+    padding:16px 12px;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto}
+  .rail .logo-mark{padding:6px 10px 18px}
+  .rail a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:var(--r-md);color:var(--text-2);font-weight:500}
+  .rail a:hover{background:var(--surface-2)}
+  .rail a.active{background:var(--primary-50);color:var(--primary);font-weight:600}
+  .rail .rail-sep{height:1px;background:var(--border);margin:10px 8px}
+  .rail .rail-user{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px;border-radius:var(--r-md);background:var(--surface-2)}
+  .tabbar{display:none}
+  .content{padding:24px 32px 40px}
+  .topbar{padding:0 24px}
+  .topbar .mobile-only{display:none}
+  .desktop-only{display:initial}
+}
+@media (max-width:899px){.desktop-only{display:none!important}}
+
+/* ---------- layout helpers ---------- */
+.stack{display:flex;flex-direction:column;gap:16px}
+.stack-sm{display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:12px}
+.row-sm{display:flex;align-items:center;gap:6px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (min-width:600px){.sm-g3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm-g4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (min-width:900px){.md-g2{grid-template-columns:repeat(2,minmax(0,1fr))}.md-g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .md-g4{grid-template-columns:repeat(4,minmax(0,1fr))}.md-g6{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .split{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+  .split-even{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}}
+.split>*,.split-even>*{min-width:0}
+@media (max-width:899px){.split,.split-even{display:flex;flex-direction:column;gap:16px}}
+.scroll-x{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 16px;margin:0 -16px;padding:2px 16px 6px;scrollbar-width:none}
+.scroll-x::-webkit-scrollbar{display:none}
+.scroll-x>*{scroll-snap-align:start;flex:none}
+@media (min-width:900px){.scroll-x{margin:0;padding:2px 0 6px;scroll-padding:0}}
+.center{text-align:center}
+.muted{color:var(--text-2)}.faint{color:var(--text-3)}
+.xs{font-size:12px}.sm{font-size:13.5px}.lg{font-size:17px}.xl{font-size:22px}.xxl{font-size:30px}
+.b{font-weight:600}.bb{font-weight:700}
+.mt4{margin-top:4px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}.mt24{margin-top:24px}
+.hide{display:none!important}
+.clamp2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
+/* ---------- components ---------- */
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r-lg);padding:16px}
+.card.flat{box-shadow:none}
+.card.tight{padding:12px}
+.card.hero{background:linear-gradient(135deg,var(--primary),var(--purple));color:#fff;border:0}
+.card.hero .muted{color:rgba(255,255,255,.8)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.section-head h2{font-size:17px;font-weight:700}
+.section-head a{font-size:13.5px;color:var(--primary);font-weight:600}
+h1.page-title{font-size:22px;font-weight:700;letter-spacing:-.2px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;padding:0 18px;border-radius:var(--r-md);
+  font-weight:600;font-size:15px;border:1px solid transparent;white-space:nowrap}
+.btn-primary{background:var(--primary);color:var(--on-primary)}
+.btn-primary:hover{background:var(--primary-600)}
+.btn-secondary{background:var(--primary-50);color:var(--primary)}
+.btn-outline{border-color:var(--border);background:var(--surface);color:var(--text)}
+.btn-ghost{color:var(--primary)}
+.btn-danger{background:var(--danger-50);color:var(--danger)}
+.btn-lg{height:52px;font-size:16px;border-radius:14px}
+.btn-sm{height:34px;padding:0 12px;font-size:13.5px;border-radius:10px}
+.btn-block{width:100%}
+.btn[disabled]{opacity:.45;pointer-events:none}
+
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:var(--r-full);
+  border:1px solid var(--border);background:var(--surface);font-size:13.5px;font-weight:500;white-space:nowrap;color:var(--text-2)}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.chip .count{font-size:12px;opacity:.75}
+.badge{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 8px;border-radius:var(--r-full);font-size:11.5px;font-weight:600;white-space:nowrap}
+.badge.primary{background:var(--primary-50);color:var(--primary)}
+.badge.success{background:var(--success-50);color:var(--success)}
+.badge.danger{background:var(--danger-50);color:var(--danger)}
+.badge.warn{background:var(--accent-50);color:#B45309}
+.badge.info{background:var(--info-50);color:var(--info)}
+.badge.neutral{background:var(--surface-2);color:var(--text-2)}
+.badge.live{background:var(--danger);color:#fff}
+[data-theme="dark"] .badge.warn{color:#FBBF24}
+
+.seg{display:flex;padding:4px;border-radius:var(--r-md);background:var(--surface-2);gap:4px}
+.seg button,.seg a{flex:1;height:38px;border-radius:9px;font-weight:600;font-size:14px;color:var(--text-2);display:grid;place-items:center;white-space:nowrap;padding:0 10px}
+.seg .on{background:var(--surface);color:var(--text);box-shadow:var(--shadow)}
+.tabs{display:flex;gap:20px;border-bottom:1px solid var(--border);overflow-x:auto;scrollbar-width:none}
+.tabs a,.tabs button{padding:10px 0 12px;font-weight:600;color:var(--text-3);white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs .on{color:var(--primary);border-color:var(--primary)}
+
+.progress{height:8px;border-radius:var(--r-full);background:var(--surface-2);overflow:hidden}
+.progress>i{display:block;height:100%;border-radius:inherit;background:var(--primary)}
+.progress.success>i{background:var(--success)}.progress.warn>i{background:var(--accent)}
+.progress.thin{height:5px}
+
+.avatar{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;font-weight:700;color:#fff;flex:none;font-size:15px}
+.avatar.sm{width:32px;height:32px;font-size:13px}.avatar.lg{width:72px;height:72px;font-size:28px}.avatar.xl{width:88px;height:88px;font-size:34px}
+
+.list{display:flex;flex-direction:column}
+.list-item{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.list-item:last-child{border-bottom:0}
+.list-item .chev{color:var(--text-3)}
+
+.tile-icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;font-weight:700;font-size:18px}
+.t-indigo{background:#EEF0FF;color:#4F46E5}.t-amber{background:#FFF4DE;color:#D97706}.t-green{background:#E3F7EE;color:#059669}
+.t-pink{background:#FDE8F3;color:#DB2777}.t-sky{background:#E2F3FD;color:#0284C7}.t-purple{background:#F1EAFE;color:#7C3AED}
+.t-red{background:#FDE8E8;color:#DC2626}.t-teal{background:#DDF6F3;color:#0D9488}.t-orange{background:#FFEDDF;color:#EA580C}
+.t-slate{background:#EEF1F5;color:#475569}
+[data-theme="dark"] .t-indigo{background:rgba(99,102,241,.18);color:#A5B4FC}[data-theme="dark"] .t-amber{background:rgba(245,158,11,.16);color:#FCD34D}
+[data-theme="dark"] .t-green{background:rgba(16,185,129,.16);color:#6EE7B7}[data-theme="dark"] .t-pink{background:rgba(236,72,153,.16);color:#F9A8D4}
+[data-theme="dark"] .t-sky{background:rgba(14,165,233,.16);color:#7DD3FC}[data-theme="dark"] .t-purple{background:rgba(139,92,246,.18);color:#C4B5FD}
+[data-theme="dark"] .t-red{background:rgba(239,68,68,.16);color:#FCA5A5}[data-theme="dark"] .t-teal{background:rgba(20,184,166,.16);color:#5EEAD4}
+[data-theme="dark"] .t-orange{background:rgba(234,88,12,.16);color:#FDBA74}[data-theme="dark"] .t-slate{background:rgba(148,163,184,.14);color:#CBD5E1}
+
+.input{width:100%;height:48px;border-radius:var(--r-md);border:1px solid var(--border);background:var(--surface);padding:0 14px;outline:none}
+.input:focus{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-50)}
+textarea.input{height:auto;padding:12px 14px;resize:vertical}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13.5px;font-weight:600;color:var(--text-2)}
+.search{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;border-radius:var(--r-md);background:var(--surface);border:1px solid var(--border);color:var(--text-3)}
+.search input{border:0;outline:0;background:none;flex:1;color:var(--text)}
+
+.switch{width:46px;height:28px;border-radius:var(--r-full);background:var(--border);position:relative;flex:none;transition:.2s}
+.switch::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+.switch.on{background:var(--primary)}.switch.on::after{left:21px}
+.check{width:22px;height:22px;border-radius:6px;border:2px solid var(--border);display:grid;place-items:center;flex:none;color:#fff}
+.check.on{background:var(--primary);border-color:var(--primary)}
+
+/* MCQ option */
+.opt{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;padding:12px 14px;border-radius:var(--r-md);
+  border:1.5px solid var(--border);background:var(--surface);font-size:15px}
+.opt .lbl{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--surface-2);font-weight:600;font-size:14px}
+.opt .ot{padding-top:2px}
+.opt.sel{border-color:var(--primary);background:var(--primary-50)}.opt.sel .lbl{background:var(--primary);color:#fff}
+.opt.right{border-color:var(--success);background:var(--success-50)}.opt.right .lbl{background:var(--success);color:#fff}
+.opt.wrong{border-color:var(--danger);background:var(--danger-50)}.opt.wrong .lbl{background:var(--danger);color:#fff}
+.math{font-family:"Cambria Math","STIX Two Math","Times New Roman",serif;font-style:italic}
+
+/* sticky CTA above tab bar */
+.cta-bar{position:fixed;left:0;right:0;bottom:var(--tabbar-h);z-index:25;padding:12px 16px;background:var(--surface);border-top:1px solid var(--border)}
+.no-tabbar .cta-bar{bottom:0;padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+@media (min-width:900px){.cta-bar{position:sticky;bottom:0;left:auto;right:auto;margin:16px -32px -40px;padding:16px 32px}}
+
+.thumb{border-radius:var(--r-md);aspect-ratio:16/9;display:flex;align-items:flex-end;padding:10px;color:#fff;position:relative;overflow:hidden}
+.thumb .play{position:absolute;inset:0;display:grid;place-items:center}
+.thumb .play span{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(4px);display:grid;place-items:center}
+.g-indigo{background:linear-gradient(135deg,#4F46E5,#7C3AED)}.g-teal{background:linear-gradient(135deg,#0D9488,#0EA5E9)}
+.g-rose{background:linear-gradient(135deg,#E11D48,#F97316)}.g-green{background:linear-gradient(135deg,#059669,#84CC16)}
+.g-amber{background:linear-gradient(135deg,#D97706,#EF4444)}.g-sky{background:linear-gradient(135deg,#0284C7,#6366F1)}
+.g-slate{background:linear-gradient(135deg,#334155,#64748B)}
+
+.empty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:32px 16px;text-align:center;color:var(--text-2)}
+.empty .ei{width:64px;height:64px;border-radius:50%;background:var(--surface-2);display:grid;place-items:center;color:var(--text-3)}
+.divider{height:1px;background:var(--border)}
+.kbd-note{font-size:12px;color:var(--text-3)}
+.lock-overlay{position:relative}
+.lock-overlay::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(transparent,var(--surface) 85%)}
+
+
+/* interaction helpers */
+.check:not(.on) .ic{display:none}
+.acc .acc-body{display:none}.acc.acc-open .acc-body{display:block}
+.acc [data-acc]{cursor:pointer}.acc .acc-chev{transition:transform .2s}.acc.acc-open .acc-chev{transform:rotate(180deg)}
+[data-tg],[data-single],[data-toggle],[data-open],[data-q],[data-reveal],[data-acc],[data-step]{cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:60;background:rgba(15,23,42,.45);display:flex;align-items:flex-end;justify-content:center}
+.sheet>.sheet-in{background:var(--surface);width:100%;max-width:560px;max-height:88vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 20px 28px}
+.sheet .sheet-grab{width:40px;height:4px;border-radius:4px;background:var(--border);margin:0 auto 14px}
+@media (min-width:900px){.sheet{align-items:center}.sheet>.sheet-in{border-radius:24px}}
+.toast{position:fixed;left:50%;bottom:calc(var(--tabbar-h) + 16px);transform:translateX(-50%);z-index:70;background:#0F172A;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;box-shadow:var(--shadow)}
+@media (min-width:900px){.toast{bottom:24px}}
+.opt{cursor:pointer}
+.icon-btn.on{color:var(--primary)}
+.card.on{border-color:var(--primary);background:var(--primary-50)}
+button.card{width:100%;font:inherit;color:inherit}
+.icon-btn.on svg{fill:currentColor}
+.choice{cursor:pointer}
+
+/* annotation for designers/devs (shown on every screen) */
+.ux-note{margin-top:28px;border:1px dashed var(--border);border-radius:var(--r-lg);padding:14px 16px;font-size:13px;color:var(--text-2);background:var(--surface)}
+.ux-note b{color:var(--text)}
+.ux-note ul{margin:6px 0 0 18px}
+.exam-top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--border)}
+.timer{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:999px;background:var(--danger-50);color:var(--danger);font-weight:700;font-variant-numeric:tabular-nums}
+.pal{width:40px;height:40px;border-radius:10px;font-weight:600;font-size:14px;background:var(--surface-2);color:var(--text-2)}
+.pal.ans{background:var(--primary);color:#fff}.pal.skp{background:var(--accent-50);color:#B45309}.pal.on{outline:2px solid var(--primary);outline-offset:1px}
+.rail{display:none!important}</style>
+
+<script>
+(function(){try{var t=localStorage.getItem('sm-theme');if(t)document.documentElement.setAttribute('data-theme',t);}catch(e){}})();
+function toggleTheme(){var d=document.documentElement;var n=d.getAttribute('data-theme')==='dark'?'light':'dark';
+d.setAttribute('data-theme',n);try{localStorage.setItem('sm-theme',n);}catch(e){}}
+</script>
+
+</head>
+<body class="no-tabbar">
+<div class="app">
+<aside class="rail"><span class="logo-mark"><span class="lm">শ</span>SikkhaMontri</span><a href="04-home.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>হোম</span></a><a href="05-question-bank.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5V5a2 2 0 0 1 2-2h13v15H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/><path d="M8 7h7"/></svg><span>প্রশ্নব্যাংক</span></a><a href="09-mock-builder.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3h6v3H9z"/><path d="M7 5H5v16h14V5h-2"/><path d="m9 14 2 2 4-4"/></svg><span>পরীক্ষা</span></a><a href="13-lessons.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></svg><span>লেসন</span></a><a href="16-ai-chat.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15v4M17 17h4"/></svg><span>SikkhaMontri AI</span></a><div class="rail-sep"></div><a href="18-leaderboard.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4a3.5 3.5 0 0 0 4 4.5M16 6h4a3.5 3.5 0 0 1-4 4.5M12 13v4M8 21h8M9.5 17h5"/></svg><span>লিডারবোর্ড</span></a><a href="19-progress.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/></svg><span>প্রোগ্রেস</span></a><a href="20-history.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5M12 7v5l3 2"/></svg><span>হিস্ট্রি</span></a><a href="21-friends.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14a6 6 0 0 1 3.5 6"/></svg><span>বন্ধুরা</span></a><div class="rail-sep"></div><a href="22-premium.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 8 4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg><span>প্রিমিয়াম</span></a><a href="24-settings.html" class=""><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><span>সেটিংস</span></a><a class="rail-user" href="19-progress.html"><span class="avatar sm" style="background:#F97316">H</span><span class="grow"><span class="b sm" style="display:block">Humayun Rashed</span><span class="xs faint">এইচএসসি ২০২৭</span></span></a></aside>
+<div class="main">
+<header class="topbar"><button class="icon-btn" data-open="leave" aria-label="বের হও"><svg class="ic " width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg></button><span class="title">পদার্থবিজ্ঞান · মক</span><div class="row-sm"><span class="timer"><svg class="ic " width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>১৪:২২</span><button class="icon-btn mobile-only" data-open="palette-sheet" aria-label="প্রশ্ন তালিকা"><svg class="ic " width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></button></div></header>
+<main class="content">
+
+<div class="split">
+<div class="stack"><div data-tp="eq" data-tv="7" class="stack"><div class="row between"><span class="badge primary">প্রশ্ন ৭ / ২৫ · ভেক্টর</span><div class="row-sm"><button class="icon-btn" style="width:34px;height:34px" data-toggle="on" data-toast="প্রশ্ন চিহ্নিত হয়েছে"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2 4 2 4H5"/></svg></button></div></div>
+  <div class="progress thin"><i style="width:28%"></i></div>
+  <div class="card"><p class="lg">যদি <span class="math">|A| = |B|</span> হয় এবং <span class="math">A</span> ও <span class="math">B</span> এর মধ্যবর্তী কোণ ৬০° হয়, তবে লব্ধি ভেক্টর <span class="math">A</span> এর সাথে কত কোণ তৈরি করে?</p><div class="stack-sm mt16"><button class="opt " data-single="eq0" data-onclass="sel"><span class="lbl">ক</span><span class="ot">০°</span></button><button class="opt sel" data-single="eq0" data-onclass="sel"><span class="lbl">খ</span><span class="ot">৩০°</span></button><button class="opt " data-single="eq0" data-onclass="sel"><span class="lbl">গ</span><span class="ot">৪৫°</span></button><button class="opt " data-single="eq0" data-onclass="sel"><span class="lbl">ঘ</span><span class="ot">৬০°</span></button></div></div>
+  <div class="row" style="gap:10px"><button class="btn btn-outline grow" data-toast="আগের প্রশ্ন (ডেমোতে ৭–৯ চালু)"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> আগের</button><button class="btn btn-outline" data-toast="প্রশ্ন স্কিপ করা হয়েছে" data-tg=eq data-tv=8><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 9 7-9 7z"/><path d="M18 5v14"/></svg> স্কিপ</button><button class="btn btn-primary grow" data-tg=eq data-tv=8>পরের <svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div><div data-tp="eq" data-tv="8" class="stack hide"><div class="row between"><span class="badge primary">প্রশ্ন ৮ / ২৫ · ভেক্টর</span><div class="row-sm"><button class="icon-btn" style="width:34px;height:34px" data-toggle="on" data-toast="প্রশ্ন চিহ্নিত হয়েছে"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2 4 2 4H5"/></svg></button></div></div>
+  <div class="progress thin"><i style="width:32%"></i></div>
+  <div class="card"><p class="lg"><span class="math">r = xi + yj + zk</span> হলে <span class="math">∇·r</span> = কত?</p><div class="stack-sm mt16"><button class="opt " data-single="eq1" data-onclass="sel"><span class="lbl">ক</span><span class="ot">১</span></button><button class="opt " data-single="eq1" data-onclass="sel"><span class="lbl">খ</span><span class="ot">২</span></button><button class="opt " data-single="eq1" data-onclass="sel"><span class="lbl">গ</span><span class="ot">৩</span></button><button class="opt " data-single="eq1" data-onclass="sel"><span class="lbl">ঘ</span><span class="ot">৪</span></button></div></div>
+  <div class="row" style="gap:10px"><button class="btn btn-outline grow" data-tg=eq data-tv=7><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> আগের</button><button class="btn btn-outline" data-toast="প্রশ্ন স্কিপ করা হয়েছে" data-tg=eq data-tv=9><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 9 7-9 7z"/><path d="M18 5v14"/></svg> স্কিপ</button><button class="btn btn-primary grow" data-tg=eq data-tv=9>পরের <svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div><div data-tp="eq" data-tv="9" class="stack hide"><div class="row between"><span class="badge primary">প্রশ্ন ৯ / ২৫ · গতিবিদ্যা</span><div class="row-sm"><button class="icon-btn" style="width:34px;height:34px" data-toggle="on" data-toast="প্রশ্ন চিহ্নিত হয়েছে"><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h12l-2 4 2 4H5"/></svg></button></div></div>
+  <div class="progress thin"><i style="width:36%"></i></div>
+  <div class="card"><p class="lg">একটি বস্তু স্থির অবস্থান থেকে ২ মি/সে² সুষম ত্বরণে চলে। ৫ সেকেন্ডে অতিক্রান্ত দূরত্ব কত?</p><div class="stack-sm mt16"><button class="opt " data-single="eq2" data-onclass="sel"><span class="lbl">ক</span><span class="ot">১০ মি</span></button><button class="opt " data-single="eq2" data-onclass="sel"><span class="lbl">খ</span><span class="ot">২০ মি</span></button><button class="opt " data-single="eq2" data-onclass="sel"><span class="lbl">গ</span><span class="ot">২৫ মি</span></button><button class="opt " data-single="eq2" data-onclass="sel"><span class="lbl">ঘ</span><span class="ot">৫০ মি</span></button></div></div>
+  <div class="row" style="gap:10px"><button class="btn btn-outline grow" data-tg=eq data-tv=8><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg> আগের</button><button class="btn btn-outline" data-toast="প্রশ্ন স্কিপ করা হয়েছে" ><svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 9 7-9 7z"/><path d="M18 5v14"/></svg> স্কিপ</button><button class="btn btn-primary grow" data-open=sub>শেষ <svg class="ic " width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button></div></div></div>
+<div class="card desktop-only"><div class="row between"><div class="b">প্রশ্ন তালিকা</div><span class="xs faint">৫ উত্তর · ১ স্কিপ</span></div>
+  <div class="row-sm wrap mt12" style="gap:8px"><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১</button><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২</button><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">৩</button><button class="pal skp " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">৪</button><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">৫</button><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">৬</button><button class="pal  on" data-tg="eq" data-tv="7">৭</button><button class="pal  " data-tg="eq" data-tv="8">৮</button><button class="pal  " data-tg="eq" data-tv="9">৯</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১০</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১১</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১২</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৩</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৪</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৫</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৬</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৭</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৮</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৯</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২০</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২১</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২২</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২৩</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২৪</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২৫</button></div>
+  <div class="row-sm wrap xs muted mt12" style="gap:12px"><span class="row-sm"><i style="width:10px;height:10px;border-radius:3px;background:var(--primary)"></i>উত্তর দিয়েছো</span><span class="row-sm"><i style="width:10px;height:10px;border-radius:3px;background:var(--accent)"></i>স্কিপ</span><span class="row-sm"><i style="width:10px;height:10px;border-radius:3px;background:var(--surface-2);border:1px solid var(--border)"></i>বাকি</span></div><button class="btn btn-danger btn-block mt16" data-open="sub">জমা দাও</button></div>
+</div>
+<div class="sheet hide" id="palette-sheet"><div class="sheet-in"><div class="sheet-grab"></div><div class="row between"><div class="b">প্রশ্ন তালিকা</div><span class="xs faint">৫ উত্তর · ১ স্কিপ</span></div>
+  <div class="row-sm wrap mt12" style="gap:8px"><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১</button><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২</button><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">৩</button><button class="pal skp " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">৪</button><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">৫</button><button class="pal ans " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">৬</button><button class="pal  on" data-tg="eq" data-tv="7">৭</button><button class="pal  " data-tg="eq" data-tv="8">৮</button><button class="pal  " data-tg="eq" data-tv="9">৯</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১০</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১১</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১২</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৩</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৪</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৫</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৬</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৭</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৮</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">১৯</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২০</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২১</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২২</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২৩</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২৪</button><button class="pal  " data-toast="ডেমোতে ৭, ৮, ৯ নম্বর প্রশ্ন খোলা যায়">২৫</button></div>
+  <div class="row-sm wrap xs muted mt12" style="gap:12px"><span class="row-sm"><i style="width:10px;height:10px;border-radius:3px;background:var(--primary)"></i>উত্তর দিয়েছো</span><span class="row-sm"><i style="width:10px;height:10px;border-radius:3px;background:var(--accent)"></i>স্কিপ</span><span class="row-sm"><i style="width:10px;height:10px;border-radius:3px;background:var(--surface-2);border:1px solid var(--border)"></i>বাকি</span></div><div class="row mt16" style="gap:10px"><button class="btn btn-outline grow" data-close>বন্ধ করো</button><button class="btn btn-danger grow" data-close data-open="sub">জমা দাও</button></div></div></div>
+<div class="sheet hide" id="sub"><div class="sheet-in">
+  <div class="center"><span class="tile-icon t-amber" style="margin:0 auto;width:56px;height:56px"><svg class="ic " width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg></span>
+  <div class="lg b mt12">পরীক্ষা জমা দেবে?</div><p class="sm muted mt4">১৯টি প্রশ্নের উত্তর এখনো দাওনি। সময় বাকি ১৪:২২।</p></div>
+  <div class="grid g3 mt16 center"><div class="card tight"><div class="b" style="color:var(--success)">৫</div><div class="xs faint">উত্তর</div></div><div class="card tight"><div class="b" style="color:#B45309">১</div><div class="xs faint">স্কিপ</div></div><div class="card tight"><div class="b">১৯</div><div class="xs faint">বাকি</div></div></div>
+  <div class="row mt16" style="gap:10px"><button class="btn btn-outline grow" data-close>ফিরে যাও</button><a class="btn btn-primary grow" href="12-exam-result.html">জমা দাও</a></div>
+</div></div>
+<div class="sheet hide" id="leave"><div class="sheet-in"><div class="lg b">পরীক্ষা থেকে বের হবে?</div><p class="sm muted mt8">পরীক্ষা চলতে থাকবে এবং সময় শেষ হলে নিজে থেকেই জমা হবে। যেকোনো সময় ফিরে আসতে পারবে।</p>
+  <div class="row mt16" style="gap:10px"><button class="btn btn-primary grow" data-close>পরীক্ষায় থাকো</button><a class="btn btn-outline grow" href="09-mock-builder.html">বের হও</a></div></div></div>
+<div class="ux-note"><b>UX notes for React Native</b><ul><li>Full-screen exam: no tab bar or side rail; the back arrow asks before leaving. Timer turns red under 5 minutes.</li><li>Questions 7–9 are live in this mockup: options select, ‘পরের/আগের/স্কিপ’ move between them, the palette jumps, ‘শেষ’ opens the submit sheet.</li><li>On phones the palette opens as a bottom sheet from the grid icon; on desktop it sits in the right column.</li></ul></div>
+</main>
+</div>
+</div>
+
+
+<script>
+(function(){
+function all(sel){return Array.prototype.slice.call(document.querySelectorAll(sel));}
+function toast(msg){var t=document.createElement('div');t.className='toast';t.textContent=msg;document.body.appendChild(t);setTimeout(function(){t.remove()},1800);}
+window.smToast=toast;
+document.addEventListener('click',function(e){
+  var el;
+  if((el=e.target.closest('[data-tg]'))){var g=el.getAttribute('data-tg'),v=el.getAttribute('data-tv');
+    all('[data-tg="'+g+'"]').forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tv')===v)});
+    all('[data-tp="'+g+'"]').forEach(function(p){p.classList.toggle('hide',p.getAttribute('data-tv')!==v)});
+    all('[data-fi="'+g+'"]').forEach(function(p){var c=(p.getAttribute('data-fc')||'').split(' ');p.classList.toggle('hide',!(v==='all'||c.indexOf(v)>=0))});
+    all('[data-label="'+g+'"]').forEach(function(p){p.textContent=el.getAttribute('data-lt')||el.textContent.trim()});
+  }
+  if((el=e.target.closest('[data-single]'))){var g2=el.getAttribute('data-single'),cl=el.getAttribute('data-onclass')||'on';
+    all('[data-single="'+g2+'"]').forEach(function(b){b.classList.toggle(cl,b===el);var c=b.querySelector('.check');if(c)c.classList.toggle('on',b===el)});}
+  if((el=e.target.closest('[data-toggle]'))){var c2=el.getAttribute('data-toggle')||'on';el.classList.toggle(c2);var ck=el.querySelector('.check');if(ck&&ck!==el)ck.classList.toggle('on',el.classList.contains(c2));}
+  if((el=e.target.closest('[data-acc]'))){var a=el.closest('.acc');if(a)a.classList.toggle('acc-open');}
+  if((el=e.target.closest('[data-open]'))){var s=document.getElementById(el.getAttribute('data-open'));if(s){s.classList.remove('hide');e.preventDefault();}}
+  if((el=e.target.closest('[data-close]'))){var sh=el.closest('.sheet');if(sh)sh.classList.add('hide');}
+  if(e.target.classList&&e.target.classList.contains('sheet'))e.target.classList.add('hide');
+  if((el=e.target.closest('[data-q-show]'))){all('[data-q="'+el.getAttribute('data-q-show')+'"][data-correct="1"]').forEach(function(o){o.classList.add('right')});}
+  if((el=e.target.closest('[data-reveal]'))){var r=document.getElementById(el.getAttribute('data-reveal'));if(r){r.classList.remove('hide');if(!el.hasAttribute('data-keep'))el.classList.add('hide');}}
+  if((el=e.target.closest('[data-q]'))){var q=el.getAttribute('data-q'),opts=all('[data-q="'+q+'"]');
+    if(!opts.some(function(o){return o.classList.contains('right')})){opts.forEach(function(o){if(o.getAttribute('data-correct')==='1')o.classList.add('right')});
+      if(el.getAttribute('data-correct')!=='1')el.classList.add('wrong');var ex=document.getElementById('ex-'+q);if(ex)ex.classList.remove('hide');}}
+  if((el=e.target.closest('[data-step]'))){var t=document.getElementById(el.getAttribute('data-target'));if(t){var n=parseInt(t.getAttribute('data-val')||'0',10)+parseInt(el.getAttribute('data-step'),10);
+    var mn=parseInt(t.getAttribute('data-min')||'0',10),mx=parseInt(t.getAttribute('data-max')||'999',10);n=Math.max(mn,Math.min(mx,n));t.setAttribute('data-val',n);
+    t.textContent=String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]});}}
+  if((el=e.target.closest('[data-fill]'))){var inp=document.getElementById(el.getAttribute('data-target')||'composer');if(inp){inp.value=el.getAttribute('data-fill');inp.focus();}}
+  if((el=e.target.closest('[data-toast]'))){toast(el.getAttribute('data-toast'));}
+});
+document.addEventListener('DOMContentLoaded',function(){var h=location.hash.slice(1);if(h){var b=document.querySelector('[data-hash="'+h+'"]');if(b)b.click();}});
+})();
+</script>
+
+
+</body>
+</html>

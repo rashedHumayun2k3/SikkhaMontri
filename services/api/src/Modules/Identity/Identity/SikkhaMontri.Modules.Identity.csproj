@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Identity module: users, sign-in (OTP, Google), sessions, profile, academic profile, app settings. -->
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\SikkhaMontri.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\Contracts\SikkhaMontri.Modules.Identity.Contracts.csproj" />
+    <ProjectReference Include="..\..\Admin\Contracts\SikkhaMontri.Modules.Admin.Contracts.csproj" />
+    <ProjectReference Include="..\..\Catalogue\Contracts\SikkhaMontri.Modules.Catalogue.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
+    <PackageReference Include="Google.Apis.Auth" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="SikkhaMontri.Api.Tests" />
+  </ItemGroup>
+</Project>

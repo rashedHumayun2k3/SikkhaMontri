@@ -1,0 +1,36 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+TestResults/
+*.log
+
+# Secrets — never commit (copy from *.example.json)
+appsettings.*.secrets.json
+!appsettings.*.secrets.example.json
+.env
+.env.*
+!.env.example
+
+# Runtime data (local storage, generated dev keys, logs)
+App_Data/
+services/api/src/Api/keys/
+
+# Node / Expo
+node_modules/
+.expo/
+dist/
+web-build/
+apps/mobile/android/
+apps/mobile/ios/
+apps/mobile/expo-env.d.ts
+coverage/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+
+# Archives and the old seed kept only during the restructure
+*.zip
+_seed-old/

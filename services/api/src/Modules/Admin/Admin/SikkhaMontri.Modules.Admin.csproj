@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Admin module. For now only the settings table; staff, roles and audit come with T1.8–T1.10. -->
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\SikkhaMontri.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\Contracts\SikkhaMontri.Modules.Admin.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

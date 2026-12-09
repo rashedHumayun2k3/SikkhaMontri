@@ -1,0 +1,39 @@
+{
+  "expo": {
+    "name": "শিক্ষামন্ত্রী",
+    "slug": "sikkhamontri",
+    "scheme": "app",
+    "version": "0.1.0",
+    "orientation": "default",
+    "userInterfaceStyle": "automatic",
+    "web": {
+      "bundler": "metro",
+      "output": "single"
+    },
+    "splash": {
+      "backgroundColor": "#F5F6FA"
+    },
+    "android": {
+      "package": "app.sikkhamontri",
+      "versionCode": 1
+    },
+    "ios": {
+      "bundleIdentifier": "app.sikkhamontri",
+      "supportsTablet": true
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "প্রোফাইল ছবি দিতে গ্যালারি দেখার অনুমতি লাগবে।"
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    }
+  }
+}

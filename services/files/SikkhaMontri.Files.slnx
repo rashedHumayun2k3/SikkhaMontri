@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Files/SikkhaMontri.Files.csproj" />
+  <Project Path="tests/Files.Tests/SikkhaMontri.Files.Tests.csproj" />
+</Solution>
