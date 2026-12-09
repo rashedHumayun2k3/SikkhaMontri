@@ -138,3 +138,42 @@ public sealed class SourcePaperQuestion : Entity
     public int QuestionNo { get; set; }
     public decimal? Marks { get; set; }
 }
+
+public static class ExplanationAuthors
+{
+    public const string Ai = "ai";
+    public const string Teacher = "teacher";
+}
+
+public static class ExplanationStatuses
+{
+    public const string Draft = "draft";
+    public const string Approved = "approved";
+}
+
+/// <summary>questions.explanations — step-by-step solution for a question or one CQ part (QB-06). Only approved ones reach students.</summary>
+public sealed class Explanation : Entity
+{
+    public long QuestionId { get; set; }
+    /// <summary>CQ part label (ka … gha); null = the whole question.</summary>
+    public string? CqPart { get; set; }
+    public string BodyMd { get; set; } = "";
+    public string AuthorType { get; set; } = ExplanationAuthors.Teacher;
+    public string? AiModel { get; set; }
+    public string Status { get; set; } = ExplanationStatuses.Draft;
+    /// <summary>Staff id (admin module, later).</summary>
+    public long? ReviewedBy { get; set; }
+    public DateTime? ReviewedAt { get; set; }
+}
+
+/// <summary>
+/// questions.explanation_unlocks — one row per student, question, part and Dhaka day; the day's rows count toward the
+/// free limit. The student is stored by public id (u_…), as modules do not share user tables.
+/// </summary>
+public sealed class ExplanationUnlock : Entity
+{
+    public string UserPublicId { get; set; } = "";
+    public long QuestionId { get; set; }
+    public string CqPart { get; set; } = "";
+    public DateOnly UnlockedOn { get; set; }
+}

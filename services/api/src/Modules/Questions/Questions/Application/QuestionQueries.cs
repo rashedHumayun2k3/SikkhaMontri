@@ -17,7 +17,7 @@ public sealed record QuestionDto(
     string Id, string Type, int Version, string Body, StimulusDto? Stimulus, int? StimulusOrder,
     IReadOnlyList<OptionDto> Options, IReadOnlyList<StatementDto> Statements, IReadOnlyList<CqPartDto> CqParts, string? Answer,
     int Difficulty, decimal Marks, NodeRef Subject, NodeRef? Chapter, NodeRef? Topic, IReadOnlyList<string> Standards,
-    IReadOnlyList<SourceTagDto> Sources);
+    IReadOnlyList<SourceTagDto> Sources, ExplanationStateDto? Explanation = null);
 
 public sealed record StimulusDto(string Id, string Body);
 public sealed record OptionDto(string Label, string Body, bool? IsCorrect);
@@ -47,7 +47,7 @@ public sealed record PaperQuestionDto(int No, decimal? Marks, QuestionDto Questi
 // ---------- shared mapping ----------
 
 /// <summary>Loads published versions and turns questions into DTOs with catalogue names and source tags.</summary>
-public sealed class QuestionMapper(QuestionsDbContext db, ICatalogueApi catalogue)
+public sealed class QuestionMapper(QuestionsDbContext db, ICatalogueApi catalogue, ICurrentUser current, ExplanationQuota quota)
 {
     public async Task<List<QuestionDto>> MapAsync(IReadOnlyList<Question> questions, bool includeAnswers, CancellationToken ct)
     {
@@ -80,6 +80,9 @@ public sealed class QuestionMapper(QuestionsDbContext db, ICatalogueApi catalogu
             Standards: standards.Select(s => s.StandardId).ToList(),
             Institutions: sources.Where(s => s.InstitutionId != null).Select(s => s.InstitutionId!.Value).ToList()), ct);
 
+        // Explanation state only for signed-in students (guests must sign in to unlock).
+        var explanations = current.IsAuthenticated ? await quota.StatesAsync(current.PublicId, ids, ct) : null;
+
         var list = new List<QuestionDto>(questions.Count);
         foreach (var q in questions)
         {
@@ -102,7 +105,8 @@ public sealed class QuestionMapper(QuestionsDbContext db, ICatalogueApi catalogu
                 sources.Where(s => s.QuestionId == q.Id)
                     .Select(s => new SourceTagDto(s.PublicId, SourceLabel(s.InstitutionId is { } i && names.Institutions.TryGetValue(i, out var inst) ? inst : null,
                         s.Year, s.SessionLabel)))
-                    .ToList()));
+                    .ToList(),
+                explanations?.GetValueOrDefault(q.Id)));
         }
         return list;
     }

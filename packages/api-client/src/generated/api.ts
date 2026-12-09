@@ -154,6 +154,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/questions/{id}/explanation": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Unlock and return a question's (or CQ part's) explanation; counts toward the daily free limit, re-opening today is free. */
+        post: operations["UnlockExplanation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/auth/otp/send": {
         parameters: {
             query?: never;
@@ -332,6 +349,10 @@ export interface components {
             data: components["schemas"]["AuthResponse"];
             meta: components["schemas"]["ApiMeta"];
         };
+        ApiResponseOfExplanationDto: {
+            data: components["schemas"]["ExplanationDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
         ApiResponseOfIReadOnlyListOfInstitutionDto: {
             data: components["schemas"]["InstitutionDto"][] | null;
             meta: components["schemas"]["ApiMeta"];
@@ -440,6 +461,26 @@ export interface components {
         DeviceInfo: {
             platform: string | null;
             name: string | null;
+        } | null;
+        ExplanationDto: {
+            questionId: string;
+            part: string | null;
+            body: string;
+            authorType: string;
+            correctOptions: string[];
+            answer: string | null;
+            /** Format: int32 */
+            remainingToday: number;
+            /** Format: date-time */
+            resetAt: string;
+        } | null;
+        /** @default null */
+        ExplanationStateDto: {
+            available: boolean;
+            parts: string[];
+            unlocked: string[];
+            /** Format: int32 */
+            remainingToday: number;
         } | null;
         GoogleSignInRequest: {
             idToken: string;
@@ -595,6 +636,7 @@ export interface components {
             topic: components["schemas"]["NodeRef2"];
             standards: string[];
             sources: components["schemas"]["SourceTagDto"][];
+            explanation?: components["schemas"]["ExplanationStateDto"];
         };
         QuestionDto2: {
             id: string;
@@ -618,6 +660,7 @@ export interface components {
             topic: components["schemas"]["NodeRef2"];
             standards: string[];
             sources: components["schemas"]["SourceTagDto"][];
+            explanation?: components["schemas"]["ExplanationStateDto"];
         } | null;
         RefreshRequest: {
             refreshToken: string;
@@ -722,6 +765,10 @@ export interface components {
             /** Format: int32 */
             solvedCount: number;
         };
+        UnlockExplanationRequest: {
+            /** @default null */
+            part: string | null;
+        } | null;
         UpdateAcademicRequest: {
             levelCode: string;
             groupCode: string | null;
@@ -1068,6 +1115,59 @@ export interface operations {
             };
             /** @description Not Found */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    UnlockExplanation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["UnlockExplanationRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfExplanationDto"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
                 headers: {
                     [name: string]: unknown;
                 };

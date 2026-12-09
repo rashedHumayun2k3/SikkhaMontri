@@ -13,6 +13,8 @@ public static class QuestionsModule
         services.AddDbContext<QuestionsDbContext>(o =>
             o.UseModuleSqlServer(connectionString, QuestionsDbContext.SchemaName, typeof(QuestionsDbContext).Assembly.GetName().Name!));
         services.AddScoped<QuestionMapper>();
+        services.AddScoped<ExplanationQuota>();
+        services.AddScoped<UnlockExplanation>();
         services.AddScoped<GetQuestions>();
         services.AddScoped<GetQuestion>();
         services.AddScoped<GetPapers>();

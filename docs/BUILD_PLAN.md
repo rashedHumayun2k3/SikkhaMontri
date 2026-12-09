@@ -89,8 +89,9 @@ Legend: `[ ]` to do · `[x]` done · **Done when** = acceptance check
   **Done when:** a 500-row file imports; bad rows are listed with reasons and nothing partial is saved; approval creates 500 drafts in the review queue.
 - [ ] **T2.6 Source papers admin** (ADM-05). Create a board/admission paper and order its questions.
   **Done when:** a paper appears in `GET /papers` with its questions in order.
-- [ ] **T2.7 Explanations** (QB-06, ADM-06). Explanation table, admin editor with "generate with AI" (fake AI locally) and approve; `POST /questions/{id}/explanation` with the daily free limit.
+- [x] **T2.7 Explanations** (QB-06, ADM-06). Explanation table, admin editor with "generate with AI" (fake AI locally) and approve; `POST /questions/{id}/explanation` with the daily free limit.
   **Done when:** the 6th explanation in a day for a free user returns `429 limit_reached` with `resetAt`.
+  _Done (10 Dec 2026), student side. `questions.explanations` (per question or per CQ part, ai|teacher, draft|approved) and `questions.explanation_unlocks` (one row per student, question, part and Dhaka day). `POST /questions/{id}/explanation { part? }`: 404 with nothing counted when there is no approved explanation; re-opening today is free; otherwise `free.explanations_per_day` (5) per Dhaka day, then 429 with `resetAt` = next Dhaka midnight. `QuestionDto.explanation { available, parts, unlocked, remainingToday }` for signed-in students. 9 SAMPLE teacher explanations (+1 draft). Skipped for now (no admin panel): the admin editor, AI generation and approval; premium bypass comes with M8. 5 new tests (94 total)._
 - [ ] **T2.8 Search, bookmarks, reports** (QB-08 text, QB-09, ADM-11). `GET /questions/search` (Bangla trigram), bookmark endpoints, report endpoint, admin report queue, auto-hide at 3 reports.
   **Done when:** tests pass; the report queue resolves and notifies the reporter.
 

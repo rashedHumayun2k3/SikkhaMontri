@@ -516,6 +516,76 @@
         }
       }
     },
+    "/v1/questions/{id}/explanation": {
+      "post": {
+        "tags": [
+          "Questions"
+        ],
+        "summary": "Unlock and return a question's (or CQ part's) explanation; counts toward the daily free limit, re-opening today is free.",
+        "operationId": "UnlockExplanation",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UnlockExplanationRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfExplanationDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/v1/auth/otp/send": {
       "post": {
         "tags": [
@@ -1067,6 +1137,21 @@
           }
         }
       },
+      "ApiResponseOfExplanationDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ExplanationDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
       "ApiResponseOfIReadOnlyListOfInstitutionDto": {
         "required": [
           "data",
@@ -1481,6 +1566,85 @@
             "nullable": true
           }
         },
+        "nullable": true
+      },
+      "ExplanationDto": {
+        "required": [
+          "questionId",
+          "part",
+          "body",
+          "authorType",
+          "correctOptions",
+          "answer",
+          "remainingToday",
+          "resetAt"
+        ],
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string"
+          },
+          "part": {
+            "type": "string",
+            "nullable": true
+          },
+          "body": {
+            "type": "string"
+          },
+          "authorType": {
+            "type": "string"
+          },
+          "correctOptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer": {
+            "type": "string",
+            "nullable": true
+          },
+          "remainingToday": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "resetAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "nullable": true
+      },
+      "ExplanationStateDto": {
+        "required": [
+          "available",
+          "parts",
+          "unlocked",
+          "remainingToday"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "unlocked": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "remainingToday": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "default": null,
         "nullable": true
       },
       "GoogleSignInRequest": {
@@ -2100,6 +2264,9 @@
             "items": {
               "$ref": "#/components/schemas/SourceTagDto"
             }
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/ExplanationStateDto"
           }
         }
       },
@@ -2196,6 +2363,9 @@
             "items": {
               "$ref": "#/components/schemas/SourceTagDto"
             }
+          },
+          "explanation": {
+            "$ref": "#/components/schemas/ExplanationStateDto"
           }
         },
         "nullable": true
@@ -2583,6 +2753,17 @@
             "format": "int32"
           }
         }
+      },
+      "UnlockExplanationRequest": {
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string",
+            "default": null,
+            "nullable": true
+          }
+        },
+        "nullable": true
       },
       "UpdateAcademicRequest": {
         "required": [

@@ -144,6 +144,26 @@ internal static class QuestionsSeed
         })
         .ToArray();
 
+    public static readonly Explanation[] Explanations =
+    [
+        Ex(1, 1, null, "ভর, সময় ও তাপমাত্রা প্রকাশ করতে শুধু মান লাগে, তাই এরা স্কেলার রাশি। সরণ প্রকাশে মানের সঙ্গে দিকও লাগে, তাই সরণ ভেক্টর রাশি। সঠিক উত্তর: **(গ) সরণ**।"),
+        Ex(2, 2, null, @"ডট গুণফল: $\vec{A} \cdot \vec{B} = A_x B_x + A_y B_y = (2)(4) + (3)(-1) = 8 - 3 = 5$। সঠিক উত্তর: **(ক) $5$**।"),
+        Ex(3, 7, "gha", @"ধাপ ১: $\vec{P} \cdot \vec{Q} = (3)(1) + (4)(-2) + (0)(2) = -5$।" + "\n\n" + @"ধাপ ২: $|\vec{P}| = 5$, $|\vec{Q}| = \sqrt{1 + 4 + 4} = 3$।" + "\n\n" + @"ধাপ ৩: $\cos\theta = \frac{-5}{15} = -\frac{1}{3}$, তাই $\theta = \cos^{-1}(-\tfrac{1}{3}) \approx 109.5^\circ$।"),
+        Ex(4, 3, null, "খসড়া ব্যাখ্যা: এখনো অনুমোদন হয়নি, তাই ছাত্রছাত্রীরা দেখবে না।", ExplanationStatuses.Draft),
+        Ex(5, 4, null, "প্রতিটি তথ্য আলাদা করে যাচাই করো: যে তথ্যগুলো সংজ্ঞার সঙ্গে মেলে সেগুলো সঠিক। একক ভেক্টরের মান সবসময় এক একক, তাই (i) সঠিক। সঠিক উত্তর: **(খ) i ও iii**।"),
+        Ex(6, 5, null, @"স্রোতের লম্ব বরাবর চালালে নদী পার হওয়ার সময় শুধু নৌকার নিজস্ব বেগের উপর নির্ভর করে: $t = \frac{d}{v}$। স্রোত শুধু নৌকাকে ভাটির দিকে সরিয়ে দেয়, সময় বাড়ায় না।"),
+        Ex(7, 6, null, @"ঠিক বিপরীত তীরে পৌঁছাতে লব্ধি বেগ তীরের লম্ব বরাবর হতে হবে। তখন $v_{\text{লব্ধি}} = \sqrt{v^2 - u^2}$, যেখানে $v$ নৌকার বেগ ও $u$ স্রোতের বেগ।"),
+        Ex(8, 11, null, @"কোনো শক্তিস্তরে সর্বোচ্চ ইলেকট্রন সংখ্যা $2n^2$। $n = 3$ হলে $2 \times 3^2 = 18$।"),
+        Ex(9, 12, null, "সোডিয়াম লবণ শিখায় উজ্জ্বল সোনালি হলুদ বর্ণ দেয়। সঠিক উত্তর: **(ক)**।"),
+        Ex(10, 7, "ga", @"ভেক্টরের মান $|\vec{P}| = \sqrt{P_x^2 + P_y^2 + P_z^2} = \sqrt{3^2 + 4^2 + 0^2} = \sqrt{25} = 5$ একক।"),
+    ];
+
+    private static Explanation Ex(long id, long question, string? part, string body, string status = ExplanationStatuses.Approved) => new()
+    {
+        Id = id, QuestionId = question, CqPart = part, BodyMd = body, AuthorType = ExplanationAuthors.Teacher, Status = status,
+        ReviewedAt = status == ExplanationStatuses.Approved ? At : null, CreatedAt = At, UpdatedAt = At,
+    };
+
     /// <summary>Same input → same public id on every build.</summary>
     internal static string StableId(string prefix, string key)
     {

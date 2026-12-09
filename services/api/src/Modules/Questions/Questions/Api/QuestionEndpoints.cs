@@ -47,6 +47,17 @@ public static class QuestionEndpoints
             .Produces<ApiResponse<PaperDetailDto>>()
             .ProducesProblem(StatusCodes.Status404NotFound);
 
+        // Signed in only: unlocking counts toward the student's daily free limit.
+        var auth = app.MapGroup("/v1").WithTags("Questions").RequireAuthorization();
+        auth.MapPost("/questions/{id}/explanation", async (string id, UnlockExplanationRequest? body, UnlockExplanation useCase, CancellationToken ct) =>
+                Results.Ok(ApiResponse.Of(await useCase.HandleAsync(id, body ?? new UnlockExplanationRequest(), ct))))
+            .WithName("UnlockExplanation")
+            .WithSummary("Unlock and return a question's (or CQ part's) explanation; counts toward the daily free limit, re-opening today is free.")
+            .Produces<ApiResponse<ExplanationDto>>()
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound)
+            .ProducesProblem(StatusCodes.Status429TooManyRequests);
+
         return app;
     }
 }

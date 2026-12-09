@@ -30,6 +30,9 @@ export type OptionDto = NonNullable<ApiSchemas['OptionDto']>;
 export type CqPartDto = NonNullable<ApiSchemas['CqPartDto']>;
 export type PaperSummaryDto = NonNullable<ApiSchemas['PaperSummaryDto']>;
 export type PaperDetailDto = NonNullable<ApiSchemas['PaperDetailDto']>;
+export type ExplanationStateDto = NonNullable<ApiSchemas['ExplanationStateDto']>;
+export type ExplanationDto = NonNullable<ApiSchemas['ExplanationDto']>;
+export type UnlockExplanationRequest = NonNullable<ApiSchemas['UnlockExplanationRequest']>;
 export type FileDto = NonNullable<FilesSchemas['FileDto']>;
 export type CreateUploadResponse = NonNullable<FilesSchemas['CreateUploadResponse']>;
 

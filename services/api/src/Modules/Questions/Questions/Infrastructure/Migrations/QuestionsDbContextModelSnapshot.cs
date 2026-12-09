@@ -23,6 +23,250 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.Explanation", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("AiModel")
+                        .HasMaxLength(60)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(60)")
+                        .HasColumnName("ai_model");
+
+                    b.Property<string>("AuthorType")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(10)")
+                        .HasColumnName("author_type");
+
+                    b.Property<string>("BodyMd")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("body_md");
+
+                    b.Property<string>("CqPart")
+                        .HasMaxLength(4)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(4)")
+                        .HasColumnName("cq_part");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<long>("QuestionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("question_id");
+
+                    b.Property<DateTime?>("ReviewedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("reviewed_at");
+
+                    b.Property<long?>("ReviewedBy")
+                        .HasColumnType("bigint")
+                        .HasColumnName("reviewed_by");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(10)")
+                        .HasColumnName("status");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.HasKey("Id")
+                        .HasName("pk_explanations");
+
+                    b.HasIndex("QuestionId", "CqPart", "Status")
+                        .HasDatabaseName("ix_explanations_question_id_cq_part_status");
+
+                    b.ToTable("explanations", "questions", t =>
+                        {
+                            t.HasCheckConstraint("ck_explanations_author_type", "author_type IN ('ai','teacher')");
+
+                            t.HasCheckConstraint("ck_explanations_cq_part", "cq_part IS NULL OR cq_part IN ('ka','kha','ga','gha')");
+
+                            t.HasCheckConstraint("ck_explanations_status", "status IN ('draft','approved')");
+                        });
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1L,
+                            AuthorType = "teacher",
+                            BodyMd = "ভর, সময় ও তাপমাত্রা প্রকাশ করতে শুধু মান লাগে, তাই এরা স্কেলার রাশি। সরণ প্রকাশে মানের সঙ্গে দিকও লাগে, তাই সরণ ভেক্টর রাশি। সঠিক উত্তর: **(গ) সরণ**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 1L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 2L,
+                            AuthorType = "teacher",
+                            BodyMd = "ডট গুণফল: $\\vec{A} \\cdot \\vec{B} = A_x B_x + A_y B_y = (2)(4) + (3)(-1) = 8 - 3 = 5$। সঠিক উত্তর: **(ক) $5$**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 2L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 3L,
+                            AuthorType = "teacher",
+                            BodyMd = "ধাপ ১: $\\vec{P} \\cdot \\vec{Q} = (3)(1) + (4)(-2) + (0)(2) = -5$।\n\nধাপ ২: $|\\vec{P}| = 5$, $|\\vec{Q}| = \\sqrt{1 + 4 + 4} = 3$।\n\nধাপ ৩: $\\cos\\theta = \\frac{-5}{15} = -\\frac{1}{3}$, তাই $\\theta = \\cos^{-1}(-\\tfrac{1}{3}) \\approx 109.5^\\circ$।",
+                            CqPart = "gha",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 7L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 4L,
+                            AuthorType = "teacher",
+                            BodyMd = "খসড়া ব্যাখ্যা: এখনো অনুমোদন হয়নি, তাই ছাত্রছাত্রীরা দেখবে না।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 3L,
+                            Status = "draft",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 5L,
+                            AuthorType = "teacher",
+                            BodyMd = "প্রতিটি তথ্য আলাদা করে যাচাই করো: যে তথ্যগুলো সংজ্ঞার সঙ্গে মেলে সেগুলো সঠিক। একক ভেক্টরের মান সবসময় এক একক, তাই (i) সঠিক। সঠিক উত্তর: **(খ) i ও iii**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 4L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            AuthorType = "teacher",
+                            BodyMd = "স্রোতের লম্ব বরাবর চালালে নদী পার হওয়ার সময় শুধু নৌকার নিজস্ব বেগের উপর নির্ভর করে: $t = \\frac{d}{v}$। স্রোত শুধু নৌকাকে ভাটির দিকে সরিয়ে দেয়, সময় বাড়ায় না।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 5L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            AuthorType = "teacher",
+                            BodyMd = "ঠিক বিপরীত তীরে পৌঁছাতে লব্ধি বেগ তীরের লম্ব বরাবর হতে হবে। তখন $v_{\\text{লব্ধি}} = \\sqrt{v^2 - u^2}$, যেখানে $v$ নৌকার বেগ ও $u$ স্রোতের বেগ।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 6L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            AuthorType = "teacher",
+                            BodyMd = "কোনো শক্তিস্তরে সর্বোচ্চ ইলেকট্রন সংখ্যা $2n^2$। $n = 3$ হলে $2 \\times 3^2 = 18$।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 11L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            AuthorType = "teacher",
+                            BodyMd = "সোডিয়াম লবণ শিখায় উজ্জ্বল সোনালি হলুদ বর্ণ দেয়। সঠিক উত্তর: **(ক)**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 12L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            AuthorType = "teacher",
+                            BodyMd = "ভেক্টরের মান $|\\vec{P}| = \\sqrt{P_x^2 + P_y^2 + P_z^2} = \\sqrt{3^2 + 4^2 + 0^2} = \\sqrt{25} = 5$ একক।",
+                            CqPart = "ga",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 7L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.ExplanationUnlock", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("CqPart")
+                        .IsRequired()
+                        .HasMaxLength(4)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(4)")
+                        .HasColumnName("cq_part");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<long>("QuestionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("question_id");
+
+                    b.Property<DateOnly>("UnlockedOn")
+                        .HasColumnType("date")
+                        .HasColumnName("unlocked_on");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("UserPublicId")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(12)")
+                        .HasColumnName("user_public_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_explanation_unlocks");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_explanation_unlocks_question_id");
+
+                    b.HasIndex("UserPublicId", "UnlockedOn")
+                        .HasDatabaseName("ix_explanation_unlocks_user_public_id_unlocked_on");
+
+                    b.HasIndex("UserPublicId", "QuestionId", "CqPart", "UnlockedOn")
+                        .IsUnique()
+                        .HasDatabaseName("ix_explanation_unlocks_user_public_id_question_id_cq_part_unlocked_on");
+
+                    b.ToTable("explanation_unlocks", "questions");
+                });
+
             modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.Question", b =>
                 {
                     b.Property<long>("Id")
@@ -1182,6 +1426,26 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             SourcePaperId = 5L,
                             UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.Explanation", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Questions.Domain.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_explanations_questions_question_id");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.ExplanationUnlock", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Questions.Domain.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_explanation_unlocks_questions_question_id");
                 });
 
             modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.Question", b =>

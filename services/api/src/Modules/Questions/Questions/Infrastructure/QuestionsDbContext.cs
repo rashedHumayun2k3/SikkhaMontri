@@ -17,6 +17,43 @@ public sealed class QuestionsDbContext(DbContextOptions<QuestionsDbContext> opti
     public DbSet<QuestionSourceLabel> SourceLabels => Set<QuestionSourceLabel>();
     public DbSet<SourcePaper> SourcePapers => Set<SourcePaper>();
     public DbSet<SourcePaperQuestion> SourcePaperQuestions => Set<SourcePaperQuestion>();
+    public DbSet<Explanation> Explanations => Set<Explanation>();
+    public DbSet<ExplanationUnlock> ExplanationUnlocks => Set<ExplanationUnlock>();
+}
+
+internal sealed class ExplanationConfiguration : IEntityTypeConfiguration<Explanation>
+{
+    public void Configure(EntityTypeBuilder<Explanation> b)
+    {
+        b.ToTable("explanations", t =>
+        {
+            t.HasCheckConstraint("ck_explanations_author_type", "author_type IN ('ai','teacher')");
+            t.HasCheckConstraint("ck_explanations_status", "status IN ('draft','approved')");
+            t.HasCheckConstraint("ck_explanations_cq_part", "cq_part IS NULL OR cq_part IN ('ka','kha','ga','gha')");
+        });
+        b.Property(x => x.CqPart).HasMaxLength(4).IsUnicode(false);
+        b.Property(x => x.BodyMd).HasColumnType("nvarchar(max)");
+        b.Property(x => x.AuthorType).HasMaxLength(10).IsUnicode(false);
+        b.Property(x => x.AiModel).HasMaxLength(60).IsUnicode(false);
+        b.Property(x => x.Status).HasMaxLength(10).IsUnicode(false);
+        b.HasOne<Question>().WithMany().HasForeignKey(x => x.QuestionId).OnDelete(DeleteBehavior.Cascade);
+        b.HasIndex(x => new { x.QuestionId, x.CqPart, x.Status });
+        b.HasData(QuestionsSeed.Explanations);
+    }
+}
+
+internal sealed class ExplanationUnlockConfiguration : IEntityTypeConfiguration<ExplanationUnlock>
+{
+    public void Configure(EntityTypeBuilder<ExplanationUnlock> b)
+    {
+        b.ToTable("explanation_unlocks");
+        b.Property(x => x.UserPublicId).HasMaxLength(12).IsUnicode(false);
+        // "" = the whole question, so the unique index also covers non-CQ unlocks (NULLs would not collide).
+        b.Property(x => x.CqPart).HasMaxLength(4).IsUnicode(false);
+        b.HasOne<Question>().WithMany().HasForeignKey(x => x.QuestionId).OnDelete(DeleteBehavior.Cascade);
+        b.HasIndex(x => new { x.UserPublicId, x.QuestionId, x.CqPart, x.UnlockedOn }).IsUnique();
+        b.HasIndex(x => new { x.UserPublicId, x.UnlockedOn });
+    }
 }
 
 internal sealed class QuestionConfiguration : IEntityTypeConfiguration<Question>
