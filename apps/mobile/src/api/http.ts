@@ -1,5 +1,6 @@
 import { createApiClient, createFilesClient, type Problem, type TokenPairResponse } from '@sikkhamontri/api-client';
 import { config } from '@/config';
+import { currentLang } from '@/i18n';
 import { useAuth } from '@/store/auth';
 
 /** A failed call: the server's problem `code` (validation_failed, otp_invalid …) or "network" when offline. */
@@ -42,12 +43,12 @@ function refreshOnce(): Promise<string | null> {
   return refreshing;
 }
 
-/** Adds the access token, Bangla language and app version; on 401 token_expired refreshes once and retries. */
+/** Adds the access token, the UI language and app version; on 401 token_expired refreshes once and retries. */
 async function authFetch(request: Request): Promise<Response> {
   const send = (token: string | null) => {
     const r = request.clone();
     if (token) r.headers.set('Authorization', `Bearer ${token}`);
-    r.headers.set('Accept-Language', 'bn'); // the app is Bangla only
+    r.headers.set('Accept-Language', currentLang()); // bn (default) or en, as the student chose
     r.headers.set('X-App-Version', config.appVersion);
     return fetch(r);
   };
@@ -81,6 +82,29 @@ export async function call<T>(
     throw new ApiError(result.response.status, p.code ?? 'unknown', p);
   }
   return result.data.data as NonNullable<T>;
+}
+
+/** A cursor page: the items plus meta.nextCursor (null on the last page). */
+export interface Page<T> {
+  items: T[];
+  nextCursor: string | null;
+}
+
+/** Unwraps a paged list response { data: [...], meta: { nextCursor } }. */
+export async function callPage<T>(
+  promise: Promise<{ data?: { data: T[] | null; meta?: { nextCursor?: string | null } | null }; error?: unknown; response: Response }>,
+): Promise<Page<T>> {
+  let result: Awaited<typeof promise>;
+  try {
+    result = await promise;
+  } catch {
+    throw new ApiError(0, 'network');
+  }
+  if (result.error !== undefined || !result.data || !result.data.data) {
+    const p = (result.error ?? {}) as Problem;
+    throw new ApiError(result.response.status, p.code ?? 'unknown', p);
+  }
+  return { items: result.data.data, nextCursor: result.data.meta?.nextCursor ?? null };
 }
 
 /** Calls that return 204 No Content. */

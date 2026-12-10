@@ -209,6 +209,173 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             Status = "approved",
                             UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            AuthorType = "teacher",
+                            BodyMd = "সুষম ত্বরণে $v = u + at = 0 + 2 \\times 5 = 10\\,\\text{m s}^{-1}$। সঠিক উত্তর: **(ক)**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 14L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            AuthorType = "teacher",
+                            BodyMd = "অনুভূমিক পাল্লা $R = \\frac{u^2 \\sin 2\\theta}{g}$। $\\sin 2\\theta$ এর সর্বোচ্চ মান ১, যখন $2\\theta = 90^\\circ$, অর্থাৎ $\\theta = 45^\\circ$। সঠিক উত্তর: **(খ) ৪৫°**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 15L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            AuthorType = "teacher",
+                            BodyMd = "সুষম বৃত্তাকার গতিতে দ্রুতির মান একই থাকে, কিন্তু প্রতি মুহূর্তে দিক বদলায়, তাই বেগ, ত্বরণ ও ভরবেগ বদলায়। সঠিক উত্তর: **(গ) দ্রুতি**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 16L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            AuthorType = "teacher",
+                            BodyMd = "স্থির অবস্থা থেকে পড়লে $u = 0$, তাই $h = \\frac{1}{2} g t^2 = 4.9 \\times 16 = 78.4\\,\\text{m}$।",
+                            CqPart = "ga",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 17L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            AuthorType = "teacher",
+                            BodyMd = "$n$-তম সেকেন্ডে অতিক্রান্ত দূরত্ব $s_n = u + \\frac{g}{2}(2n - 1)$। $u = 0$ হলে $s_1 = 4.9\\,\\text{m}$ এবং $s_4 = 4.9 \\times 7 = 34.3\\,\\text{m}$। অনুপাত $s_4 : s_1 = 7 : 1$।",
+                            CqPart = "gha",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 17L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            AuthorType = "teacher",
+                            BodyMd = "রাদারফোর্ডের আলফা কণা বিচ্ছুরণ পরীক্ষায় দেখা যায় পরমাণুর ধনাত্মক চার্জ ও প্রায় সব ভর খুব ছোট একটি কেন্দ্রে, অর্থাৎ নিউক্লিয়াসে থাকে। সঠিক উত্তর: **(খ)**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 18L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            AuthorType = "teacher",
+                            BodyMd = "আউফবাউ নীতি অনুসারে $4s$ অরবিটাল $3d$ এর আগে পূর্ণ হয়: $1s^2\\,2s^2\\,2p^6\\,3s^2\\,3p^6\\,4s^2\\,3d^6$, অর্থাৎ $[\\text{Ar}]\\,3d^6\\,4s^2$। সঠিক উত্তর: **(ক)**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 19L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            AuthorType = "teacher",
+                            BodyMd = "(i) ও (ii) সঠিক। পাউলির বর্জন নীতি অনুসারে একটি অরবিটালে বিপরীত স্পিনের সর্বোচ্চ দুটি ইলেকট্রন থাকে, তাই (iii) ভুল। সঠিক উত্তর: **(ক) i ও ii**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 20L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            AuthorType = "teacher",
+                            BodyMd = "$\\begin{vmatrix} a & b \\\\ c & d \\end{vmatrix} = ad - bc = 2 \\times 4 - 3 \\times 1 = 5$। সঠিক উত্তর: **(ক)**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 23L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            AuthorType = "teacher",
+                            BodyMd = "$m \\times n$ ও $n \\times p$ ক্রমের ম্যাট্রিক্সের গুণফলের ক্রম $m \\times p$। তাই $AB$ এর ক্রম $2 \\times 4$।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 25L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            AuthorType = "teacher",
+                            BodyMd = "ঢাল $m = \\frac{y_2 - y_1}{x_2 - x_1} = \\frac{6 - 2}{3 - 1} = 2$। সঠিক উত্তর: **(খ)**।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 27L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            AuthorType = "teacher",
+                            BodyMd = "মাইটোকন্ড্রিয়ায় কোষীয় শ্বসনের মাধ্যমে এটিপি তৈরি হয়, যা কোষের কাজের শক্তি জোগায়। তাই একে কোষের শক্তিঘর বলে।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 28L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            AuthorType = "teacher",
+                            BodyMd = "মেটাফেজ ধাপে স্পিন্ডল তন্তুর সঙ্গে যুক্ত হয়ে ক্রোমোসোমগুলো বিষুবীয় অঞ্চলে সারিবদ্ধ হয়, এ সময় ক্রোমোসোম সবচেয়ে স্পষ্ট দেখা যায়।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 30L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            AuthorType = "teacher",
+                            BodyMd = "১০ কে বারবার ২ দিয়ে ভাগ করে ভাগশেষগুলো নিচ থেকে উপরে লিখলে পাওয়া যায় $1010$। যাচাই: $8 + 0 + 2 + 0 = 10$।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 32L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            AuthorType = "teacher",
+                            BodyMd = "স্টার টপোলজিতে প্রতিটি কম্পিউটার একটি হাব বা সুইচের সঙ্গে আলাদাভাবে যুক্ত থাকে। একটি সংযোগ নষ্ট হলে বাকিগুলো চালু থাকে।",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 34L,
+                            ReviewedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Status = "approved",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -328,6 +495,10 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                         .HasColumnType("int")
                         .HasColumnName("published_version");
 
+                    b.Property<DateTime?>("ReportHoldAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("report_hold_at");
+
                     b.Property<long?>("ReviewerId")
                         .HasColumnType("bigint")
                         .HasColumnName("reviewer_id");
@@ -338,6 +509,12 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                         .ValueGeneratedOnAddOrUpdate()
                         .HasColumnType("rowversion")
                         .HasColumnName("row_version");
+
+                    b.Property<string>("SearchText")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)")
+                        .HasColumnName("search_text")
+                        .UseCollation("Latin1_General_100_BIN2");
 
                     b.Property<string>("Status")
                         .IsRequired()
@@ -414,6 +591,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "নিচের কোনটি ভেক্টর রাশি? ভর সময় সরণ তাপমাত্রা",
                             Status = "published",
                             SubjectId = 1L,
                             TopicId = 1L,
@@ -433,6 +611,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "vec a = 2 hat i + 3 hat j এবং vec b = 4 hat i - hat j হলে vec a cdot vec b এর মান কত? 5 11 8 -3",
                             Status = "published",
                             SubjectId = 1L,
                             TopicId = 9L,
@@ -452,6 +631,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "দুটি অশূন্য ভেক্টরের ক্রস গুণফল শূন্য হলে ভেক্টর দুটি পরস্পরের— লম্ব সমান্তরাল 45° কোণে আনত 60° কোণে আনত",
                             Status = "published",
                             SubjectId = 1L,
                             TopicId = 10L,
@@ -471,6 +651,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "ভেক্টর সম্পর্কে নিচের তথ্যগুলো লক্ষ করো— নিচের কোনটি সঠিক? একক ভেক্টরের মান এক একক শূন্য ভেক্টরের একটি নির্দিষ্ট দিক আছে সমান ভেক্টরের মান ও দিক একই i ও ii i ও iii ii ও iii i, ii ও iii",
                             Status = "published",
                             SubjectId = 1L,
                             TopicId = 2L,
@@ -490,6 +671,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "একটি নৌকা স্থির পানিতে 5 , text m s -1 বেগে চলতে পারে। নদীর স্রোতের বেগ 3 , text m s -1 এবং নদীর প্রস্থ 200 , text m । নৌকাটিকে স্রোতের লম্ব বরাবর চালালে নদী পার হতে কত সময় লাগবে? 40 সেকেন্ড 50 সেকেন্ড 25 সেকেন্ড 66.7 সেকেন্ড",
                             Status = "published",
                             StimulusId = 1L,
                             StimulusOrder = 1,
@@ -511,6 +693,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "একটি নৌকা স্থির পানিতে 5 , text m s -1 বেগে চলতে পারে। নদীর স্রোতের বেগ 3 , text m s -1 এবং নদীর প্রস্থ 200 , text m । নৌকাটিকে ঠিক বিপরীত তীরে পৌঁছাতে হলে লব্ধি বেগ কত হবে? 2 , text m s -1 3 , text m s -1 4 , text m s -1 8 , text m s -1",
                             Status = "published",
                             StimulusId = 1L,
                             StimulusOrder = 2,
@@ -532,6 +715,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "vec p = 3 hat i + 4 hat j এবং vec q = hat i - 2 hat j + 2 hat k দুটি ভেক্টর। একক ভেক্টর কাকে বলে? দুটি ভেক্টরের যোগফল শূন্য হতে পারে কি? ব্যাখ্যা করো। vec p এর মান নির্ণয় করো। vec p ও vec q এর অন্তর্ভুক্ত কোণ নির্ণয় করে মন্তব্য করো।",
                             Status = "published",
                             SubjectId = 1L,
                             Type = "cq",
@@ -550,6 +734,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "একটি বস্তুকে 20 , text m s -1 বেগে খাড়া উপরের দিকে নিক্ষেপ করা হলো। বস্তুটি সর্বোচ্চ কত উচ্চতায় উঠবে? ( g = 10 , text m s -2 )",
                             Status = "published",
                             SubjectId = 1L,
                             TopicId = 14L,
@@ -569,6 +754,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "স্কেলার রাশি কাকে বলে?",
                             Status = "published",
                             SubjectId = 1L,
                             TopicId = 1L,
@@ -588,6 +774,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "সরণকে ভেক্টর রাশি বলা হয় কেন? ব্যাখ্যা করো।",
                             Status = "published",
                             SubjectId = 1L,
                             TopicId = 1L,
@@ -607,6 +794,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "n = 3 শক্তিস্তরে সর্বোচ্চ কয়টি ইলেকট্রন থাকতে পারে? 8 18 32 9",
                             Status = "published",
                             SubjectId = 2L,
                             TopicId = 18L,
@@ -626,6 +814,7 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             PublishedVersion = 1,
                             RowVersion = new byte[0],
+                            SearchText = "শিখা পরীক্ষায় সোডিয়াম লবণ কোন বর্ণের শিখা দেয়? সোনালি হলুদ হালকা বেগুনি নীলাভ সবুজ ইটের মতো লাল",
                             Status = "published",
                             SubjectId = 2L,
                             TopicId = 21L,
@@ -643,11 +832,2090 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             PaperId = 1L,
                             PublicId = "q_kt2MKscvi8",
                             RowVersion = new byte[0],
+                            SearchText = "",
                             Status = "draft",
                             SubjectId = 1L,
                             TopicId = 9L,
                             Type = "mcq",
                             UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_giKnpucP2C",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "স্থির অবস্থা থেকে একটি গাড়ি 2 , text m s -2 সুষম ত্বরণে চলতে শুরু করল। 5 সেকেন্ড পর গাড়িটির বেগ কত হবে? 10 , text m s -1 5 , text m s -1 2.5 , text m s -1 25 , text m s -1",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 13L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_HncRjqnv7i",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "একই দ্রুতিতে নিক্ষেপ করলে কোন কোণে নিক্ষিপ্ত প্রক্ষেপকের অনুভূমিক পাল্লা সর্বোচ্চ হয়? 30° 45° 60° 90°",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 15L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_27UCvbPyBZ",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "সুষম বৃত্তাকার গতিতে চলমান বস্তুর কোন রাশিটি ধ্রুব থাকে? বেগ ত্বরণ দ্রুতি ভরবেগ",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 16L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)3,
+                            Marks = 10m,
+                            PaperId = 1L,
+                            PublicId = "q_cTmHxns6Pa",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "একটি টাওয়ারের চূড়া থেকে একটি পাথর ছেড়ে দেওয়া হলো। পাথরটি 4 সেকেন্ডে মাটিতে পৌঁছায়। ( g = 9.8 , text m s -2 ) মুক্তভাবে পড়ন্ত বস্তু কাকে বলে? বায়ুশূন্য স্থানে ভারী ও হালকা বস্তু একসাথে পড়ে কেন? ব্যাখ্যা করো। টাওয়ারের উচ্চতা নির্ণয় করো। শেষ সেকেন্ডে পাথরটি যে দূরত্ব অতিক্রম করে, তা প্রথম সেকেন্ডের দূরত্বের কত গুণ? বিশ্লেষণ করো।",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 14L,
+                            Type = "cq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_qCy24wzqJU",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "রাদারফোর্ডের পরমাণু মডেল অনুসারে পরমাণুর প্রায় সম্পূর্ণ ভর কোথায় থাকে? ইলেকট্রনে নিউক্লিয়াসে কক্ষপথে পরমাণুর ফাঁকা স্থানে",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 17L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)3,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_pMcABsRWH4",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "আয়রনের ( z = 26 ) ভূমি অবস্থার ইলেকট্রন বিন্যাস কোনটি? [ text ar ] ,3d 6 ,4s 2 [ text ar ] ,3d 8 [ text ar ] ,3d 5 ,4s 1 [ text ar ] ,4s 2 ,4p 6",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 19L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_UXuBhDah3c",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোয়ান্টাম সংখ্যা সম্পর্কে নিচের তথ্যগুলো লক্ষ করো— নিচের কোনটি সঠিক? প্রধান কোয়ান্টাম সংখ্যা শক্তিস্তর নির্দেশ করে l = 1 হলে অরবিটালটি p অরবিটাল একটি অরবিটালে সর্বোচ্চ তিনটি ইলেকট্রন থাকতে পারে i ও ii i ও iii ii ও iii i, ii ও iii",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 18L,
+                            Type = "mcq_statement",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_9u8qjSWwFP",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "দ্রাব্যতা গুণফল কাকে বলে?",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 20L,
+                            Type = "knowledge",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            ChapterId = 24L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_cMPtF9zbFD",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "পর্যায় সারণির একই পর্যায়ে বাম থেকে ডানে গেলে মৌলের পরমাণুর আকার— বাড়ে কমে অপরিবর্তিত থাকে প্রথমে বাড়ে, পরে কমে",
+                            Status = "published",
+                            SubjectId = 2L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_5fbrC2SGa9",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "begin vmatrix 2 & 3 1 & 4 end vmatrix নির্ণায়কের মান কত? 5 11 -5 10",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 24L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_wh7zfkXHAy",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "যে বর্গ ম্যাট্রিক্সের মুখ্য কর্ণের সব ভুক্তি 1 এবং বাকি সব ভুক্তি 0, তাকে কী বলে? শূন্য ম্যাট্রিক্স একক ম্যাট্রিক্স সারি ম্যাট্রিক্স কলাম ম্যাট্রিক্স",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 22L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_d9P3UauaQb",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "a একটি 2 times 3 এবং b একটি 3 times 4 ক্রমের ম্যাট্রিক্স হলে ab এর ক্রম কত? 2 times 4 3 times 3 4 times 2 গুণ করা সম্ভব নয়",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 23L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 26L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)3,
+                            Marks = 4m,
+                            PaperId = 5L,
+                            PublicId = "q_vUiB3Btjbt",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "a = begin pmatrix 2 & 1 5 & 3 end pmatrix হলে a -1 নির্ণয় করো।",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 25L,
+                            Type = "written",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 27L,
+                            ChapterId = 34L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_Ec5apYXZni",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "(1, 2) ও (3, 6) বিন্দুগামী সরলরেখার ঢাল কত? 1 2 frac 1 2 4",
+                            Status = "published",
+                            SubjectId = 3L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 28L,
+                            ChapterId = 52L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 7L,
+                            PublicId = "q_k8mLFPt9xQ",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোষের ‘শক্তিঘর’ বলা হয় কোন অঙ্গাণুকে? রাইবোজোম মাইটোকন্ড্রিয়া গলগি বস্তু লাইসোজোম",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 29L,
+                            ChapterId = 52L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 7L,
+                            PublicId = "q_ceVAG62eqU",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোন অঙ্গাণুটি উদ্ভিদকোষে থাকে কিন্তু প্রাণিকোষে থাকে না? ক্লোরোপ্লাস্ট মাইটোকন্ড্রিয়া রাইবোজোম নিউক্লিয়াস",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 30L,
+                            ChapterId = 53L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 7L,
+                            PublicId = "q_ghp2kWQx5b",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "মাইটোসিস বিভাজনের কোন ধাপে ক্রোমোসোমগুলো কোষের বিষুবীয় অঞ্চলে সারিবদ্ধ হয়? প্রোফেজ মেটাফেজ অ্যানাফেজ টেলোফেজ",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 31L,
+                            ChapterId = 53L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 2m,
+                            PaperId = 7L,
+                            PublicId = "q_9AfG7KPHNx",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "মিয়োসিসকে হ্রাসমূলক বিভাজন বলা হয় কেন?",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "comprehension",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 32L,
+                            ChapterId = 78L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_9Q2uqHUeTT",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "দশমিক সংখ্যা 10 এর বাইনারি রূপ কোনটি? 1010 1100 1001 0110",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 33L,
+                            ChapterId = 78L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_ci2S5nWDJP",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোন লজিক গেটের আউটপুট তখনই 1 হয়, যখন সবগুলো ইনপুট 1 হয়? অর গেট অ্যান্ড গেট নট গেট নর গেট",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 34L,
+                            ChapterId = 77L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_vuwS5ztMGt",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোন নেটওয়ার্ক টপোলজিতে সবগুলো কম্পিউটার একটি কেন্দ্রীয় ডিভাইসের সঙ্গে যুক্ত থাকে? বাস রিং স্টার মেশ",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 35L,
+                            ChapterId = 76L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_NXDjTC8Wg8",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "বিশ্বগ্রাম কী?",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "knowledge",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 36L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_yqrSNn7dXj",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "নিচের কোনটি স্কেলার রাশি? বল সরণ কাজ বেগ",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 1L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 37L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_tr7Mcjrjea",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "নিচের রাশিগুলোর মধ্যে কোনটির মান ও দিক দুই-ই আছে? ভর তাপমাত্রা ত্বরণ শক্তি",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 1L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 38L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_uhYyk5RRGw",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "যে ভেক্টরের মান শূন্য, তাকে কী বলে? একক ভেক্টর শূন্য ভেক্টর সমরেখ ভেক্টর বিপরীত ভেক্টর",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 2L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 39L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_2zsJ4cEfFU",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "একক ভেক্টরের মান কত? 0 1 2 অসীম",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 2L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 40L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_iPwtuZYzdf",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "vec a cdot vec b = 0 হলে ভেক্টর দুটির মধ্যবর্তী কোণ কত? (ভেক্টর দুটি অশূন্য) 0° 45° 90° 180°",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 9L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 41L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_kZLab9tCYr",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "hat i cdot hat i এর মান কত? 0 1 hat k -1",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 9L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 42L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_45cRMPAFqj",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "hat i times hat j এর মান কোনটি? hat k - hat k 0 1",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 10L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 43L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_G3kFGCmJeA",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "দুটি সমান্তরাল ভেক্টরের ভেক্টর গুণফলের মান কত? সর্বোচ্চ শূন্য এক ভেক্টর দুটির মানের গুণফল",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 10L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 44L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_RarAk5Gwnc",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "3 , text n ও 4 , text n মানের দুটি বল পরস্পর লম্বভাবে ক্রিয়া করলে লব্ধির মান কত? 1 , text n 5 , text n 7 , text n 12 , text n",
+                            Status = "published",
+                            SubjectId = 1L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 45L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_5BpCweWyFj",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "স্থির অবস্থা থেকে 2 , text m s -2 সুষম ত্বরণে চলা একটি গাড়ির 5 সেকেন্ড পর বেগ কত? 2.5 , text m s -1 7 , text m s -1 10 , text m s -1 25 , text m s -1",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 13L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 46L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_rJe6bgB63j",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "স্থির অবস্থা থেকে সুষম ত্বরণে চলমান বস্তুর বেগ-সময় লেখচিত্র কেমন হয়? সময় অক্ষের সমান্তরাল সরলরেখা মূলবিন্দুগামী হেলানো সরলরেখা পরাবৃত্ত বৃত্ত",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 13L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 47L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_szi75AB8hR",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "মুক্তভাবে পড়ন্ত বস্তুর ত্বরণ কোনটির উপর নির্ভর করে না? বস্তুর ভর ভূপৃষ্ঠ থেকে উচ্চতা স্থানের অক্ষাংশ পৃথিবীর ব্যাসার্ধ",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 14L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 48L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_j47mVisSd4",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "প্রক্ষেপকের সর্বোচ্চ উচ্চতায় এর উল্লম্ব বেগ কত? সর্বোচ্চ শূন্য আদিবেগের সমান g এর সমান",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 15L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 49L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_tCY3QVjgMM",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "r ব্যাসার্ধের বৃত্তপথে v দ্রুতিতে ঘূর্ণায়মান m ভরের বস্তুর কেন্দ্রমুখী বল কোনটি? frac mv 2 r mvr frac mv r 2 frac mr v 2",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 16L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 50L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_7n6A9mZBzV",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "নিউটনের গতির প্রথম সূত্র থেকে কোন ধারণা পাওয়া যায়? বলের পরিমাপ জড়তা ক্রিয়া-প্রতিক্রিয়া মহাকর্ষ",
+                            Status = "published",
+                            SubjectId = 1L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 51L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_Vv8gagYrvk",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "বোর পরমাণু মডেল অনুসারে ইলেকট্রন কখন শক্তি বিকিরণ করে? স্থির কক্ষপথে ঘোরার সময় উচ্চ থেকে নিম্ন শক্তিস্তরে গেলে নিম্ন থেকে উচ্চ শক্তিস্তরে গেলে নিউক্লিয়াসের কাছে স্থির থাকলে",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 17L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 52L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_CczKwumh4L",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "n = 2 শক্তিস্তরে সর্বোচ্চ কয়টি ইলেকট্রন থাকতে পারে? 2 8 18 32",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 18L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 53L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_ecwjwysxy6",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "d উপস্তরের জন্য সহকারী কোয়ান্টাম সংখ্যা l এর মান কত? 0 1 2 3",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 18L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 54L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_qKk348uUR3",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "আউফবাও নীতি অনুসারে নিচের কোন অরবিটালটি আগে পূর্ণ হয়? 4s 3d 4p 5s",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 19L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 55L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_gRwK66tzEn",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "পটাশিয়ামের ( z = 19 ) ভূমি অবস্থার ইলেকট্রন বিন্যাস কোনটি? 1s 2 ,2s 2 ,2p 6 ,3s 2 ,3p 6 ,4s 1 1s 2 ,2s 2 ,2p 6 ,3s 2 ,3p 6 ,3d 1 1s 2 ,2s 2 ,2p 6 ,3s 2 ,3p 5 ,4s 2 1s 2 ,2s 2 ,2p 6 ,3s 2 ,3p 7",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 19L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 56L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_389Cq7FqY4",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "শিখা পরীক্ষায় পটাশিয়াম লবণ শিখাকে কোন রং দেয়? সোনালি হলুদ হালকা বেগুনি ইটের মতো লাল আপেল সবুজ",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 21L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 57L,
+                            ChapterId = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_zuB46XQxsU",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোনো লবণের দ্রবণে আয়নিক গুণফল দ্রাব্যতা গুণফলের চেয়ে বেশি হলে কী ঘটে? অধঃক্ষেপ পড়ে লবণ আরও দ্রবীভূত হয় দ্রবণ অসম্পৃক্ত থাকে কোনো পরিবর্তন হয় না",
+                            Status = "published",
+                            SubjectId = 2L,
+                            TopicId = 20L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 58L,
+                            ChapterId = 24L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_xmbkda5vPW",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "পর্যায় সারণির একই পর্যায়ে বাম থেকে ডানে গেলে পরমাণুর আকার সাধারণত কী হয়? বাড়ে কমে অপরিবর্তিত থাকে প্রথমে বাড়ে পরে কমে",
+                            Status = "published",
+                            SubjectId = 2L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 59L,
+                            ChapterId = 24L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_AEiDzuirum",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "নিচের কোন মৌলের তড়িৎ ঋণাত্মকতা সবচেয়ে বেশি? ফ্লোরিন অক্সিজেন ক্লোরিন নাইট্রোজেন",
+                            Status = "published",
+                            SubjectId = 2L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 60L,
+                            ChapterId = 24L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_FqBrgwwEsV",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "আধুনিক পর্যায় সারণিতে মৌলগুলো কিসের ক্রমানুসারে সাজানো? পারমাণবিক ভর পারমাণবিক সংখ্যা নিউট্রন সংখ্যা যোজনী",
+                            Status = "published",
+                            SubjectId = 2L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 61L,
+                            ChapterId = 24L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 3L,
+                            PublicId = "q_mwj9cn6zM2",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "নিষ্ক্রিয় গ্যাসগুলো পর্যায় সারণির কোন গ্রুপে থাকে? গ্রুপ 1 গ্রুপ 2 গ্রুপ 17 গ্রুপ 18",
+                            Status = "published",
+                            SubjectId = 2L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 62L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_gyXWBfnte4",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "যে বর্গ ম্যাট্রিক্সের মুখ্য কর্ণের সব ভুক্তি 1 এবং বাকি সব ভুক্তি 0, তাকে কী বলে? শূন্য ম্যাট্রিক্স একক ম্যাট্রিক্স প্রতিসম ম্যাট্রিক্স ত্রিভুজাকার ম্যাট্রিক্স",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 22L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 63L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_uwRkmBmJNK",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "2 times 3 ক্রমের ম্যাট্রিক্সে কয়টি ভুক্তি থাকে? 5 6 8 9",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 22L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 64L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_bNi4Zz9rbd",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "a একটি 2 times3 এবং b একটি 3 times4 ম্যাট্রিক্স হলে ab এর ক্রম কত? 2 times4 3 times3 4 times2 2 times3",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 23L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 65L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_ebHvH9pcKi",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "begin vmatrix 2 & 3 1 & 4 end vmatrix এর মান কত? 5 11 8 -5",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 24L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 66L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_zExzJfuG3F",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোনো নির্ণায়কের দুটি সারি অভিন্ন হলে এর মান কত? 1 শূন্য −1 সারি দুটির যোগফল",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 24L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 67L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_nSNiYGjLbL",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোন শর্তে একটি বর্গ ম্যাট্রিক্স a এর বিপরীত ম্যাট্রিক্স থাকে? a = 0 a neq 0 a প্রতিসম হলে a কর্ণ ম্যাট্রিক্স হলে",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 25L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 68L,
+                            ChapterId = 34L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_C9PbmFiBpF",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "y = 2x + 3 রেখার ঢাল কত? 2 3 frac 1 2 -2",
+                            Status = "published",
+                            SubjectId = 3L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 69L,
+                            ChapterId = 34L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_ggcxCw5ejZ",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "(1, 2) ও (4, 6) বিন্দু দুটির মধ্যবর্তী দূরত্ব কত? 3 4 5 7",
+                            Status = "published",
+                            SubjectId = 3L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 70L,
+                            ChapterId = 34L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_kC9KrtwRyi",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "পরস্পর লম্ব দুটি সরলরেখার ঢালের গুণফল কত? (কোনো রেখাই অক্ষের সমান্তরাল নয়) 0 1 -1 2",
+                            Status = "published",
+                            SubjectId = 3L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 71L,
+                            ChapterId = 52L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 7L,
+                            PublicId = "q_37iTxxqgKR",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোষের শক্তিঘর বলা হয় কোনটিকে? রাইবোজোম মাইটোকন্ড্রিয়া গলজি বস্তু লাইসোজোম",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 72L,
+                            ChapterId = 52L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 7L,
+                            PublicId = "q_TTPbCFyvTa",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "প্রোটিন সংশ্লেষণ হয় কোন অঙ্গাণুতে? রাইবোজোম লাইসোজোম সেন্ট্রোসোম কোষগহ্বর",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 73L,
+                            ChapterId = 52L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 7L,
+                            PublicId = "q_cKxVPkKu9M",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোন অঙ্গাণুকে আত্মঘাতী থলি বলা হয়? লাইসোজোম প্লাস্টিড নিউক্লিওলাস এন্ডোপ্লাজমিক জালিকা",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 74L,
+                            ChapterId = 52L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 7L,
+                            PublicId = "q_PpGqW3Vh7y",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "উদ্ভিদকোষের কোষপ্রাচীর প্রধানত কী দিয়ে তৈরি? সেলুলোজ কাইটিন প্রোটিন লিপিড",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 75L,
+                            ChapterId = 53L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 7L,
+                            PublicId = "q_e4FaW9DYBF",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "মিয়োসিস বিভাজনে একটি মাতৃকোষ থেকে কয়টি অপত্য কোষ সৃষ্টি হয়? 2 4 6 8",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 76L,
+                            ChapterId = 53L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)3,
+                            Marks = 1m,
+                            PaperId = 7L,
+                            PublicId = "q_3htvmsb3E7",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "মিয়োসিস-1 এর প্রোফেজের কোন উপধাপে ক্রসিং ওভার ঘটে? লেপ্টোটিন জাইগোটিন প্যাকাইটিন ডিপ্লোটিন",
+                            Status = "published",
+                            SubjectId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 77L,
+                            ChapterId = 78L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_kPzzGQwS9s",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "হেক্সাডেসিমেল সংখ্যা পদ্ধতির ভিত্তি কত? 2 8 10 16",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 78L,
+                            ChapterId = 78L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_5HvT7uQp7N",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "বাইনারি 1101 এর দশমিক মান কত? 11 12 13 14",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 79L,
+                            ChapterId = 78L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_qGPgTitmYz",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "অক্টাল সংখ্যা পদ্ধতিতে কোন অঙ্কটি নেই? 0 7 8 5",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 80L,
+                            ChapterId = 78L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_gB98RqW9qa",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "নট গেটের ইনপুট 1 হলে আউটপুট কত? 0 1 2 অনির্ধারিত",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 81L,
+                            ChapterId = 77L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_Cj9vu6CShr",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "ডেটা ট্রান্সমিশন স্পিড বা ব্যান্ডউইডথ সাধারণত কোন এককে মাপা হয়? বিট পার সেকেন্ড বাইট হার্জ মিটার ওয়াট",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 82L,
+                            ChapterId = 77L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 13L,
+                            PublicId = "q_jUi3zC6e2V",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোন ট্রান্সমিশন মাধ্যমে আলোর পূর্ণ অভ্যন্তরীণ প্রতিফলন কাজে লাগানো হয়? টুইস্টেড পেয়ার ক্যাবল কো-এক্সিয়াল ক্যাবল অপটিক্যাল ফাইবার রেডিও ওয়েভ",
+                            Status = "published",
+                            SubjectId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 83L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_y2UAvjRkrJ",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "দুটি পরস্পর লম্ব ভেক্টরের মান 3 একক ও 4 একক হলে তাদের লব্ধির মান কত? 1 একক 5 একক 7 একক 12 একক",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 3L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 84L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_Czz2sGgNgy",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "ভেক্টর যোগের ক্ষেত্রে কোন সম্পর্কটি সবসময় সত্য? vec a + vec b = vec b + vec a vec a - vec b = vec b - vec a vec a + vec b = vec a + vec b vec a + vec b = vec a times vec b",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 3L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 85L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_qKcAkrBFuN",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "vec a - vec a কোন ধরনের ভেক্টর? শূন্য ভেক্টর একক ভেক্টর সমরেখ ভেক্টর অবস্থান ভেক্টর",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 3L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 86L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_rsHeQfrzpB",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "সমান মানের দুটি ভেক্টর পরস্পর বিপরীত দিকে ক্রিয়া করলে লব্ধির মান— শূন্য প্রতিটির দ্বিগুণ প্রতিটির সমান প্রতিটির অর্ধেক",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 3L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 87L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_Ybi2M4KEqc",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "vec a ভেক্টরটি অনুভূমিকের সাথে theta কোণে আনত হলে এর অনুভূমিক উপাংশ কত? a cos theta a sin theta a tan theta a/ cos theta",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 88L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_B7L74gNnZa",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "10 , text n মানের একটি বল অনুভূমিকের সাথে 30 circ কোণে ক্রিয়া করে। বলটির উল্লম্ব উপাংশ কত? 5 , text n 5 sqrt 3 , text n 10 , text n 0 , text n",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 89L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_Xy36mF4KgJ",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "ত্রিমাত্রিক স্থানে একটি ভেক্টরকে সর্বোচ্চ কয়টি পরস্পর লম্ব উপাংশে বিভাজন করা যায়? 2টি 3টি 4টি অসংখ্য",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 90L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_4d5redk6fG",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "একটি ভেক্টরের দুটি পরস্পর লম্ব উপাংশের মান 6 ও 8 একক হলে ভেক্টরটির মান কত? 14 একক 10 একক 2 একক 48 একক",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 4L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 91L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_36adXreLj2",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "hat i cdot hat i এর মান কত? 0 1 hat k -1",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 5L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 92L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_K8mNDxdKDi",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "hat i times hat j এর মান কত? hat k - hat k 0 1",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 5L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 93L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_LLc7nc54p7",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "vec a = 3 hat i + 4 hat k হলে vec a কত? 7 5 25 1",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 5L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 94L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_GzdBQkSfrM",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "যেকোনো একক ভেক্টরের মান কত? শূন্য এক দুই দিকের উপর নির্ভর করে",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 5L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 95L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_RqdMx4Z3Mr",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "একটি কণা (1, 2) , text m বিন্দু থেকে (4, 6) , text m বিন্দুতে গেলে সরণের মান কত? 5 , text m 7 , text m 25 , text m 3 , text m",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 6L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 96L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_fxvmZt6N3C",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "একটি বস্তু বৃত্তাকার পথে একবার পূর্ণ ঘুরে আগের অবস্থানে ফিরে এলে এর সরণ কত? শূন্য পরিধির সমান ব্যাসের সমান ব্যাসার্ধের সমান",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 6L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 97L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_L3TLgGvCcu",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "অবস্থান ভেক্টর vec r = 2 hat i - hat j + 2 hat k , text m হলে মূলবিন্দু থেকে কণাটির দূরত্ব কত? 3 , text m 5 , text m 9 , text m 1 , text m",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 6L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 98L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_RcukgwR9Bq",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "সরণ ভেক্টর কিসের উপর নির্ভর করে? শুধু অতিক্রান্ত পথের দৈর্ঘ্যের উপর আদি ও শেষ অবস্থানের উপর শুধু সময়ের উপর বস্তুর ভরের উপর",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 6L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 99L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_JRrVARmAFd",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "p মানের দুটি সমান ভেক্টরের মধ্যবর্তী কোণ 60 circ হলে লব্ধির মান কত? p sqrt 2 p sqrt 3 p 2p",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 100L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)3,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_VWmE46gDwY",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "p মানের দুটি সমান ভেক্টরের মধ্যবর্তী কোণ 120 circ হলে লব্ধির মান কত? p 2p 0 sqrt 3 p",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 101L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_NPqP9TPs69",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "5 একক ও 3 একক মানের দুটি ভেক্টরের লব্ধির সর্বোচ্চ মান কত? 2 একক 8 একক 15 একক sqrt 34 একক",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 102L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_VhwHuPxCdw",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "দুটি বলের মধ্যবর্তী কোণ কত হলে তাদের লব্ধি সবচেয়ে কম হয়? 0 circ 90 circ 180 circ 45 circ",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 7L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 103L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_qPEc7KT5uc",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "ডেল অপারেটর vec nabla কোন রাশির উপর প্রয়োগ করলে গ্রেডিয়েন্ট পাওয়া যায়? স্কেলার রাশি ভেক্টর রাশি একক ভেক্টর শূন্য ভেক্টর",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 11L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 104L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)3,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_pt5eSzLH7w",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোনো ভেক্টর ক্ষেত্রের ডাইভারজেন্স শূন্য হলে ক্ষেত্রটিকে কী বলে? সলিনয়ডাল অঘূর্ণনশীল সুষম অসংরক্ষণশীল",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 11L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 105L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)3,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_r4iuAvFWeT",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোনো ভেক্টর ক্ষেত্রের কার্ল শূন্য হলে ক্ষেত্রটিকে কী বলে? সলিনয়ডাল অঘূর্ণনশীল ঘূর্ণনশীল অসম",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 11L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 106L,
+                            ChapterId = 2L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_eeqa4q7LiD",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "phi = x 2 + y 2 হলে vec nabla phi কত? 2x hat i + 2y hat j x hat i + y hat j 2x + 2y x 2 hat i + y 2 hat j",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 11L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 107L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_Fp9aiwtUmA",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "বেগ-সময় লেখচিত্রের ঢাল কী নির্দেশ করে? সরণ ত্বরণ দ্রুতি বল",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 12L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 108L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_erZ32zv9ek",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "বেগ-সময় লেখচিত্র ও সময় অক্ষের মধ্যবর্তী ক্ষেত্রফল কী নির্দেশ করে? সরণ ত্বরণ বল ভরবেগ",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 12L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 109L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_xxvJVh8zid",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "সুষম বেগে সরলরেখায় চলমান বস্তুর ত্বরণ কত? শূন্য ধ্রুব কিন্তু অশূন্য ক্রমশ বাড়ে ক্রমশ কমে",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 12L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 110L,
+                            ChapterId = 3L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 1L,
+                            PublicId = "q_dg3WuUnEFU",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "একটি কণার অবস্থান x = 3t 2 + 2t , text m হলে t = 2 , text s সময়ে এর বেগ কত? 14 , text m s -1 16 , text m s -1 12 , text m s -1 8 , text m s -1",
+                            Status = "published",
+                            SubjectId = 1L,
+                            TopicId = 12L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 111L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)2,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_fUwsb7DEsC",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "a = begin pmatrix 2 & 0 0 & 4 end pmatrix হলে a -1 কত? begin pmatrix frac 1 2 & 0 0 & frac 1 4 end pmatrix begin pmatrix 2 & 0 0 & 4 end pmatrix begin pmatrix 4 & 0 0 & 2 end pmatrix begin pmatrix -2 & 0 0 & -4 end pmatrix",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 25L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 112L,
+                            ChapterId = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            CurrentVersion = 1,
+                            Difficulty = (byte)1,
+                            Marks = 1m,
+                            PaperId = 5L,
+                            PublicId = "q_tR73R5ydTw",
+                            PublishedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            PublishedVersion = 1,
+                            RowVersion = new byte[0],
+                            SearchText = "কোন বর্গ ম্যাট্রিক্সের বিপরীত ম্যাট্রিক্স থাকে না? যার নির্ণায়কের মান শূন্য একক ম্যাট্রিক্স যার নির্ণায়কের মান 1 যার নির্ণায়কের মান ঋণাত্মক",
+                            Status = "published",
+                            SubjectId = 3L,
+                            TopicId = 25L,
+                            Type = "mcq",
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        });
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.QuestionBookmark", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<long>("QuestionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("question_id");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("UserPublicId")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(12)")
+                        .HasColumnName("user_public_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_question_bookmarks");
+
+                    b.HasIndex("QuestionId")
+                        .HasDatabaseName("ix_question_bookmarks_question_id");
+
+                    b.HasIndex("UserPublicId", "QuestionId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_question_bookmarks_user_public_id_question_id");
+
+                    b.ToTable("question_bookmarks", "questions");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.QuestionReport", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint")
+                        .HasColumnName("id");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("created_at");
+
+                    b.Property<string>("Note")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("note");
+
+                    b.Property<string>("PublicId")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(12)")
+                        .HasColumnName("public_id");
+
+                    b.Property<long>("QuestionId")
+                        .HasColumnType("bigint")
+                        .HasColumnName("question_id");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(20)")
+                        .HasColumnName("reason");
+
+                    b.Property<string>("ResolutionNote")
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)")
+                        .HasColumnName("resolution_note");
+
+                    b.Property<DateTime?>("ResolvedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("resolved_at");
+
+                    b.Property<long?>("ResolvedBy")
+                        .HasColumnType("bigint")
+                        .HasColumnName("resolved_by");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(10)")
+                        .HasColumnName("status");
+
+                    b.Property<DateTime>("UpdatedAt")
+                        .HasColumnType("datetime2")
+                        .HasColumnName("updated_at");
+
+                    b.Property<string>("UserPublicId")
+                        .IsRequired()
+                        .HasMaxLength(12)
+                        .IsUnicode(false)
+                        .HasColumnType("varchar(12)")
+                        .HasColumnName("user_public_id");
+
+                    b.HasKey("Id")
+                        .HasName("pk_question_reports");
+
+                    b.HasIndex("PublicId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_question_reports_public_id");
+
+                    b.HasIndex("QuestionId", "Status")
+                        .HasDatabaseName("ix_question_reports_question_id_status");
+
+                    b.HasIndex("UserPublicId", "CreatedAt")
+                        .HasDatabaseName("ix_question_reports_user_public_id_created_at");
+
+                    b.ToTable("question_reports", "questions", t =>
+                        {
+                            t.HasCheckConstraint("ck_question_reports_reason", "reason IN ('wrong_answer','wrong_question','typo','explanation','other')");
+
+                            t.HasCheckConstraint("ck_question_reports_status", "status IN ('open','fixed','rejected')");
                         });
                 });
 
@@ -854,6 +3122,982 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             Id = 16L,
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             QuestionId = 13L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 14L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 14L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 15L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 15L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 15L,
+                            StandardId = 5L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 16L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 16L,
+                            StandardId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 17L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 18L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 26L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 18L,
+                            StandardId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 27L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 19L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 28L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 19L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 29L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 20L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 30L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 21L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 31L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 22L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 22L,
+                            StandardId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 33L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 23L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 34L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 23L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 35L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 24L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 36L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 25L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 37L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 25L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 38L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 25L,
+                            StandardId = 5L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 39L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 26L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 40L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 27L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 41L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 27L,
+                            StandardId = 5L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 42L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 28L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 43L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 28L,
+                            StandardId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 44L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 29L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 45L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 29L,
+                            StandardId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 46L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 30L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 47L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 30L,
+                            StandardId = 4L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 48L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 31L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 49L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 32L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 50L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 32L,
+                            StandardId = 5L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 51L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 33L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 52L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 34L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 53L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 35L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 54L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 36L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 55L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 37L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 56L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 38L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 57L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 39L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 58L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 40L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 59L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 41L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 60L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 42L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 61L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 43L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 62L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 44L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 63L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 45L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 64L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 46L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 65L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 47L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 66L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 48L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 67L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 49L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 68L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 50L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 69L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 51L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 70L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 52L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 71L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 53L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 72L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 54L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 73L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 55L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 74L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 56L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 75L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 57L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 76L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 58L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 77L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 59L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 78L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 60L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 79L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 61L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 80L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 62L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 81L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 63L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 82L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 64L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 83L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 65L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 84L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 66L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 85L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 67L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 86L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 68L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 87L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 69L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 88L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 70L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 89L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 71L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 90L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 72L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 91L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 73L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 92L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 74L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 93L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 75L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 94L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 76L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 95L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 77L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 96L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 78L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 97L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 79L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 98L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 80L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 99L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 81L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 100L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 82L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 101L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 83L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 102L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 84L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 103L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 84L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 104L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 85L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 105L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 86L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 106L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 87L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 107L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 88L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 108L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 88L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 109L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 89L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 110L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 90L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 111L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 91L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 112L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 92L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 113L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 92L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 114L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 93L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 115L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 94L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 116L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 95L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 117L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 96L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 118L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 97L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 119L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 98L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 120L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 99L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 121L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 99L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 122L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 100L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 123L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 100L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 124L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 101L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 125L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 102L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 126L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 103L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 127L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 104L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 128L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 104L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 129L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 105L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 130L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 105L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 131L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 106L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 132L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 107L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 133L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 108L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 134L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 109L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 135L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 110L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 136L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 110L,
+                            StandardId = 3L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 137L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 111L,
+                            StandardId = 1L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 138L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 112L,
                             StandardId = 1L,
                             UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
@@ -1071,6 +4315,897 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                         },
                         new
                         {
+                            Id = 15L,
+                            BodyJson = "{\"body\":\"\\u09B8\\u09CD\\u09A5\\u09BF\\u09B0 \\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE \\u09A5\\u09C7\\u0995\\u09C7 \\u098F\\u0995\\u099F\\u09BF \\u0997\\u09BE\\u09A1\\u09BC\\u09BF $2\\\\,\\\\text{m s}^{-2}$ \\u09B8\\u09C1\\u09B7\\u09AE \\u09A4\\u09CD\\u09AC\\u09B0\\u09A3\\u09C7 \\u099A\\u09B2\\u09A4\\u09C7 \\u09B6\\u09C1\\u09B0\\u09C1 \\u0995\\u09B0\\u09B2\\u0964 \\u09EB \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1 \\u09AA\\u09B0 \\u0997\\u09BE\\u09A1\\u09BC\\u09BF\\u099F\\u09BF\\u09B0 \\u09AC\\u09C7\\u0997 \\u0995\\u09A4 \\u09B9\\u09AC\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"$10\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$5\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$2.5\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$25\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 14L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            BodyJson = "{\"body\":\"\\u098F\\u0995\\u0987 \\u09A6\\u09CD\\u09B0\\u09C1\\u09A4\\u09BF\\u09A4\\u09C7 \\u09A8\\u09BF\\u0995\\u09CD\\u09B7\\u09C7\\u09AA \\u0995\\u09B0\\u09B2\\u09C7 \\u0995\\u09CB\\u09A8 \\u0995\\u09CB\\u09A3\\u09C7 \\u09A8\\u09BF\\u0995\\u09CD\\u09B7\\u09BF\\u09AA\\u09CD\\u09A4 \\u09AA\\u09CD\\u09B0\\u0995\\u09CD\\u09B7\\u09C7\\u09AA\\u0995\\u09C7\\u09B0 \\u0985\\u09A8\\u09C1\\u09AD\\u09C2\\u09AE\\u09BF\\u0995 \\u09AA\\u09BE\\u09B2\\u09CD\\u09B2\\u09BE \\u09B8\\u09B0\\u09CD\\u09AC\\u09CB\\u099A\\u09CD\\u099A \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09E9\\u09E6\\u00B0\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09EA\\u09EB\\u00B0\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09EC\\u09E6\\u00B0\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09EF\\u09E6\\u00B0\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 15L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            BodyJson = "{\"body\":\"\\u09B8\\u09C1\\u09B7\\u09AE \\u09AC\\u09C3\\u09A4\\u09CD\\u09A4\\u09BE\\u0995\\u09BE\\u09B0 \\u0997\\u09A4\\u09BF\\u09A4\\u09C7 \\u099A\\u09B2\\u09AE\\u09BE\\u09A8 \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u0995\\u09CB\\u09A8 \\u09B0\\u09BE\\u09B6\\u09BF\\u099F\\u09BF \\u09A7\\u09CD\\u09B0\\u09C1\\u09AC \\u09A5\\u09BE\\u0995\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AC\\u09C7\\u0997\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09A4\\u09CD\\u09AC\\u09B0\\u09A3\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09A6\\u09CD\\u09B0\\u09C1\\u09A4\\u09BF\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"\\u09AD\\u09B0\\u09AC\\u09C7\\u0997\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 16L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            BodyJson = "{\"body\":\"\\u098F\\u0995\\u099F\\u09BF \\u099F\\u09BE\\u0993\\u09AF\\u09BC\\u09BE\\u09B0\\u09C7\\u09B0 \\u099A\\u09C2\\u09A1\\u09BC\\u09BE \\u09A5\\u09C7\\u0995\\u09C7 \\u098F\\u0995\\u099F\\u09BF \\u09AA\\u09BE\\u09A5\\u09B0 \\u099B\\u09C7\\u09A1\\u09BC\\u09C7 \\u09A6\\u09C7\\u0993\\u09AF\\u09BC\\u09BE \\u09B9\\u09B2\\u09CB\\u0964 \\u09AA\\u09BE\\u09A5\\u09B0\\u099F\\u09BF \\u09EA \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1\\u09C7 \\u09AE\\u09BE\\u099F\\u09BF\\u09A4\\u09C7 \\u09AA\\u09CC\\u0981\\u099B\\u09BE\\u09AF\\u09BC\\u0964 ($g = 9.8\\\\,\\\\text{m s}^{-2}$)\",\"options\":[],\"statements\":[],\"cqParts\":[{\"part\":\"ka\",\"kind\":\"knowledge\",\"marks\":1,\"body\":\"\\u09AE\\u09C1\\u0995\\u09CD\\u09A4\\u09AD\\u09BE\\u09AC\\u09C7 \\u09AA\\u09A1\\u09BC\\u09A8\\u09CD\\u09A4 \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1 \\u0995\\u09BE\\u0995\\u09C7 \\u09AC\\u09B2\\u09C7?\",\"answer\":\"\\u09AC\\u09BE\\u09A7\\u09BE\\u09B9\\u09C0\\u09A8\\u09AD\\u09BE\\u09AC\\u09C7 \\u09B6\\u09C1\\u09A7\\u09C1 \\u0985\\u09AD\\u09BF\\u0995\\u09B0\\u09CD\\u09B7\\u09C7\\u09B0 \\u099F\\u09BE\\u09A8\\u09C7 \\u09A8\\u09BF\\u099A\\u09C7\\u09B0 \\u09A6\\u09BF\\u0995\\u09C7 \\u09AA\\u09A1\\u09BC\\u09BE \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u0995\\u09C7 \\u09AE\\u09C1\\u0995\\u09CD\\u09A4\\u09AD\\u09BE\\u09AC\\u09C7 \\u09AA\\u09A1\\u09BC\\u09A8\\u09CD\\u09A4 \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1 \\u09AC\\u09B2\\u09C7\\u0964\"},{\"part\":\"kha\",\"kind\":\"comprehension\",\"marks\":2,\"body\":\"\\u09AC\\u09BE\\u09AF\\u09BC\\u09C1\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF \\u09B8\\u09CD\\u09A5\\u09BE\\u09A8\\u09C7 \\u09AD\\u09BE\\u09B0\\u09C0 \\u0993 \\u09B9\\u09BE\\u09B2\\u0995\\u09BE \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1 \\u098F\\u0995\\u09B8\\u09BE\\u09A5\\u09C7 \\u09AA\\u09A1\\u09BC\\u09C7 \\u0995\\u09C7\\u09A8? \\u09AC\\u09CD\\u09AF\\u09BE\\u0996\\u09CD\\u09AF\\u09BE \\u0995\\u09B0\\u09CB\\u0964\",\"answer\":\"\\u09AA\\u09A1\\u09BC\\u09A8\\u09CD\\u09A4 \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u09A4\\u09CD\\u09AC\\u09B0\\u09A3 $g$ \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u09AD\\u09B0\\u09C7\\u09B0 \\u0989\\u09AA\\u09B0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09AD\\u09B0 \\u0995\\u09B0\\u09C7 \\u09A8\\u09BE\\u0964 \\u09AC\\u09BE\\u09AF\\u09BC\\u09C1\\u09B0 \\u09AC\\u09BE\\u09A7\\u09BE \\u09A8\\u09BE \\u09A5\\u09BE\\u0995\\u09B2\\u09C7 \\u09B8\\u09AC \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u09A4\\u09CD\\u09AC\\u09B0\\u09A3 \\u09B8\\u09AE\\u09BE\\u09A8, \\u09A4\\u09BE\\u0987 \\u098F\\u0995\\u0987 \\u0989\\u099A\\u09CD\\u099A\\u09A4\\u09BE \\u09A5\\u09C7\\u0995\\u09C7 \\u099B\\u09BE\\u09A1\\u09BC\\u09B2\\u09C7 \\u098F\\u0995\\u09B8\\u09BE\\u09A5\\u09C7 \\u09AE\\u09BE\\u099F\\u09BF\\u09A4\\u09C7 \\u09AA\\u09A1\\u09BC\\u09C7\\u0964\"},{\"part\":\"ga\",\"kind\":\"application\",\"marks\":3,\"body\":\"\\u099F\\u09BE\\u0993\\u09AF\\u09BC\\u09BE\\u09B0\\u09C7\\u09B0 \\u0989\\u099A\\u09CD\\u099A\\u09A4\\u09BE \\u09A8\\u09BF\\u09B0\\u09CD\\u09A3\\u09AF\\u09BC \\u0995\\u09B0\\u09CB\\u0964\",\"answer\":\"$h = \\\\frac{1}{2} g t^2 = \\\\frac{1}{2} \\\\times 9.8 \\\\times 4^2 = 78.4\\\\,\\\\text{m}$\\u0964\"},{\"part\":\"gha\",\"kind\":\"higher\",\"marks\":4,\"body\":\"\\u09B6\\u09C7\\u09B7 \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1\\u09C7 \\u09AA\\u09BE\\u09A5\\u09B0\\u099F\\u09BF \\u09AF\\u09C7 \\u09A6\\u09C2\\u09B0\\u09A4\\u09CD\\u09AC \\u0985\\u09A4\\u09BF\\u0995\\u09CD\\u09B0\\u09AE \\u0995\\u09B0\\u09C7, \\u09A4\\u09BE \\u09AA\\u09CD\\u09B0\\u09A5\\u09AE \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1\\u09C7\\u09B0 \\u09A6\\u09C2\\u09B0\\u09A4\\u09CD\\u09AC\\u09C7\\u09B0 \\u0995\\u09A4 \\u0997\\u09C1\\u09A3? \\u09AC\\u09BF\\u09B6\\u09CD\\u09B2\\u09C7\\u09B7\\u09A3 \\u0995\\u09B0\\u09CB\\u0964\",\"answer\":\"$n$-\\u09A4\\u09AE \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1\\u09C7 \\u09A6\\u09C2\\u09B0\\u09A4\\u09CD\\u09AC $s_n = \\\\frac{g}{2}(2n - 1)$\\u0964 \\u09AA\\u09CD\\u09B0\\u09A5\\u09AE \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1\\u09C7 $s_1 = 4.9\\\\,\\\\text{m}$, \\u099A\\u09A4\\u09C1\\u09B0\\u09CD\\u09A5 \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1\\u09C7 $s_4 = 4.9 \\\\times 7 = 34.3\\\\,\\\\text{m}$\\u0964 \\u09A4\\u09BE\\u0987 \\u09B6\\u09C7\\u09B7 \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1\\u09C7\\u09B0 \\u09A6\\u09C2\\u09B0\\u09A4\\u09CD\\u09AC \\u09AA\\u09CD\\u09B0\\u09A5\\u09AE \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1\\u09C7\\u09B0 \\u09ED \\u0997\\u09C1\\u09A3\\u0964\"}],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 17L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            BodyJson = "{\"body\":\"\\u09B0\\u09BE\\u09A6\\u09BE\\u09B0\\u09AB\\u09CB\\u09B0\\u09CD\\u09A1\\u09C7\\u09B0 \\u09AA\\u09B0\\u09AE\\u09BE\\u09A3\\u09C1 \\u09AE\\u09A1\\u09C7\\u09B2 \\u0985\\u09A8\\u09C1\\u09B8\\u09BE\\u09B0\\u09C7 \\u09AA\\u09B0\\u09AE\\u09BE\\u09A3\\u09C1\\u09B0 \\u09AA\\u09CD\\u09B0\\u09BE\\u09AF\\u09BC \\u09B8\\u09AE\\u09CD\\u09AA\\u09C2\\u09B0\\u09CD\\u09A3 \\u09AD\\u09B0 \\u0995\\u09CB\\u09A5\\u09BE\\u09AF\\u09BC \\u09A5\\u09BE\\u0995\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u0987\\u09B2\\u09C7\\u0995\\u099F\\u09CD\\u09B0\\u09A8\\u09C7\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09A8\\u09BF\\u0989\\u0995\\u09CD\\u09B2\\u09BF\\u09AF\\u09BC\\u09BE\\u09B8\\u09C7\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0995\\u0995\\u09CD\\u09B7\\u09AA\\u09A5\\u09C7\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AA\\u09B0\\u09AE\\u09BE\\u09A3\\u09C1\\u09B0 \\u09AB\\u09BE\\u0981\\u0995\\u09BE \\u09B8\\u09CD\\u09A5\\u09BE\\u09A8\\u09C7\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 18L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            BodyJson = "{\"body\":\"\\u0986\\u09AF\\u09BC\\u09B0\\u09A8\\u09C7\\u09B0 ($Z = 26$) \\u09AD\\u09C2\\u09AE\\u09BF \\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE\\u09B0 \\u0987\\u09B2\\u09C7\\u0995\\u099F\\u09CD\\u09B0\\u09A8 \\u09AC\\u09BF\\u09A8\\u09CD\\u09AF\\u09BE\\u09B8 \\u0995\\u09CB\\u09A8\\u099F\\u09BF?\",\"options\":[{\"label\":\"ka\",\"body\":\"$[\\\\text{Ar}]\\\\,3d^6\\\\,4s^2$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$[\\\\text{Ar}]\\\\,3d^8$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$[\\\\text{Ar}]\\\\,3d^5\\\\,4s^1$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$[\\\\text{Ar}]\\\\,4s^2\\\\,4p^6$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 19L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09AF\\u09BC\\u09BE\\u09A8\\u09CD\\u099F\\u09BE\\u09AE \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE \\u09B8\\u09AE\\u09CD\\u09AA\\u09B0\\u09CD\\u0995\\u09C7 \\u09A8\\u09BF\\u099A\\u09C7\\u09B0 \\u09A4\\u09A5\\u09CD\\u09AF\\u0997\\u09C1\\u09B2\\u09CB \\u09B2\\u0995\\u09CD\\u09B7 \\u0995\\u09B0\\u09CB\\u2014\\n\\n\\u09A8\\u09BF\\u099A\\u09C7\\u09B0 \\u0995\\u09CB\\u09A8\\u099F\\u09BF \\u09B8\\u09A0\\u09BF\\u0995?\",\"options\":[{\"label\":\"ka\",\"body\":\"i \\u0993 ii\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"i \\u0993 iii\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"ii \\u0993 iii\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"i, ii \\u0993 iii\",\"isCorrect\":false}],\"statements\":[{\"numeral\":\"i\",\"body\":\"\\u09AA\\u09CD\\u09B0\\u09A7\\u09BE\\u09A8 \\u0995\\u09CB\\u09AF\\u09BC\\u09BE\\u09A8\\u09CD\\u099F\\u09BE\\u09AE \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE \\u09B6\\u0995\\u09CD\\u09A4\\u09BF\\u09B8\\u09CD\\u09A4\\u09B0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09A6\\u09C7\\u09B6 \\u0995\\u09B0\\u09C7\"},{\"numeral\":\"ii\",\"body\":\"$l = 1$ \\u09B9\\u09B2\\u09C7 \\u0985\\u09B0\\u09AC\\u09BF\\u099F\\u09BE\\u09B2\\u099F\\u09BF $p$ \\u0985\\u09B0\\u09AC\\u09BF\\u099F\\u09BE\\u09B2\"},{\"numeral\":\"iii\",\"body\":\"\\u098F\\u0995\\u099F\\u09BF \\u0985\\u09B0\\u09AC\\u09BF\\u099F\\u09BE\\u09B2\\u09C7 \\u09B8\\u09B0\\u09CD\\u09AC\\u09CB\\u099A\\u09CD\\u099A \\u09A4\\u09BF\\u09A8\\u099F\\u09BF \\u0987\\u09B2\\u09C7\\u0995\\u099F\\u09CD\\u09B0\\u09A8 \\u09A5\\u09BE\\u0995\\u09A4\\u09C7 \\u09AA\\u09BE\\u09B0\\u09C7\"}],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 20L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            BodyJson = "{\"body\":\"\\u09A6\\u09CD\\u09B0\\u09BE\\u09AC\\u09CD\\u09AF\\u09A4\\u09BE \\u0997\\u09C1\\u09A3\\u09AB\\u09B2 \\u0995\\u09BE\\u0995\\u09C7 \\u09AC\\u09B2\\u09C7?\",\"options\":[],\"statements\":[],\"cqParts\":[],\"answer\":\"\\u09A8\\u09BF\\u09B0\\u09CD\\u09A6\\u09BF\\u09B7\\u09CD\\u099F \\u09A4\\u09BE\\u09AA\\u09AE\\u09BE\\u09A4\\u09CD\\u09B0\\u09BE\\u09AF\\u09BC \\u0995\\u09CB\\u09A8\\u09CB \\u09B8\\u09CD\\u09AC\\u09B2\\u09CD\\u09AA \\u09A6\\u09CD\\u09B0\\u09AC\\u09A3\\u09C0\\u09AF\\u09BC \\u09B2\\u09AC\\u09A3\\u09C7\\u09B0 \\u09B8\\u09AE\\u09CD\\u09AA\\u09C3\\u0995\\u09CD\\u09A4 \\u09A6\\u09CD\\u09B0\\u09AC\\u09A3\\u09C7 \\u09A4\\u09BE\\u09B0 \\u0986\\u09AF\\u09BC\\u09A8\\u0997\\u09C1\\u09B2\\u09CB\\u09B0 \\u0998\\u09A8\\u09AE\\u09BE\\u09A4\\u09CD\\u09B0\\u09BE\\u09B0 \\u0997\\u09C1\\u09A3\\u09AB\\u09B2\\u0995\\u09C7 (\\u09AF\\u09A5\\u09BE\\u09AF\\u09A5 \\u0998\\u09BE\\u09A4\\u09B8\\u09B9) \\u0990 \\u09B2\\u09AC\\u09A3\\u09C7\\u09B0 \\u09A6\\u09CD\\u09B0\\u09BE\\u09AC\\u09CD\\u09AF\\u09A4\\u09BE \\u0997\\u09C1\\u09A3\\u09AB\\u09B2 \\u09AC\\u09B2\\u09C7\\u0964\"}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 21L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            BodyJson = "{\"body\":\"\\u09AA\\u09B0\\u09CD\\u09AF\\u09BE\\u09AF\\u09BC \\u09B8\\u09BE\\u09B0\\u09A3\\u09BF\\u09B0 \\u098F\\u0995\\u0987 \\u09AA\\u09B0\\u09CD\\u09AF\\u09BE\\u09AF\\u09BC\\u09C7 \\u09AC\\u09BE\\u09AE \\u09A5\\u09C7\\u0995\\u09C7 \\u09A1\\u09BE\\u09A8\\u09C7 \\u0997\\u09C7\\u09B2\\u09C7 \\u09AE\\u09CC\\u09B2\\u09C7\\u09B0 \\u09AA\\u09B0\\u09AE\\u09BE\\u09A3\\u09C1\\u09B0 \\u0986\\u0995\\u09BE\\u09B0\\u2014\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AC\\u09BE\\u09A1\\u09BC\\u09C7\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u0995\\u09AE\\u09C7\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0985\\u09AA\\u09B0\\u09BF\\u09AC\\u09B0\\u09CD\\u09A4\\u09BF\\u09A4 \\u09A5\\u09BE\\u0995\\u09C7\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AA\\u09CD\\u09B0\\u09A5\\u09AE\\u09C7 \\u09AC\\u09BE\\u09A1\\u09BC\\u09C7, \\u09AA\\u09B0\\u09C7 \\u0995\\u09AE\\u09C7\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 22L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            BodyJson = "{\"body\":\"$\\\\begin{vmatrix} 2 \\u0026 3 \\\\\\\\ 1 \\u0026 4 \\\\end{vmatrix}$ \\u09A8\\u09BF\\u09B0\\u09CD\\u09A3\\u09BE\\u09AF\\u09BC\\u0995\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$5$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$11$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$-5$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$10$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 23L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            BodyJson = "{\"body\":\"\\u09AF\\u09C7 \\u09AC\\u09B0\\u09CD\\u0997 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\\u09C7\\u09B0 \\u09AE\\u09C1\\u0996\\u09CD\\u09AF \\u0995\\u09B0\\u09CD\\u09A3\\u09C7\\u09B0 \\u09B8\\u09AC \\u09AD\\u09C1\\u0995\\u09CD\\u09A4\\u09BF \\u09E7 \\u098F\\u09AC\\u0982 \\u09AC\\u09BE\\u0995\\u09BF \\u09B8\\u09AC \\u09AD\\u09C1\\u0995\\u09CD\\u09A4\\u09BF \\u09E6, \\u09A4\\u09BE\\u0995\\u09C7 \\u0995\\u09C0 \\u09AC\\u09B2\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u098F\\u0995\\u0995 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09B8\\u09BE\\u09B0\\u09BF \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0995\\u09B2\\u09BE\\u09AE \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 24L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 26L,
+                            BodyJson = "{\"body\":\"$A$ \\u098F\\u0995\\u099F\\u09BF $2 \\\\times 3$ \\u098F\\u09AC\\u0982 $B$ \\u098F\\u0995\\u099F\\u09BF $3 \\\\times 4$ \\u0995\\u09CD\\u09B0\\u09AE\\u09C7\\u09B0 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8 \\u09B9\\u09B2\\u09C7 $AB$ \\u098F\\u09B0 \\u0995\\u09CD\\u09B0\\u09AE \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$2 \\\\times 4$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$3 \\\\times 3$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$4 \\\\times 2$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0997\\u09C1\\u09A3 \\u0995\\u09B0\\u09BE \\u09B8\\u09AE\\u09CD\\u09AD\\u09AC \\u09A8\\u09AF\\u09BC\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 25L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 27L,
+                            BodyJson = "{\"body\":\"$A = \\\\begin{pmatrix} 2 \\u0026 1 \\\\\\\\ 5 \\u0026 3 \\\\end{pmatrix}$ \\u09B9\\u09B2\\u09C7 $A^{-1}$ \\u09A8\\u09BF\\u09B0\\u09CD\\u09A3\\u09AF\\u09BC \\u0995\\u09B0\\u09CB\\u0964\",\"options\":[],\"statements\":[],\"cqParts\":[],\"answer\":\"$|A| = 2 \\\\times 3 - 1 \\\\times 5 = 1 \\\\neq 0$, \\u09A4\\u09BE\\u0987 $A^{-1}$ \\u0986\\u099B\\u09C7\\u0964 $A^{-1} = \\\\frac{1}{|A|}\\\\begin{pmatrix} 3 \\u0026 -1 \\\\\\\\ -5 \\u0026 2 \\\\end{pmatrix} = \\\\begin{pmatrix} 3 \\u0026 -1 \\\\\\\\ -5 \\u0026 2 \\\\end{pmatrix}$\\u0964\"}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 26L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 28L,
+                            BodyJson = "{\"body\":\"$(1, 2)$ \\u0993 $(3, 6)$ \\u09AC\\u09BF\\u09A8\\u09CD\\u09A6\\u09C1\\u0997\\u09BE\\u09AE\\u09C0 \\u09B8\\u09B0\\u09B2\\u09B0\\u09C7\\u0996\\u09BE\\u09B0 \\u09A2\\u09BE\\u09B2 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$1$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$2$\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$\\\\frac{1}{2}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$4$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 27L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 29L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09B7\\u09C7\\u09B0 \\u2018\\u09B6\\u0995\\u09CD\\u09A4\\u09BF\\u0998\\u09B0\\u2019 \\u09AC\\u09B2\\u09BE \\u09B9\\u09AF\\u09BC \\u0995\\u09CB\\u09A8 \\u0985\\u0999\\u09CD\\u0997\\u09BE\\u09A3\\u09C1\\u0995\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B0\\u09BE\\u0987\\u09AC\\u09CB\\u099C\\u09CB\\u09AE\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09AE\\u09BE\\u0987\\u099F\\u09CB\\u0995\\u09A8\\u09CD\\u09A1\\u09CD\\u09B0\\u09BF\\u09AF\\u09BC\\u09BE\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0997\\u09B2\\u0997\\u09BF \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09B2\\u09BE\\u0987\\u09B8\\u09CB\\u099C\\u09CB\\u09AE\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 28L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 30L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8 \\u0985\\u0999\\u09CD\\u0997\\u09BE\\u09A3\\u09C1\\u099F\\u09BF \\u0989\\u09A6\\u09CD\\u09AD\\u09BF\\u09A6\\u0995\\u09CB\\u09B7\\u09C7 \\u09A5\\u09BE\\u0995\\u09C7 \\u0995\\u09BF\\u09A8\\u09CD\\u09A4\\u09C1 \\u09AA\\u09CD\\u09B0\\u09BE\\u09A3\\u09BF\\u0995\\u09CB\\u09B7\\u09C7 \\u09A5\\u09BE\\u0995\\u09C7 \\u09A8\\u09BE?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u0995\\u09CD\\u09B2\\u09CB\\u09B0\\u09CB\\u09AA\\u09CD\\u09B2\\u09BE\\u09B8\\u09CD\\u099F\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09AE\\u09BE\\u0987\\u099F\\u09CB\\u0995\\u09A8\\u09CD\\u09A1\\u09CD\\u09B0\\u09BF\\u09AF\\u09BC\\u09BE\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09B0\\u09BE\\u0987\\u09AC\\u09CB\\u099C\\u09CB\\u09AE\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09A8\\u09BF\\u0989\\u0995\\u09CD\\u09B2\\u09BF\\u09AF\\u09BC\\u09BE\\u09B8\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 29L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 31L,
+                            BodyJson = "{\"body\":\"\\u09AE\\u09BE\\u0987\\u099F\\u09CB\\u09B8\\u09BF\\u09B8 \\u09AC\\u09BF\\u09AD\\u09BE\\u099C\\u09A8\\u09C7\\u09B0 \\u0995\\u09CB\\u09A8 \\u09A7\\u09BE\\u09AA\\u09C7 \\u0995\\u09CD\\u09B0\\u09CB\\u09AE\\u09CB\\u09B8\\u09CB\\u09AE\\u0997\\u09C1\\u09B2\\u09CB \\u0995\\u09CB\\u09B7\\u09C7\\u09B0 \\u09AC\\u09BF\\u09B7\\u09C1\\u09AC\\u09C0\\u09AF\\u09BC \\u0985\\u099E\\u09CD\\u099A\\u09B2\\u09C7 \\u09B8\\u09BE\\u09B0\\u09BF\\u09AC\\u09A6\\u09CD\\u09A7 \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AA\\u09CD\\u09B0\\u09CB\\u09AB\\u09C7\\u099C\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09AE\\u09C7\\u099F\\u09BE\\u09AB\\u09C7\\u099C\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0985\\u09CD\\u09AF\\u09BE\\u09A8\\u09BE\\u09AB\\u09C7\\u099C\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u099F\\u09C7\\u09B2\\u09CB\\u09AB\\u09C7\\u099C\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 30L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 32L,
+                            BodyJson = "{\"body\":\"\\u09AE\\u09BF\\u09AF\\u09BC\\u09CB\\u09B8\\u09BF\\u09B8\\u0995\\u09C7 \\u09B9\\u09CD\\u09B0\\u09BE\\u09B8\\u09AE\\u09C2\\u09B2\\u0995 \\u09AC\\u09BF\\u09AD\\u09BE\\u099C\\u09A8 \\u09AC\\u09B2\\u09BE \\u09B9\\u09AF\\u09BC \\u0995\\u09C7\\u09A8?\",\"options\":[],\"statements\":[],\"cqParts\":[],\"answer\":\"\\u09AE\\u09BF\\u09AF\\u09BC\\u09CB\\u09B8\\u09BF\\u09B8\\u09C7 \\u098F\\u0995\\u099F\\u09BF \\u09AE\\u09BE\\u09A4\\u09C3\\u0995\\u09CB\\u09B7 \\u09A5\\u09C7\\u0995\\u09C7 \\u099A\\u09BE\\u09B0\\u099F\\u09BF \\u0985\\u09AA\\u09A4\\u09CD\\u09AF \\u0995\\u09CB\\u09B7 \\u09B9\\u09AF\\u09BC \\u098F\\u09AC\\u0982 \\u09AA\\u09CD\\u09B0\\u09A4\\u09BF\\u099F\\u09BF \\u0985\\u09AA\\u09A4\\u09CD\\u09AF \\u0995\\u09CB\\u09B7\\u09C7 \\u0995\\u09CD\\u09B0\\u09CB\\u09AE\\u09CB\\u09B8\\u09CB\\u09AE \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE \\u09AE\\u09BE\\u09A4\\u09C3\\u0995\\u09CB\\u09B7\\u09C7\\u09B0 \\u0985\\u09B0\\u09CD\\u09A7\\u09C7\\u0995 \\u09B9\\u09AF\\u09BC\\u09C7 \\u09AF\\u09BE\\u09AF\\u09BC\\u0964 \\u0995\\u09CD\\u09B0\\u09CB\\u09AE\\u09CB\\u09B8\\u09CB\\u09AE \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE \\u0995\\u09AE\\u09C7 \\u09AF\\u09BE\\u09AF\\u09BC \\u09AC\\u09B2\\u09C7 \\u098F\\u0995\\u09C7 \\u09B9\\u09CD\\u09B0\\u09BE\\u09B8\\u09AE\\u09C2\\u09B2\\u0995 \\u09AC\\u09BF\\u09AD\\u09BE\\u099C\\u09A8 \\u09AC\\u09B2\\u09C7\\u0964\"}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 31L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 33L,
+                            BodyJson = "{\"body\":\"\\u09A6\\u09B6\\u09AE\\u09BF\\u0995 \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE \\u09E7\\u09E6 \\u098F\\u09B0 \\u09AC\\u09BE\\u0987\\u09A8\\u09BE\\u09B0\\u09BF \\u09B0\\u09C2\\u09AA \\u0995\\u09CB\\u09A8\\u099F\\u09BF?\",\"options\":[{\"label\":\"ka\",\"body\":\"$1010$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$1100$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$1001$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$0110$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 32L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 34L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8 \\u09B2\\u099C\\u09BF\\u0995 \\u0997\\u09C7\\u099F\\u09C7\\u09B0 \\u0986\\u0989\\u099F\\u09AA\\u09C1\\u099F \\u09A4\\u0996\\u09A8\\u0987 \\u09E7 \\u09B9\\u09AF\\u09BC, \\u09AF\\u0996\\u09A8 \\u09B8\\u09AC\\u0997\\u09C1\\u09B2\\u09CB \\u0987\\u09A8\\u09AA\\u09C1\\u099F \\u09E7 \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u0985\\u09B0 \\u0997\\u09C7\\u099F\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u0985\\u09CD\\u09AF\\u09BE\\u09A8\\u09CD\\u09A1 \\u0997\\u09C7\\u099F\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09A8\\u099F \\u0997\\u09C7\\u099F\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09A8\\u09B0 \\u0997\\u09C7\\u099F\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 33L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 35L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8 \\u09A8\\u09C7\\u099F\\u0993\\u09AF\\u09BC\\u09BE\\u09B0\\u09CD\\u0995 \\u099F\\u09AA\\u09CB\\u09B2\\u099C\\u09BF\\u09A4\\u09C7 \\u09B8\\u09AC\\u0997\\u09C1\\u09B2\\u09CB \\u0995\\u09AE\\u09CD\\u09AA\\u09BF\\u0989\\u099F\\u09BE\\u09B0 \\u098F\\u0995\\u099F\\u09BF \\u0995\\u09C7\\u09A8\\u09CD\\u09A6\\u09CD\\u09B0\\u09C0\\u09AF\\u09BC \\u09A1\\u09BF\\u09AD\\u09BE\\u0987\\u09B8\\u09C7\\u09B0 \\u09B8\\u0999\\u09CD\\u0997\\u09C7 \\u09AF\\u09C1\\u0995\\u09CD\\u09A4 \\u09A5\\u09BE\\u0995\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AC\\u09BE\\u09B8\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09B0\\u09BF\\u0982\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09B8\\u09CD\\u099F\\u09BE\\u09B0\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"\\u09AE\\u09C7\\u09B6\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 34L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 36L,
+                            BodyJson = "{\"body\":\"\\u09AC\\u09BF\\u09B6\\u09CD\\u09AC\\u0997\\u09CD\\u09B0\\u09BE\\u09AE \\u0995\\u09C0?\",\"options\":[],\"statements\":[],\"cqParts\":[],\"answer\":\"\\u09A4\\u09A5\\u09CD\\u09AF \\u0993 \\u09AF\\u09CB\\u0997\\u09BE\\u09AF\\u09CB\\u0997 \\u09AA\\u09CD\\u09B0\\u09AF\\u09C1\\u0995\\u09CD\\u09A4\\u09BF\\u09B0 \\u09AE\\u09BE\\u09A7\\u09CD\\u09AF\\u09AE\\u09C7 \\u09AA\\u09C3\\u09A5\\u09BF\\u09AC\\u09C0\\u09B0 \\u09AC\\u09BF\\u09AD\\u09BF\\u09A8\\u09CD\\u09A8 \\u09AA\\u09CD\\u09B0\\u09BE\\u09A8\\u09CD\\u09A4\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8\\u09C1\\u09B7 \\u09AF\\u0996\\u09A8 \\u098F\\u0995\\u099F\\u09BF \\u0997\\u09CD\\u09B0\\u09BE\\u09AE\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8\\u09C1\\u09B7\\u09C7\\u09B0 \\u09AE\\u09A4\\u09CB \\u09B8\\u09B9\\u099C\\u09C7 \\u09AF\\u09CB\\u0997\\u09BE\\u09AF\\u09CB\\u0997 \\u0993 \\u09A4\\u09A5\\u09CD\\u09AF \\u0986\\u09A6\\u09BE\\u09A8-\\u09AA\\u09CD\\u09B0\\u09A6\\u09BE\\u09A8 \\u0995\\u09B0\\u09A4\\u09C7 \\u09AA\\u09BE\\u09B0\\u09C7, \\u09B8\\u09C7\\u0987 \\u09A7\\u09BE\\u09B0\\u09A3\\u09BE\\u0995\\u09C7 \\u09AC\\u09BF\\u09B6\\u09CD\\u09AC\\u0997\\u09CD\\u09B0\\u09BE\\u09AE \\u09AC\\u09B2\\u09C7\\u0964\"}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 35L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 37L,
+                            BodyJson = "{\"body\":\"\\u09A8\\u09BF\\u099A\\u09C7\\u09B0 \\u0995\\u09CB\\u09A8\\u099F\\u09BF \\u09B8\\u09CD\\u0995\\u09C7\\u09B2\\u09BE\\u09B0 \\u09B0\\u09BE\\u09B6\\u09BF?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AC\\u09B2\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09B8\\u09B0\\u09A3\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u0995\\u09BE\\u099C\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"\\u09AC\\u09C7\\u0997\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 36L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 38L,
+                            BodyJson = "{\"body\":\"\\u09A8\\u09BF\\u099A\\u09C7\\u09B0 \\u09B0\\u09BE\\u09B6\\u09BF\\u0997\\u09C1\\u09B2\\u09CB\\u09B0 \\u09AE\\u09A7\\u09CD\\u09AF\\u09C7 \\u0995\\u09CB\\u09A8\\u099F\\u09BF\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0993 \\u09A6\\u09BF\\u0995 \\u09A6\\u09C1\\u0987-\\u0987 \\u0986\\u099B\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AD\\u09B0\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09A4\\u09BE\\u09AA\\u09AE\\u09BE\\u09A4\\u09CD\\u09B0\\u09BE\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09A4\\u09CD\\u09AC\\u09B0\\u09A3\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"\\u09B6\\u0995\\u09CD\\u09A4\\u09BF\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 37L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 39L,
+                            BodyJson = "{\"body\":\"\\u09AF\\u09C7 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 \\u09B6\\u09C2\\u09A8\\u09CD\\u09AF, \\u09A4\\u09BE\\u0995\\u09C7 \\u0995\\u09C0 \\u09AC\\u09B2\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u098F\\u0995\\u0995 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09B8\\u09AE\\u09B0\\u09C7\\u0996 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AC\\u09BF\\u09AA\\u09B0\\u09C0\\u09A4 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 38L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 40L,
+                            BodyJson = "{\"body\":\"\\u098F\\u0995\\u0995 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$0$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$1$\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$2$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0985\\u09B8\\u09C0\\u09AE\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 39L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 41L,
+                            BodyJson = "{\"body\":\"$\\\\vec{A}\\\\cdot\\\\vec{B} = 0$ \\u09B9\\u09B2\\u09C7 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF\\u09B0 \\u09AE\\u09A7\\u09CD\\u09AF\\u09AC\\u09B0\\u09CD\\u09A4\\u09C0 \\u0995\\u09CB\\u09A3 \\u0995\\u09A4? (\\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF \\u0985\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF)\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09E6\\u00B0\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09EA\\u09EB\\u00B0\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09EF\\u09E6\\u00B0\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"\\u09E7\\u09EE\\u09E6\\u00B0\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 40L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 42L,
+                            BodyJson = "{\"body\":\"$\\\\hat{i}\\\\cdot\\\\hat{i}$ \\u098F\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$0$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$1$\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$\\\\hat{k}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$-1$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 41L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 43L,
+                            BodyJson = "{\"body\":\"$\\\\hat{i}\\\\times\\\\hat{j}$ \\u098F\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09CB\\u09A8\\u099F\\u09BF?\",\"options\":[{\"label\":\"ka\",\"body\":\"$\\\\hat{k}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$-\\\\hat{k}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$0$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$1$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 42L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 44L,
+                            BodyJson = "{\"body\":\"\\u09A6\\u09C1\\u099F\\u09BF \\u09B8\\u09AE\\u09BE\\u09A8\\u09CD\\u09A4\\u09B0\\u09BE\\u09B2 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u09C7\\u09B0 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u0997\\u09C1\\u09A3\\u09AB\\u09B2\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09B0\\u09CD\\u09AC\\u09CB\\u099A\\u09CD\\u099A\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u098F\\u0995\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF\\u09B0 \\u09AE\\u09BE\\u09A8\\u09C7\\u09B0 \\u0997\\u09C1\\u09A3\\u09AB\\u09B2\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 43L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 45L,
+                            BodyJson = "{\"body\":\"$3\\\\,\\\\text{N}$ \\u0993 $4\\\\,\\\\text{N}$ \\u09AE\\u09BE\\u09A8\\u09C7\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF \\u09AC\\u09B2 \\u09AA\\u09B0\\u09B8\\u09CD\\u09AA\\u09B0 \\u09B2\\u09AE\\u09CD\\u09AC\\u09AD\\u09BE\\u09AC\\u09C7 \\u0995\\u09CD\\u09B0\\u09BF\\u09AF\\u09BC\\u09BE \\u0995\\u09B0\\u09B2\\u09C7 \\u09B2\\u09AC\\u09CD\\u09A7\\u09BF\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$1\\\\,\\\\text{N}$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$5\\\\,\\\\text{N}$\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$7\\\\,\\\\text{N}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$12\\\\,\\\\text{N}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 44L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 46L,
+                            BodyJson = "{\"body\":\"\\u09B8\\u09CD\\u09A5\\u09BF\\u09B0 \\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE \\u09A5\\u09C7\\u0995\\u09C7 $2\\\\,\\\\text{m s}^{-2}$ \\u09B8\\u09C1\\u09B7\\u09AE \\u09A4\\u09CD\\u09AC\\u09B0\\u09A3\\u09C7 \\u099A\\u09B2\\u09BE \\u098F\\u0995\\u099F\\u09BF \\u0997\\u09BE\\u09A1\\u09BC\\u09BF\\u09B0 \\u09EB \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1 \\u09AA\\u09B0 \\u09AC\\u09C7\\u0997 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$2.5\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$7\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$10\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"$25\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 45L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 47L,
+                            BodyJson = "{\"body\":\"\\u09B8\\u09CD\\u09A5\\u09BF\\u09B0 \\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE \\u09A5\\u09C7\\u0995\\u09C7 \\u09B8\\u09C1\\u09B7\\u09AE \\u09A4\\u09CD\\u09AC\\u09B0\\u09A3\\u09C7 \\u099A\\u09B2\\u09AE\\u09BE\\u09A8 \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u09AC\\u09C7\\u0997-\\u09B8\\u09AE\\u09AF\\u09BC \\u09B2\\u09C7\\u0996\\u099A\\u09BF\\u09A4\\u09CD\\u09B0 \\u0995\\u09C7\\u09AE\\u09A8 \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09AE\\u09AF\\u09BC \\u0985\\u0995\\u09CD\\u09B7\\u09C7\\u09B0 \\u09B8\\u09AE\\u09BE\\u09A8\\u09CD\\u09A4\\u09B0\\u09BE\\u09B2 \\u09B8\\u09B0\\u09B2\\u09B0\\u09C7\\u0996\\u09BE\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09AE\\u09C2\\u09B2\\u09AC\\u09BF\\u09A8\\u09CD\\u09A6\\u09C1\\u0997\\u09BE\\u09AE\\u09C0 \\u09B9\\u09C7\\u09B2\\u09BE\\u09A8\\u09CB \\u09B8\\u09B0\\u09B2\\u09B0\\u09C7\\u0996\\u09BE\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09AA\\u09B0\\u09BE\\u09AC\\u09C3\\u09A4\\u09CD\\u09A4\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AC\\u09C3\\u09A4\\u09CD\\u09A4\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 46L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 48L,
+                            BodyJson = "{\"body\":\"\\u09AE\\u09C1\\u0995\\u09CD\\u09A4\\u09AD\\u09BE\\u09AC\\u09C7 \\u09AA\\u09A1\\u09BC\\u09A8\\u09CD\\u09A4 \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u09A4\\u09CD\\u09AC\\u09B0\\u09A3 \\u0995\\u09CB\\u09A8\\u099F\\u09BF\\u09B0 \\u0989\\u09AA\\u09B0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09AD\\u09B0 \\u0995\\u09B0\\u09C7 \\u09A8\\u09BE?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u09AD\\u09B0\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09AD\\u09C2\\u09AA\\u09C3\\u09B7\\u09CD\\u09A0 \\u09A5\\u09C7\\u0995\\u09C7 \\u0989\\u099A\\u09CD\\u099A\\u09A4\\u09BE\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09B8\\u09CD\\u09A5\\u09BE\\u09A8\\u09C7\\u09B0 \\u0985\\u0995\\u09CD\\u09B7\\u09BE\\u0982\\u09B6\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AA\\u09C3\\u09A5\\u09BF\\u09AC\\u09C0\\u09B0 \\u09AC\\u09CD\\u09AF\\u09BE\\u09B8\\u09BE\\u09B0\\u09CD\\u09A7\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 47L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 49L,
+                            BodyJson = "{\"body\":\"\\u09AA\\u09CD\\u09B0\\u0995\\u09CD\\u09B7\\u09C7\\u09AA\\u0995\\u09C7\\u09B0 \\u09B8\\u09B0\\u09CD\\u09AC\\u09CB\\u099A\\u09CD\\u099A \\u0989\\u099A\\u09CD\\u099A\\u09A4\\u09BE\\u09AF\\u09BC \\u098F\\u09B0 \\u0989\\u09B2\\u09CD\\u09B2\\u09AE\\u09CD\\u09AC \\u09AC\\u09C7\\u0997 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09B0\\u09CD\\u09AC\\u09CB\\u099A\\u09CD\\u099A\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0986\\u09A6\\u09BF\\u09AC\\u09C7\\u0997\\u09C7\\u09B0 \\u09B8\\u09AE\\u09BE\\u09A8\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$g$ \\u098F\\u09B0 \\u09B8\\u09AE\\u09BE\\u09A8\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 48L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 50L,
+                            BodyJson = "{\"body\":\"$r$ \\u09AC\\u09CD\\u09AF\\u09BE\\u09B8\\u09BE\\u09B0\\u09CD\\u09A7\\u09C7\\u09B0 \\u09AC\\u09C3\\u09A4\\u09CD\\u09A4\\u09AA\\u09A5\\u09C7 $v$ \\u09A6\\u09CD\\u09B0\\u09C1\\u09A4\\u09BF\\u09A4\\u09C7 \\u0998\\u09C2\\u09B0\\u09CD\\u09A3\\u09BE\\u09AF\\u09BC\\u09AE\\u09BE\\u09A8 $m$ \\u09AD\\u09B0\\u09C7\\u09B0 \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u0995\\u09C7\\u09A8\\u09CD\\u09A6\\u09CD\\u09B0\\u09AE\\u09C1\\u0996\\u09C0 \\u09AC\\u09B2 \\u0995\\u09CB\\u09A8\\u099F\\u09BF?\",\"options\":[{\"label\":\"ka\",\"body\":\"$\\\\frac{mv^2}{r}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$mvr$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$\\\\frac{mv}{r^2}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$\\\\frac{mr}{v^2}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 49L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 51L,
+                            BodyJson = "{\"body\":\"\\u09A8\\u09BF\\u0989\\u099F\\u09A8\\u09C7\\u09B0 \\u0997\\u09A4\\u09BF\\u09B0 \\u09AA\\u09CD\\u09B0\\u09A5\\u09AE \\u09B8\\u09C2\\u09A4\\u09CD\\u09B0 \\u09A5\\u09C7\\u0995\\u09C7 \\u0995\\u09CB\\u09A8 \\u09A7\\u09BE\\u09B0\\u09A3\\u09BE \\u09AA\\u09BE\\u0993\\u09AF\\u09BC\\u09BE \\u09AF\\u09BE\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AC\\u09B2\\u09C7\\u09B0 \\u09AA\\u09B0\\u09BF\\u09AE\\u09BE\\u09AA\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u099C\\u09A1\\u09BC\\u09A4\\u09BE\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0995\\u09CD\\u09B0\\u09BF\\u09AF\\u09BC\\u09BE-\\u09AA\\u09CD\\u09B0\\u09A4\\u09BF\\u0995\\u09CD\\u09B0\\u09BF\\u09AF\\u09BC\\u09BE\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AE\\u09B9\\u09BE\\u0995\\u09B0\\u09CD\\u09B7\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 50L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 52L,
+                            BodyJson = "{\"body\":\"\\u09AC\\u09CB\\u09B0 \\u09AA\\u09B0\\u09AE\\u09BE\\u09A3\\u09C1 \\u09AE\\u09A1\\u09C7\\u09B2 \\u0985\\u09A8\\u09C1\\u09B8\\u09BE\\u09B0\\u09C7 \\u0987\\u09B2\\u09C7\\u0995\\u099F\\u09CD\\u09B0\\u09A8 \\u0995\\u0996\\u09A8 \\u09B6\\u0995\\u09CD\\u09A4\\u09BF \\u09AC\\u09BF\\u0995\\u09BF\\u09B0\\u09A3 \\u0995\\u09B0\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09CD\\u09A5\\u09BF\\u09B0 \\u0995\\u0995\\u09CD\\u09B7\\u09AA\\u09A5\\u09C7 \\u0998\\u09CB\\u09B0\\u09BE\\u09B0 \\u09B8\\u09AE\\u09AF\\u09BC\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u0989\\u099A\\u09CD\\u099A \\u09A5\\u09C7\\u0995\\u09C7 \\u09A8\\u09BF\\u09AE\\u09CD\\u09A8 \\u09B6\\u0995\\u09CD\\u09A4\\u09BF\\u09B8\\u09CD\\u09A4\\u09B0\\u09C7 \\u0997\\u09C7\\u09B2\\u09C7\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09A8\\u09BF\\u09AE\\u09CD\\u09A8 \\u09A5\\u09C7\\u0995\\u09C7 \\u0989\\u099A\\u09CD\\u099A \\u09B6\\u0995\\u09CD\\u09A4\\u09BF\\u09B8\\u09CD\\u09A4\\u09B0\\u09C7 \\u0997\\u09C7\\u09B2\\u09C7\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09A8\\u09BF\\u0989\\u0995\\u09CD\\u09B2\\u09BF\\u09AF\\u09BC\\u09BE\\u09B8\\u09C7\\u09B0 \\u0995\\u09BE\\u099B\\u09C7 \\u09B8\\u09CD\\u09A5\\u09BF\\u09B0 \\u09A5\\u09BE\\u0995\\u09B2\\u09C7\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 51L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 53L,
+                            BodyJson = "{\"body\":\"$n = 2$ \\u09B6\\u0995\\u09CD\\u09A4\\u09BF\\u09B8\\u09CD\\u09A4\\u09B0\\u09C7 \\u09B8\\u09B0\\u09CD\\u09AC\\u09CB\\u099A\\u09CD\\u099A \\u0995\\u09AF\\u09BC\\u099F\\u09BF \\u0987\\u09B2\\u09C7\\u0995\\u099F\\u09CD\\u09B0\\u09A8 \\u09A5\\u09BE\\u0995\\u09A4\\u09C7 \\u09AA\\u09BE\\u09B0\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09E8\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09EE\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09E7\\u09EE\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09E9\\u09E8\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 52L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 54L,
+                            BodyJson = "{\"body\":\"$d$ \\u0989\\u09AA\\u09B8\\u09CD\\u09A4\\u09B0\\u09C7\\u09B0 \\u099C\\u09A8\\u09CD\\u09AF \\u09B8\\u09B9\\u0995\\u09BE\\u09B0\\u09C0 \\u0995\\u09CB\\u09AF\\u09BC\\u09BE\\u09A8\\u09CD\\u099F\\u09BE\\u09AE \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE $l$ \\u098F\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$0$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$1$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$2$\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"$3$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 53L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 55L,
+                            BodyJson = "{\"body\":\"\\u0986\\u0989\\u09AB\\u09AC\\u09BE\\u0993 \\u09A8\\u09C0\\u09A4\\u09BF \\u0985\\u09A8\\u09C1\\u09B8\\u09BE\\u09B0\\u09C7 \\u09A8\\u09BF\\u099A\\u09C7\\u09B0 \\u0995\\u09CB\\u09A8 \\u0985\\u09B0\\u09AC\\u09BF\\u099F\\u09BE\\u09B2\\u099F\\u09BF \\u0986\\u0997\\u09C7 \\u09AA\\u09C2\\u09B0\\u09CD\\u09A3 \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"$4s$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$3d$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$4p$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$5s$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 54L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 56L,
+                            BodyJson = "{\"body\":\"\\u09AA\\u099F\\u09BE\\u09B6\\u09BF\\u09AF\\u09BC\\u09BE\\u09AE\\u09C7\\u09B0 ($Z = 19$) \\u09AD\\u09C2\\u09AE\\u09BF \\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE\\u09B0 \\u0987\\u09B2\\u09C7\\u0995\\u099F\\u09CD\\u09B0\\u09A8 \\u09AC\\u09BF\\u09A8\\u09CD\\u09AF\\u09BE\\u09B8 \\u0995\\u09CB\\u09A8\\u099F\\u09BF?\",\"options\":[{\"label\":\"ka\",\"body\":\"$1s^2\\\\,2s^2\\\\,2p^6\\\\,3s^2\\\\,3p^6\\\\,4s^1$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$1s^2\\\\,2s^2\\\\,2p^6\\\\,3s^2\\\\,3p^6\\\\,3d^1$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$1s^2\\\\,2s^2\\\\,2p^6\\\\,3s^2\\\\,3p^5\\\\,4s^2$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$1s^2\\\\,2s^2\\\\,2p^6\\\\,3s^2\\\\,3p^7$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 55L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 57L,
+                            BodyJson = "{\"body\":\"\\u09B6\\u09BF\\u0996\\u09BE \\u09AA\\u09B0\\u09C0\\u0995\\u09CD\\u09B7\\u09BE\\u09AF\\u09BC \\u09AA\\u099F\\u09BE\\u09B6\\u09BF\\u09AF\\u09BC\\u09BE\\u09AE \\u09B2\\u09AC\\u09A3 \\u09B6\\u09BF\\u0996\\u09BE\\u0995\\u09C7 \\u0995\\u09CB\\u09A8 \\u09B0\\u0982 \\u09A6\\u09C7\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09CB\\u09A8\\u09BE\\u09B2\\u09BF \\u09B9\\u09B2\\u09C1\\u09A6\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09B9\\u09BE\\u09B2\\u0995\\u09BE \\u09AC\\u09C7\\u0997\\u09C1\\u09A8\\u09BF\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0987\\u099F\\u09C7\\u09B0 \\u09AE\\u09A4\\u09CB \\u09B2\\u09BE\\u09B2\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0986\\u09AA\\u09C7\\u09B2 \\u09B8\\u09AC\\u09C1\\u099C\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 56L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 58L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8\\u09CB \\u09B2\\u09AC\\u09A3\\u09C7\\u09B0 \\u09A6\\u09CD\\u09B0\\u09AC\\u09A3\\u09C7 \\u0986\\u09AF\\u09BC\\u09A8\\u09BF\\u0995 \\u0997\\u09C1\\u09A3\\u09AB\\u09B2 \\u09A6\\u09CD\\u09B0\\u09BE\\u09AC\\u09CD\\u09AF\\u09A4\\u09BE \\u0997\\u09C1\\u09A3\\u09AB\\u09B2\\u09C7\\u09B0 \\u099A\\u09C7\\u09AF\\u09BC\\u09C7 \\u09AC\\u09C7\\u09B6\\u09BF \\u09B9\\u09B2\\u09C7 \\u0995\\u09C0 \\u0998\\u099F\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u0985\\u09A7\\u0983\\u0995\\u09CD\\u09B7\\u09C7\\u09AA \\u09AA\\u09A1\\u09BC\\u09C7\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09B2\\u09AC\\u09A3 \\u0986\\u09B0\\u0993 \\u09A6\\u09CD\\u09B0\\u09AC\\u09C0\\u09AD\\u09C2\\u09A4 \\u09B9\\u09AF\\u09BC\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09A6\\u09CD\\u09B0\\u09AC\\u09A3 \\u0985\\u09B8\\u09AE\\u09CD\\u09AA\\u09C3\\u0995\\u09CD\\u09A4 \\u09A5\\u09BE\\u0995\\u09C7\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0995\\u09CB\\u09A8\\u09CB \\u09AA\\u09B0\\u09BF\\u09AC\\u09B0\\u09CD\\u09A4\\u09A8 \\u09B9\\u09AF\\u09BC \\u09A8\\u09BE\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 57L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 59L,
+                            BodyJson = "{\"body\":\"\\u09AA\\u09B0\\u09CD\\u09AF\\u09BE\\u09AF\\u09BC \\u09B8\\u09BE\\u09B0\\u09A3\\u09BF\\u09B0 \\u098F\\u0995\\u0987 \\u09AA\\u09B0\\u09CD\\u09AF\\u09BE\\u09AF\\u09BC\\u09C7 \\u09AC\\u09BE\\u09AE \\u09A5\\u09C7\\u0995\\u09C7 \\u09A1\\u09BE\\u09A8\\u09C7 \\u0997\\u09C7\\u09B2\\u09C7 \\u09AA\\u09B0\\u09AE\\u09BE\\u09A3\\u09C1\\u09B0 \\u0986\\u0995\\u09BE\\u09B0 \\u09B8\\u09BE\\u09A7\\u09BE\\u09B0\\u09A3\\u09A4 \\u0995\\u09C0 \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AC\\u09BE\\u09A1\\u09BC\\u09C7\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u0995\\u09AE\\u09C7\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0985\\u09AA\\u09B0\\u09BF\\u09AC\\u09B0\\u09CD\\u09A4\\u09BF\\u09A4 \\u09A5\\u09BE\\u0995\\u09C7\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AA\\u09CD\\u09B0\\u09A5\\u09AE\\u09C7 \\u09AC\\u09BE\\u09A1\\u09BC\\u09C7 \\u09AA\\u09B0\\u09C7 \\u0995\\u09AE\\u09C7\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 58L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 60L,
+                            BodyJson = "{\"body\":\"\\u09A8\\u09BF\\u099A\\u09C7\\u09B0 \\u0995\\u09CB\\u09A8 \\u09AE\\u09CC\\u09B2\\u09C7\\u09B0 \\u09A4\\u09A1\\u09BC\\u09BF\\u09CE \\u098B\\u09A3\\u09BE\\u09A4\\u09CD\\u09AE\\u0995\\u09A4\\u09BE \\u09B8\\u09AC\\u099A\\u09C7\\u09AF\\u09BC\\u09C7 \\u09AC\\u09C7\\u09B6\\u09BF?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AB\\u09CD\\u09B2\\u09CB\\u09B0\\u09BF\\u09A8\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u0985\\u0995\\u09CD\\u09B8\\u09BF\\u099C\\u09C7\\u09A8\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u0995\\u09CD\\u09B2\\u09CB\\u09B0\\u09BF\\u09A8\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09A8\\u09BE\\u0987\\u099F\\u09CD\\u09B0\\u09CB\\u099C\\u09C7\\u09A8\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 59L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 61L,
+                            BodyJson = "{\"body\":\"\\u0986\\u09A7\\u09C1\\u09A8\\u09BF\\u0995 \\u09AA\\u09B0\\u09CD\\u09AF\\u09BE\\u09AF\\u09BC \\u09B8\\u09BE\\u09B0\\u09A3\\u09BF\\u09A4\\u09C7 \\u09AE\\u09CC\\u09B2\\u0997\\u09C1\\u09B2\\u09CB \\u0995\\u09BF\\u09B8\\u09C7\\u09B0 \\u0995\\u09CD\\u09B0\\u09AE\\u09BE\\u09A8\\u09C1\\u09B8\\u09BE\\u09B0\\u09C7 \\u09B8\\u09BE\\u099C\\u09BE\\u09A8\\u09CB?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AA\\u09BE\\u09B0\\u09AE\\u09BE\\u09A3\\u09AC\\u09BF\\u0995 \\u09AD\\u09B0\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09AA\\u09BE\\u09B0\\u09AE\\u09BE\\u09A3\\u09AC\\u09BF\\u0995 \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09A8\\u09BF\\u0989\\u099F\\u09CD\\u09B0\\u09A8 \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AF\\u09CB\\u099C\\u09A8\\u09C0\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 60L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 62L,
+                            BodyJson = "{\"body\":\"\\u09A8\\u09BF\\u09B7\\u09CD\\u0995\\u09CD\\u09B0\\u09BF\\u09AF\\u09BC \\u0997\\u09CD\\u09AF\\u09BE\\u09B8\\u0997\\u09C1\\u09B2\\u09CB \\u09AA\\u09B0\\u09CD\\u09AF\\u09BE\\u09AF\\u09BC \\u09B8\\u09BE\\u09B0\\u09A3\\u09BF\\u09B0 \\u0995\\u09CB\\u09A8 \\u0997\\u09CD\\u09B0\\u09C1\\u09AA\\u09C7 \\u09A5\\u09BE\\u0995\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u0997\\u09CD\\u09B0\\u09C1\\u09AA \\u09E7\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u0997\\u09CD\\u09B0\\u09C1\\u09AA \\u09E8\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u0997\\u09CD\\u09B0\\u09C1\\u09AA \\u09E7\\u09ED\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0997\\u09CD\\u09B0\\u09C1\\u09AA \\u09E7\\u09EE\",\"isCorrect\":true}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 61L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 63L,
+                            BodyJson = "{\"body\":\"\\u09AF\\u09C7 \\u09AC\\u09B0\\u09CD\\u0997 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\\u09C7\\u09B0 \\u09AE\\u09C1\\u0996\\u09CD\\u09AF \\u0995\\u09B0\\u09CD\\u09A3\\u09C7\\u09B0 \\u09B8\\u09AC \\u09AD\\u09C1\\u0995\\u09CD\\u09A4\\u09BF \\u09E7 \\u098F\\u09AC\\u0982 \\u09AC\\u09BE\\u0995\\u09BF \\u09B8\\u09AC \\u09AD\\u09C1\\u0995\\u09CD\\u09A4\\u09BF \\u09E6, \\u09A4\\u09BE\\u0995\\u09C7 \\u0995\\u09C0 \\u09AC\\u09B2\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u098F\\u0995\\u0995 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09AA\\u09CD\\u09B0\\u09A4\\u09BF\\u09B8\\u09AE \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09A4\\u09CD\\u09B0\\u09BF\\u09AD\\u09C1\\u099C\\u09BE\\u0995\\u09BE\\u09B0 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 62L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 64L,
+                            BodyJson = "{\"body\":\"$2 \\\\times 3$ \\u0995\\u09CD\\u09B0\\u09AE\\u09C7\\u09B0 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\\u09C7 \\u0995\\u09AF\\u09BC\\u099F\\u09BF \\u09AD\\u09C1\\u0995\\u09CD\\u09A4\\u09BF \\u09A5\\u09BE\\u0995\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09EB\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09EC\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09EE\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09EF\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 63L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 65L,
+                            BodyJson = "{\"body\":\"$A$ \\u098F\\u0995\\u099F\\u09BF $2\\\\times3$ \\u098F\\u09AC\\u0982 $B$ \\u098F\\u0995\\u099F\\u09BF $3\\\\times4$ \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8 \\u09B9\\u09B2\\u09C7 $AB$ \\u098F\\u09B0 \\u0995\\u09CD\\u09B0\\u09AE \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$2\\\\times4$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$3\\\\times3$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$4\\\\times2$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$2\\\\times3$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 64L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 66L,
+                            BodyJson = "{\"body\":\"$\\\\begin{vmatrix} 2 \\u0026 3 \\\\\\\\ 1 \\u0026 4 \\\\end{vmatrix}$ \\u098F\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$5$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$11$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$8$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$-5$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 65L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 67L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8\\u09CB \\u09A8\\u09BF\\u09B0\\u09CD\\u09A3\\u09BE\\u09AF\\u09BC\\u0995\\u09C7\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF \\u09B8\\u09BE\\u09B0\\u09BF \\u0985\\u09AD\\u09BF\\u09A8\\u09CD\\u09A8 \\u09B9\\u09B2\\u09C7 \\u098F\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09E7\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u2212\\u09E7\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09B8\\u09BE\\u09B0\\u09BF \\u09A6\\u09C1\\u099F\\u09BF\\u09B0 \\u09AF\\u09CB\\u0997\\u09AB\\u09B2\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 66L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 68L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8 \\u09B6\\u09B0\\u09CD\\u09A4\\u09C7 \\u098F\\u0995\\u099F\\u09BF \\u09AC\\u09B0\\u09CD\\u0997 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8 $A$ \\u098F\\u09B0 \\u09AC\\u09BF\\u09AA\\u09B0\\u09C0\\u09A4 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8 \\u09A5\\u09BE\\u0995\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"$|A| = 0$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$|A| \\\\neq 0$\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$A$ \\u09AA\\u09CD\\u09B0\\u09A4\\u09BF\\u09B8\\u09AE \\u09B9\\u09B2\\u09C7\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$A$ \\u0995\\u09B0\\u09CD\\u09A3 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8 \\u09B9\\u09B2\\u09C7\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 67L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 69L,
+                            BodyJson = "{\"body\":\"$y = 2x \\u002B 3$ \\u09B0\\u09C7\\u0996\\u09BE\\u09B0 \\u09A2\\u09BE\\u09B2 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$2$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$3$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$\\\\frac{1}{2}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$-2$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 68L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 70L,
+                            BodyJson = "{\"body\":\"$(1, 2)$ \\u0993 $(4, 6)$ \\u09AC\\u09BF\\u09A8\\u09CD\\u09A6\\u09C1 \\u09A6\\u09C1\\u099F\\u09BF\\u09B0 \\u09AE\\u09A7\\u09CD\\u09AF\\u09AC\\u09B0\\u09CD\\u09A4\\u09C0 \\u09A6\\u09C2\\u09B0\\u09A4\\u09CD\\u09AC \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$3$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$4$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$5$\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"$7$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 69L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 71L,
+                            BodyJson = "{\"body\":\"\\u09AA\\u09B0\\u09B8\\u09CD\\u09AA\\u09B0 \\u09B2\\u09AE\\u09CD\\u09AC \\u09A6\\u09C1\\u099F\\u09BF \\u09B8\\u09B0\\u09B2\\u09B0\\u09C7\\u0996\\u09BE\\u09B0 \\u09A2\\u09BE\\u09B2\\u09C7\\u09B0 \\u0997\\u09C1\\u09A3\\u09AB\\u09B2 \\u0995\\u09A4? (\\u0995\\u09CB\\u09A8\\u09CB \\u09B0\\u09C7\\u0996\\u09BE\\u0987 \\u0985\\u0995\\u09CD\\u09B7\\u09C7\\u09B0 \\u09B8\\u09AE\\u09BE\\u09A8\\u09CD\\u09A4\\u09B0\\u09BE\\u09B2 \\u09A8\\u09AF\\u09BC)\",\"options\":[{\"label\":\"ka\",\"body\":\"$0$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$1$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$-1$\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"$2$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 70L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 72L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09B7\\u09C7\\u09B0 \\u09B6\\u0995\\u09CD\\u09A4\\u09BF\\u0998\\u09B0 \\u09AC\\u09B2\\u09BE \\u09B9\\u09AF\\u09BC \\u0995\\u09CB\\u09A8\\u099F\\u09BF\\u0995\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B0\\u09BE\\u0987\\u09AC\\u09CB\\u099C\\u09CB\\u09AE\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09AE\\u09BE\\u0987\\u099F\\u09CB\\u0995\\u09A8\\u09CD\\u09A1\\u09CD\\u09B0\\u09BF\\u09AF\\u09BC\\u09BE\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0997\\u09B2\\u099C\\u09BF \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09B2\\u09BE\\u0987\\u09B8\\u09CB\\u099C\\u09CB\\u09AE\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 71L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 73L,
+                            BodyJson = "{\"body\":\"\\u09AA\\u09CD\\u09B0\\u09CB\\u099F\\u09BF\\u09A8 \\u09B8\\u0982\\u09B6\\u09CD\\u09B2\\u09C7\\u09B7\\u09A3 \\u09B9\\u09AF\\u09BC \\u0995\\u09CB\\u09A8 \\u0985\\u0999\\u09CD\\u0997\\u09BE\\u09A3\\u09C1\\u09A4\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B0\\u09BE\\u0987\\u09AC\\u09CB\\u099C\\u09CB\\u09AE\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09B2\\u09BE\\u0987\\u09B8\\u09CB\\u099C\\u09CB\\u09AE\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09B8\\u09C7\\u09A8\\u09CD\\u099F\\u09CD\\u09B0\\u09CB\\u09B8\\u09CB\\u09AE\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0995\\u09CB\\u09B7\\u0997\\u09B9\\u09CD\\u09AC\\u09B0\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 72L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 74L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8 \\u0985\\u0999\\u09CD\\u0997\\u09BE\\u09A3\\u09C1\\u0995\\u09C7 \\u0986\\u09A4\\u09CD\\u09AE\\u0998\\u09BE\\u09A4\\u09C0 \\u09A5\\u09B2\\u09BF \\u09AC\\u09B2\\u09BE \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B2\\u09BE\\u0987\\u09B8\\u09CB\\u099C\\u09CB\\u09AE\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09AA\\u09CD\\u09B2\\u09BE\\u09B8\\u09CD\\u099F\\u09BF\\u09A1\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09A8\\u09BF\\u0989\\u0995\\u09CD\\u09B2\\u09BF\\u0993\\u09B2\\u09BE\\u09B8\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u098F\\u09A8\\u09CD\\u09A1\\u09CB\\u09AA\\u09CD\\u09B2\\u09BE\\u099C\\u09AE\\u09BF\\u0995 \\u099C\\u09BE\\u09B2\\u09BF\\u0995\\u09BE\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 73L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 75L,
+                            BodyJson = "{\"body\":\"\\u0989\\u09A6\\u09CD\\u09AD\\u09BF\\u09A6\\u0995\\u09CB\\u09B7\\u09C7\\u09B0 \\u0995\\u09CB\\u09B7\\u09AA\\u09CD\\u09B0\\u09BE\\u099A\\u09C0\\u09B0 \\u09AA\\u09CD\\u09B0\\u09A7\\u09BE\\u09A8\\u09A4 \\u0995\\u09C0 \\u09A6\\u09BF\\u09AF\\u09BC\\u09C7 \\u09A4\\u09C8\\u09B0\\u09BF?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09C7\\u09B2\\u09C1\\u09B2\\u09CB\\u099C\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u0995\\u09BE\\u0987\\u099F\\u09BF\\u09A8\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09AA\\u09CD\\u09B0\\u09CB\\u099F\\u09BF\\u09A8\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09B2\\u09BF\\u09AA\\u09BF\\u09A1\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 74L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 76L,
+                            BodyJson = "{\"body\":\"\\u09AE\\u09BF\\u09AF\\u09BC\\u09CB\\u09B8\\u09BF\\u09B8 \\u09AC\\u09BF\\u09AD\\u09BE\\u099C\\u09A8\\u09C7 \\u098F\\u0995\\u099F\\u09BF \\u09AE\\u09BE\\u09A4\\u09C3\\u0995\\u09CB\\u09B7 \\u09A5\\u09C7\\u0995\\u09C7 \\u0995\\u09AF\\u09BC\\u099F\\u09BF \\u0985\\u09AA\\u09A4\\u09CD\\u09AF \\u0995\\u09CB\\u09B7 \\u09B8\\u09C3\\u09B7\\u09CD\\u099F\\u09BF \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09E8\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09EA\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09EC\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09EE\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 75L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 77L,
+                            BodyJson = "{\"body\":\"\\u09AE\\u09BF\\u09AF\\u09BC\\u09CB\\u09B8\\u09BF\\u09B8-\\u09E7 \\u098F\\u09B0 \\u09AA\\u09CD\\u09B0\\u09CB\\u09AB\\u09C7\\u099C\\u09C7\\u09B0 \\u0995\\u09CB\\u09A8 \\u0989\\u09AA\\u09A7\\u09BE\\u09AA\\u09C7 \\u0995\\u09CD\\u09B0\\u09B8\\u09BF\\u0982 \\u0993\\u09AD\\u09BE\\u09B0 \\u0998\\u099F\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B2\\u09C7\\u09AA\\u09CD\\u099F\\u09CB\\u099F\\u09BF\\u09A8\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u099C\\u09BE\\u0987\\u0997\\u09CB\\u099F\\u09BF\\u09A8\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09AA\\u09CD\\u09AF\\u09BE\\u0995\\u09BE\\u0987\\u099F\\u09BF\\u09A8\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"\\u09A1\\u09BF\\u09AA\\u09CD\\u09B2\\u09CB\\u099F\\u09BF\\u09A8\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 76L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 78L,
+                            BodyJson = "{\"body\":\"\\u09B9\\u09C7\\u0995\\u09CD\\u09B8\\u09BE\\u09A1\\u09C7\\u09B8\\u09BF\\u09AE\\u09C7\\u09B2 \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE \\u09AA\\u09A6\\u09CD\\u09A7\\u09A4\\u09BF\\u09B0 \\u09AD\\u09BF\\u09A4\\u09CD\\u09A4\\u09BF \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09E8\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09EE\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09E7\\u09E6\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09E7\\u09EC\",\"isCorrect\":true}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 77L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 79L,
+                            BodyJson = "{\"body\":\"\\u09AC\\u09BE\\u0987\\u09A8\\u09BE\\u09B0\\u09BF $1101$ \\u098F\\u09B0 \\u09A6\\u09B6\\u09AE\\u09BF\\u0995 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$11$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$12$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$13$\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"$14$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 78L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 80L,
+                            BodyJson = "{\"body\":\"\\u0985\\u0995\\u09CD\\u099F\\u09BE\\u09B2 \\u09B8\\u0982\\u0996\\u09CD\\u09AF\\u09BE \\u09AA\\u09A6\\u09CD\\u09A7\\u09A4\\u09BF\\u09A4\\u09C7 \\u0995\\u09CB\\u09A8 \\u0985\\u0999\\u09CD\\u0995\\u099F\\u09BF \\u09A8\\u09C7\\u0987?\",\"options\":[{\"label\":\"ka\",\"body\":\"$0$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$7$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$8$\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"$5$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 79L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 81L,
+                            BodyJson = "{\"body\":\"\\u09A8\\u099F \\u0997\\u09C7\\u099F\\u09C7\\u09B0 \\u0987\\u09A8\\u09AA\\u09C1\\u099F \\u09E7 \\u09B9\\u09B2\\u09C7 \\u0986\\u0989\\u099F\\u09AA\\u09C1\\u099F \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09E6\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09E7\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09E8\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0985\\u09A8\\u09BF\\u09B0\\u09CD\\u09A7\\u09BE\\u09B0\\u09BF\\u09A4\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 80L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 82L,
+                            BodyJson = "{\"body\":\"\\u09A1\\u09C7\\u099F\\u09BE \\u099F\\u09CD\\u09B0\\u09BE\\u09A8\\u09CD\\u09B8\\u09AE\\u09BF\\u09B6\\u09A8 \\u09B8\\u09CD\\u09AA\\u09BF\\u09A1 \\u09AC\\u09BE \\u09AC\\u09CD\\u09AF\\u09BE\\u09A8\\u09CD\\u09A1\\u0989\\u0987\\u09A1\\u09A5 \\u09B8\\u09BE\\u09A7\\u09BE\\u09B0\\u09A3\\u09A4 \\u0995\\u09CB\\u09A8 \\u098F\\u0995\\u0995\\u09C7 \\u09AE\\u09BE\\u09AA\\u09BE \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AC\\u09BF\\u099F \\u09AA\\u09BE\\u09B0 \\u09B8\\u09C7\\u0995\\u09C7\\u09A8\\u09CD\\u09A1\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09AC\\u09BE\\u0987\\u099F\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09B9\\u09BE\\u09B0\\u09CD\\u099C \\u09AE\\u09BF\\u099F\\u09BE\\u09B0\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0993\\u09AF\\u09BC\\u09BE\\u099F\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 81L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 83L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8 \\u099F\\u09CD\\u09B0\\u09BE\\u09A8\\u09CD\\u09B8\\u09AE\\u09BF\\u09B6\\u09A8 \\u09AE\\u09BE\\u09A7\\u09CD\\u09AF\\u09AE\\u09C7 \\u0986\\u09B2\\u09CB\\u09B0 \\u09AA\\u09C2\\u09B0\\u09CD\\u09A3 \\u0985\\u09AD\\u09CD\\u09AF\\u09A8\\u09CD\\u09A4\\u09B0\\u09C0\\u09A3 \\u09AA\\u09CD\\u09B0\\u09A4\\u09BF\\u09AB\\u09B2\\u09A8 \\u0995\\u09BE\\u099C\\u09C7 \\u09B2\\u09BE\\u0997\\u09BE\\u09A8\\u09CB \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u099F\\u09C1\\u0987\\u09B8\\u09CD\\u099F\\u09C7\\u09A1 \\u09AA\\u09C7\\u09AF\\u09BC\\u09BE\\u09B0 \\u0995\\u09CD\\u09AF\\u09BE\\u09AC\\u09B2\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u0995\\u09CB-\\u098F\\u0995\\u09CD\\u09B8\\u09BF\\u09AF\\u09BC\\u09BE\\u09B2 \\u0995\\u09CD\\u09AF\\u09BE\\u09AC\\u09B2\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u0985\\u09AA\\u099F\\u09BF\\u0995\\u09CD\\u09AF\\u09BE\\u09B2 \\u09AB\\u09BE\\u0987\\u09AC\\u09BE\\u09B0\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"\\u09B0\\u09C7\\u09A1\\u09BF\\u0993 \\u0993\\u09AF\\u09BC\\u09C7\\u09AD\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 82L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 84L,
+                            BodyJson = "{\"body\":\"\\u09A6\\u09C1\\u099F\\u09BF \\u09AA\\u09B0\\u09B8\\u09CD\\u09AA\\u09B0 \\u09B2\\u09AE\\u09CD\\u09AC \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 $3$ \\u098F\\u0995\\u0995 \\u0993 $4$ \\u098F\\u0995\\u0995 \\u09B9\\u09B2\\u09C7 \\u09A4\\u09BE\\u09A6\\u09C7\\u09B0 \\u09B2\\u09AC\\u09CD\\u09A7\\u09BF\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$1$ \\u098F\\u0995\\u0995\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$5$ \\u098F\\u0995\\u0995\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$7$ \\u098F\\u0995\\u0995\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$12$ \\u098F\\u0995\\u0995\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 83L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 85L,
+                            BodyJson = "{\"body\":\"\\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u09AF\\u09CB\\u0997\\u09C7\\u09B0 \\u0995\\u09CD\\u09B7\\u09C7\\u09A4\\u09CD\\u09B0\\u09C7 \\u0995\\u09CB\\u09A8 \\u09B8\\u09AE\\u09CD\\u09AA\\u09B0\\u09CD\\u0995\\u099F\\u09BF \\u09B8\\u09AC\\u09B8\\u09AE\\u09AF\\u09BC \\u09B8\\u09A4\\u09CD\\u09AF?\",\"options\":[{\"label\":\"ka\",\"body\":\"$\\\\vec{A} \\u002B \\\\vec{B} = \\\\vec{B} \\u002B \\\\vec{A}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$\\\\vec{A} - \\\\vec{B} = \\\\vec{B} - \\\\vec{A}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$|\\\\vec{A} \\u002B \\\\vec{B}| = |\\\\vec{A}| \\u002B |\\\\vec{B}|$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$\\\\vec{A} \\u002B \\\\vec{B} = \\\\vec{A} \\\\times \\\\vec{B}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 84L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 86L,
+                            BodyJson = "{\"body\":\"$\\\\vec{A} - \\\\vec{A}$ \\u0995\\u09CB\\u09A8 \\u09A7\\u09B0\\u09A8\\u09C7\\u09B0 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u098F\\u0995\\u0995 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09B8\\u09AE\\u09B0\\u09C7\\u0996 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE\\u09A8 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 85L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 87L,
+                            BodyJson = "{\"body\":\"\\u09B8\\u09AE\\u09BE\\u09A8 \\u09AE\\u09BE\\u09A8\\u09C7\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u09AA\\u09B0\\u09B8\\u09CD\\u09AA\\u09B0 \\u09AC\\u09BF\\u09AA\\u09B0\\u09C0\\u09A4 \\u09A6\\u09BF\\u0995\\u09C7 \\u0995\\u09CD\\u09B0\\u09BF\\u09AF\\u09BC\\u09BE \\u0995\\u09B0\\u09B2\\u09C7 \\u09B2\\u09AC\\u09CD\\u09A7\\u09BF\\u09B0 \\u09AE\\u09BE\\u09A8\\u2014\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09AA\\u09CD\\u09B0\\u09A4\\u09BF\\u099F\\u09BF\\u09B0 \\u09A6\\u09CD\\u09AC\\u09BF\\u0997\\u09C1\\u09A3\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09AA\\u09CD\\u09B0\\u09A4\\u09BF\\u099F\\u09BF\\u09B0 \\u09B8\\u09AE\\u09BE\\u09A8\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AA\\u09CD\\u09B0\\u09A4\\u09BF\\u099F\\u09BF\\u09B0 \\u0985\\u09B0\\u09CD\\u09A7\\u09C7\\u0995\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 86L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 88L,
+                            BodyJson = "{\"body\":\"$\\\\vec{A}$ \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u099F\\u09BF \\u0985\\u09A8\\u09C1\\u09AD\\u09C2\\u09AE\\u09BF\\u0995\\u09C7\\u09B0 \\u09B8\\u09BE\\u09A5\\u09C7 $\\\\theta$ \\u0995\\u09CB\\u09A3\\u09C7 \\u0986\\u09A8\\u09A4 \\u09B9\\u09B2\\u09C7 \\u098F\\u09B0 \\u0985\\u09A8\\u09C1\\u09AD\\u09C2\\u09AE\\u09BF\\u0995 \\u0989\\u09AA\\u09BE\\u0982\\u09B6 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$A\\\\cos\\\\theta$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$A\\\\sin\\\\theta$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$A\\\\tan\\\\theta$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$A/\\\\cos\\\\theta$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 87L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 89L,
+                            BodyJson = "{\"body\":\"$10\\\\,\\\\text{N}$ \\u09AE\\u09BE\\u09A8\\u09C7\\u09B0 \\u098F\\u0995\\u099F\\u09BF \\u09AC\\u09B2 \\u0985\\u09A8\\u09C1\\u09AD\\u09C2\\u09AE\\u09BF\\u0995\\u09C7\\u09B0 \\u09B8\\u09BE\\u09A5\\u09C7 $30^\\\\circ$ \\u0995\\u09CB\\u09A3\\u09C7 \\u0995\\u09CD\\u09B0\\u09BF\\u09AF\\u09BC\\u09BE \\u0995\\u09B0\\u09C7\\u0964 \\u09AC\\u09B2\\u099F\\u09BF\\u09B0 \\u0989\\u09B2\\u09CD\\u09B2\\u09AE\\u09CD\\u09AC \\u0989\\u09AA\\u09BE\\u0982\\u09B6 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$5\\\\,\\\\text{N}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$5\\\\sqrt{3}\\\\,\\\\text{N}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$10\\\\,\\\\text{N}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$0\\\\,\\\\text{N}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 88L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 90L,
+                            BodyJson = "{\"body\":\"\\u09A4\\u09CD\\u09B0\\u09BF\\u09AE\\u09BE\\u09A4\\u09CD\\u09B0\\u09BF\\u0995 \\u09B8\\u09CD\\u09A5\\u09BE\\u09A8\\u09C7 \\u098F\\u0995\\u099F\\u09BF \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u0995\\u09C7 \\u09B8\\u09B0\\u09CD\\u09AC\\u09CB\\u099A\\u09CD\\u099A \\u0995\\u09AF\\u09BC\\u099F\\u09BF \\u09AA\\u09B0\\u09B8\\u09CD\\u09AA\\u09B0 \\u09B2\\u09AE\\u09CD\\u09AC \\u0989\\u09AA\\u09BE\\u0982\\u09B6\\u09C7 \\u09AC\\u09BF\\u09AD\\u09BE\\u099C\\u09A8 \\u0995\\u09B0\\u09BE \\u09AF\\u09BE\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09E8\\u099F\\u09BF\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09E9\\u099F\\u09BF\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09EA\\u099F\\u09BF\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0985\\u09B8\\u0982\\u0996\\u09CD\\u09AF\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 89L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 91L,
+                            BodyJson = "{\"body\":\"\\u098F\\u0995\\u099F\\u09BF \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u09C7\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF \\u09AA\\u09B0\\u09B8\\u09CD\\u09AA\\u09B0 \\u09B2\\u09AE\\u09CD\\u09AC \\u0989\\u09AA\\u09BE\\u0982\\u09B6\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 $6$ \\u0993 $8$ \\u098F\\u0995\\u0995 \\u09B9\\u09B2\\u09C7 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u099F\\u09BF\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$14$ \\u098F\\u0995\\u0995\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$10$ \\u098F\\u0995\\u0995\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$2$ \\u098F\\u0995\\u0995\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$48$ \\u098F\\u0995\\u0995\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 90L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 92L,
+                            BodyJson = "{\"body\":\"$\\\\hat{i} \\\\cdot \\\\hat{i}$ \\u098F\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$0$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$1$\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$\\\\hat{k}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$-1$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 91L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 93L,
+                            BodyJson = "{\"body\":\"$\\\\hat{i} \\\\times \\\\hat{j}$ \\u098F\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$\\\\hat{k}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$-\\\\hat{k}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$0$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$1$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 92L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 94L,
+                            BodyJson = "{\"body\":\"$\\\\vec{A} = 3\\\\hat{i} \\u002B 4\\\\hat{k}$ \\u09B9\\u09B2\\u09C7 $|\\\\vec{A}|$ \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$7$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$5$\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$25$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$1$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 93L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 95L,
+                            BodyJson = "{\"body\":\"\\u09AF\\u09C7\\u0995\\u09CB\\u09A8\\u09CB \\u098F\\u0995\\u0995 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u098F\\u0995\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09A6\\u09C1\\u0987\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09A6\\u09BF\\u0995\\u09C7\\u09B0 \\u0989\\u09AA\\u09B0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09AD\\u09B0 \\u0995\\u09B0\\u09C7\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 94L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 96L,
+                            BodyJson = "{\"body\":\"\\u098F\\u0995\\u099F\\u09BF \\u0995\\u09A3\\u09BE $(1, 2)\\\\,\\\\text{m}$ \\u09AC\\u09BF\\u09A8\\u09CD\\u09A6\\u09C1 \\u09A5\\u09C7\\u0995\\u09C7 $(4, 6)\\\\,\\\\text{m}$ \\u09AC\\u09BF\\u09A8\\u09CD\\u09A6\\u09C1\\u09A4\\u09C7 \\u0997\\u09C7\\u09B2\\u09C7 \\u09B8\\u09B0\\u09A3\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$5\\\\,\\\\text{m}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$7\\\\,\\\\text{m}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$25\\\\,\\\\text{m}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$3\\\\,\\\\text{m}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 95L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 97L,
+                            BodyJson = "{\"body\":\"\\u098F\\u0995\\u099F\\u09BF \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1 \\u09AC\\u09C3\\u09A4\\u09CD\\u09A4\\u09BE\\u0995\\u09BE\\u09B0 \\u09AA\\u09A5\\u09C7 \\u098F\\u0995\\u09AC\\u09BE\\u09B0 \\u09AA\\u09C2\\u09B0\\u09CD\\u09A3 \\u0998\\u09C1\\u09B0\\u09C7 \\u0986\\u0997\\u09C7\\u09B0 \\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE\\u09A8\\u09C7 \\u09AB\\u09BF\\u09B0\\u09C7 \\u098F\\u09B2\\u09C7 \\u098F\\u09B0 \\u09B8\\u09B0\\u09A3 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09AA\\u09B0\\u09BF\\u09A7\\u09BF\\u09B0 \\u09B8\\u09AE\\u09BE\\u09A8\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09AC\\u09CD\\u09AF\\u09BE\\u09B8\\u09C7\\u09B0 \\u09B8\\u09AE\\u09BE\\u09A8\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AC\\u09CD\\u09AF\\u09BE\\u09B8\\u09BE\\u09B0\\u09CD\\u09A7\\u09C7\\u09B0 \\u09B8\\u09AE\\u09BE\\u09A8\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 96L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 98L,
+                            BodyJson = "{\"body\":\"\\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE\\u09A8 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 $\\\\vec{r} = 2\\\\hat{i} - \\\\hat{j} \\u002B 2\\\\hat{k}\\\\,\\\\text{m}$ \\u09B9\\u09B2\\u09C7 \\u09AE\\u09C2\\u09B2\\u09AC\\u09BF\\u09A8\\u09CD\\u09A6\\u09C1 \\u09A5\\u09C7\\u0995\\u09C7 \\u0995\\u09A3\\u09BE\\u099F\\u09BF\\u09B0 \\u09A6\\u09C2\\u09B0\\u09A4\\u09CD\\u09AC \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$3\\\\,\\\\text{m}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$5\\\\,\\\\text{m}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$9\\\\,\\\\text{m}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$1\\\\,\\\\text{m}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 97L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 99L,
+                            BodyJson = "{\"body\":\"\\u09B8\\u09B0\\u09A3 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u0995\\u09BF\\u09B8\\u09C7\\u09B0 \\u0989\\u09AA\\u09B0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09AD\\u09B0 \\u0995\\u09B0\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B6\\u09C1\\u09A7\\u09C1 \\u0985\\u09A4\\u09BF\\u0995\\u09CD\\u09B0\\u09BE\\u09A8\\u09CD\\u09A4 \\u09AA\\u09A5\\u09C7\\u09B0 \\u09A6\\u09C8\\u09B0\\u09CD\\u0998\\u09CD\\u09AF\\u09C7\\u09B0 \\u0989\\u09AA\\u09B0\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u0986\\u09A6\\u09BF \\u0993 \\u09B6\\u09C7\\u09B7 \\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE\\u09A8\\u09C7\\u09B0 \\u0989\\u09AA\\u09B0\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09B6\\u09C1\\u09A7\\u09C1 \\u09B8\\u09AE\\u09AF\\u09BC\\u09C7\\u09B0 \\u0989\\u09AA\\u09B0\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u09AD\\u09B0\\u09C7\\u09B0 \\u0989\\u09AA\\u09B0\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 98L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 100L,
+                            BodyJson = "{\"body\":\"$P$ \\u09AE\\u09BE\\u09A8\\u09C7\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF \\u09B8\\u09AE\\u09BE\\u09A8 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u09C7\\u09B0 \\u09AE\\u09A7\\u09CD\\u09AF\\u09AC\\u09B0\\u09CD\\u09A4\\u09C0 \\u0995\\u09CB\\u09A3 $60^\\\\circ$ \\u09B9\\u09B2\\u09C7 \\u09B2\\u09AC\\u09CD\\u09A7\\u09BF\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$P$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$\\\\sqrt{2}P$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$\\\\sqrt{3}P$\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"$2P$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 99L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 101L,
+                            BodyJson = "{\"body\":\"$P$ \\u09AE\\u09BE\\u09A8\\u09C7\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF \\u09B8\\u09AE\\u09BE\\u09A8 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u09C7\\u09B0 \\u09AE\\u09A7\\u09CD\\u09AF\\u09AC\\u09B0\\u09CD\\u09A4\\u09C0 \\u0995\\u09CB\\u09A3 $120^\\\\circ$ \\u09B9\\u09B2\\u09C7 \\u09B2\\u09AC\\u09CD\\u09A7\\u09BF\\u09B0 \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$P$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$2P$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$0$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$\\\\sqrt{3}P$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 100L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 102L,
+                            BodyJson = "{\"body\":\"$5$ \\u098F\\u0995\\u0995 \\u0993 $3$ \\u098F\\u0995\\u0995 \\u09AE\\u09BE\\u09A8\\u09C7\\u09B0 \\u09A6\\u09C1\\u099F\\u09BF \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\\u09C7\\u09B0 \\u09B2\\u09AC\\u09CD\\u09A7\\u09BF\\u09B0 \\u09B8\\u09B0\\u09CD\\u09AC\\u09CB\\u099A\\u09CD\\u099A \\u09AE\\u09BE\\u09A8 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$2$ \\u098F\\u0995\\u0995\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$8$ \\u098F\\u0995\\u0995\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"$15$ \\u098F\\u0995\\u0995\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$\\\\sqrt{34}$ \\u098F\\u0995\\u0995\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 101L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 103L,
+                            BodyJson = "{\"body\":\"\\u09A6\\u09C1\\u099F\\u09BF \\u09AC\\u09B2\\u09C7\\u09B0 \\u09AE\\u09A7\\u09CD\\u09AF\\u09AC\\u09B0\\u09CD\\u09A4\\u09C0 \\u0995\\u09CB\\u09A3 \\u0995\\u09A4 \\u09B9\\u09B2\\u09C7 \\u09A4\\u09BE\\u09A6\\u09C7\\u09B0 \\u09B2\\u09AC\\u09CD\\u09A7\\u09BF \\u09B8\\u09AC\\u099A\\u09C7\\u09AF\\u09BC\\u09C7 \\u0995\\u09AE \\u09B9\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"$0^\\\\circ$\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"$90^\\\\circ$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$180^\\\\circ$\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"$45^\\\\circ$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 102L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 104L,
+                            BodyJson = "{\"body\":\"\\u09A1\\u09C7\\u09B2 \\u0985\\u09AA\\u09BE\\u09B0\\u09C7\\u099F\\u09B0 $\\\\vec{\\\\nabla}$ \\u0995\\u09CB\\u09A8 \\u09B0\\u09BE\\u09B6\\u09BF\\u09B0 \\u0989\\u09AA\\u09B0 \\u09AA\\u09CD\\u09B0\\u09AF\\u09BC\\u09CB\\u0997 \\u0995\\u09B0\\u09B2\\u09C7 \\u0997\\u09CD\\u09B0\\u09C7\\u09A1\\u09BF\\u09AF\\u09BC\\u09C7\\u09A8\\u09CD\\u099F \\u09AA\\u09BE\\u0993\\u09AF\\u09BC\\u09BE \\u09AF\\u09BE\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09CD\\u0995\\u09C7\\u09B2\\u09BE\\u09B0 \\u09B0\\u09BE\\u09B6\\u09BF\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u09B0\\u09BE\\u09B6\\u09BF\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u098F\\u0995\\u0995 \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 103L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 105L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8\\u09CB \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u0995\\u09CD\\u09B7\\u09C7\\u09A4\\u09CD\\u09B0\\u09C7\\u09B0 \\u09A1\\u09BE\\u0987\\u09AD\\u09BE\\u09B0\\u099C\\u09C7\\u09A8\\u09CD\\u09B8 \\u09B6\\u09C2\\u09A8\\u09CD\\u09AF \\u09B9\\u09B2\\u09C7 \\u0995\\u09CD\\u09B7\\u09C7\\u09A4\\u09CD\\u09B0\\u099F\\u09BF\\u0995\\u09C7 \\u0995\\u09C0 \\u09AC\\u09B2\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09B2\\u09BF\\u09A8\\u09AF\\u09BC\\u09A1\\u09BE\\u09B2\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u0985\\u0998\\u09C2\\u09B0\\u09CD\\u09A3\\u09A8\\u09B6\\u09C0\\u09B2\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09B8\\u09C1\\u09B7\\u09AE\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0985\\u09B8\\u0982\\u09B0\\u0995\\u09CD\\u09B7\\u09A3\\u09B6\\u09C0\\u09B2\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 104L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 106L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8\\u09CB \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u0995\\u09CD\\u09B7\\u09C7\\u09A4\\u09CD\\u09B0\\u09C7\\u09B0 \\u0995\\u09BE\\u09B0\\u09CD\\u09B2 \\u09B6\\u09C2\\u09A8\\u09CD\\u09AF \\u09B9\\u09B2\\u09C7 \\u0995\\u09CD\\u09B7\\u09C7\\u09A4\\u09CD\\u09B0\\u099F\\u09BF\\u0995\\u09C7 \\u0995\\u09C0 \\u09AC\\u09B2\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09B2\\u09BF\\u09A8\\u09AF\\u09BC\\u09A1\\u09BE\\u09B2\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u0985\\u0998\\u09C2\\u09B0\\u09CD\\u09A3\\u09A8\\u09B6\\u09C0\\u09B2\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u0998\\u09C2\\u09B0\\u09CD\\u09A3\\u09A8\\u09B6\\u09C0\\u09B2\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0985\\u09B8\\u09AE\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 105L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 107L,
+                            BodyJson = "{\"body\":\"$\\\\phi = x^2 \\u002B y^2$ \\u09B9\\u09B2\\u09C7 $\\\\vec{\\\\nabla}\\\\phi$ \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$2x\\\\hat{i} \\u002B 2y\\\\hat{j}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$x\\\\hat{i} \\u002B y\\\\hat{j}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$2x \\u002B 2y$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$x^2\\\\hat{i} \\u002B y^2\\\\hat{j}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 106L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 108L,
+                            BodyJson = "{\"body\":\"\\u09AC\\u09C7\\u0997-\\u09B8\\u09AE\\u09AF\\u09BC \\u09B2\\u09C7\\u0996\\u099A\\u09BF\\u09A4\\u09CD\\u09B0\\u09C7\\u09B0 \\u09A2\\u09BE\\u09B2 \\u0995\\u09C0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09A6\\u09C7\\u09B6 \\u0995\\u09B0\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09B0\\u09A3\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09A4\\u09CD\\u09AC\\u09B0\\u09A3\",\"isCorrect\":true},{\"label\":\"ga\",\"body\":\"\\u09A6\\u09CD\\u09B0\\u09C1\\u09A4\\u09BF\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AC\\u09B2\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 107L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 109L,
+                            BodyJson = "{\"body\":\"\\u09AC\\u09C7\\u0997-\\u09B8\\u09AE\\u09AF\\u09BC \\u09B2\\u09C7\\u0996\\u099A\\u09BF\\u09A4\\u09CD\\u09B0 \\u0993 \\u09B8\\u09AE\\u09AF\\u09BC \\u0985\\u0995\\u09CD\\u09B7\\u09C7\\u09B0 \\u09AE\\u09A7\\u09CD\\u09AF\\u09AC\\u09B0\\u09CD\\u09A4\\u09C0 \\u0995\\u09CD\\u09B7\\u09C7\\u09A4\\u09CD\\u09B0\\u09AB\\u09B2 \\u0995\\u09C0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09A6\\u09C7\\u09B6 \\u0995\\u09B0\\u09C7?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B8\\u09B0\\u09A3\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09A4\\u09CD\\u09AC\\u09B0\\u09A3\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09AC\\u09B2\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AD\\u09B0\\u09AC\\u09C7\\u0997\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 108L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 110L,
+                            BodyJson = "{\"body\":\"\\u09B8\\u09C1\\u09B7\\u09AE \\u09AC\\u09C7\\u0997\\u09C7 \\u09B8\\u09B0\\u09B2\\u09B0\\u09C7\\u0996\\u09BE\\u09AF\\u09BC \\u099A\\u09B2\\u09AE\\u09BE\\u09A8 \\u09AC\\u09B8\\u09CD\\u09A4\\u09C1\\u09B0 \\u09A4\\u09CD\\u09AC\\u09B0\\u09A3 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u09A7\\u09CD\\u09B0\\u09C1\\u09AC \\u0995\\u09BF\\u09A8\\u09CD\\u09A4\\u09C1 \\u0985\\u09B6\\u09C2\\u09A8\\u09CD\\u09AF\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u0995\\u09CD\\u09B0\\u09AE\\u09B6 \\u09AC\\u09BE\\u09A1\\u09BC\\u09C7\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u0995\\u09CD\\u09B0\\u09AE\\u09B6 \\u0995\\u09AE\\u09C7\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 109L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 111L,
+                            BodyJson = "{\"body\":\"\\u098F\\u0995\\u099F\\u09BF \\u0995\\u09A3\\u09BE\\u09B0 \\u0985\\u09AC\\u09B8\\u09CD\\u09A5\\u09BE\\u09A8 $x = 3t^2 \\u002B 2t\\\\,\\\\text{m}$ \\u09B9\\u09B2\\u09C7 $t = 2\\\\,\\\\text{s}$ \\u09B8\\u09AE\\u09AF\\u09BC\\u09C7 \\u098F\\u09B0 \\u09AC\\u09C7\\u0997 \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$14\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$16\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$12\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$8\\\\,\\\\text{m s}^{-1}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 110L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 112L,
+                            BodyJson = "{\"body\":\"$A = \\\\begin{pmatrix} 2 \\u0026 0 \\\\\\\\ 0 \\u0026 4 \\\\end{pmatrix}$ \\u09B9\\u09B2\\u09C7 $A^{-1}$ \\u0995\\u09A4?\",\"options\":[{\"label\":\"ka\",\"body\":\"$\\\\begin{pmatrix} \\\\frac{1}{2} \\u0026 0 \\\\\\\\ 0 \\u0026 \\\\frac{1}{4} \\\\end{pmatrix}$\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"$\\\\begin{pmatrix} 2 \\u0026 0 \\\\\\\\ 0 \\u0026 4 \\\\end{pmatrix}$\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"$\\\\begin{pmatrix} 4 \\u0026 0 \\\\\\\\ 0 \\u0026 2 \\\\end{pmatrix}$\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"$\\\\begin{pmatrix} -2 \\u0026 0 \\\\\\\\ 0 \\u0026 -4 \\\\end{pmatrix}$\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 111L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
+                            Id = 113L,
+                            BodyJson = "{\"body\":\"\\u0995\\u09CB\\u09A8 \\u09AC\\u09B0\\u09CD\\u0997 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\\u09C7\\u09B0 \\u09AC\\u09BF\\u09AA\\u09B0\\u09C0\\u09A4 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8 \\u09A5\\u09BE\\u0995\\u09C7 \\u09A8\\u09BE?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AF\\u09BE\\u09B0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09A3\\u09BE\\u09AF\\u09BC\\u0995\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 \\u09B6\\u09C2\\u09A8\\u09CD\\u09AF\",\"isCorrect\":true},{\"label\":\"kha\",\"body\":\"\\u098F\\u0995\\u0995 \\u09AE\\u09CD\\u09AF\\u09BE\\u099F\\u09CD\\u09B0\\u09BF\\u0995\\u09CD\\u09B8\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09AF\\u09BE\\u09B0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09A3\\u09BE\\u09AF\\u09BC\\u0995\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 \\u09E7\",\"isCorrect\":false},{\"label\":\"gha\",\"body\":\"\\u09AF\\u09BE\\u09B0 \\u09A8\\u09BF\\u09B0\\u09CD\\u09A3\\u09BE\\u09AF\\u09BC\\u0995\\u09C7\\u09B0 \\u09AE\\u09BE\\u09A8 \\u098B\\u09A3\\u09BE\\u09A4\\u09CD\\u09AE\\u0995\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            QuestionId = 112L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            VersionNo = 1
+                        },
+                        new
+                        {
                             Id = 14L,
                             BodyJson = "{\"body\":\"\\u09B8\\u0982\\u09B6\\u09CB\\u09A7\\u09BF\\u09A4 \\u0996\\u09B8\\u09A1\\u09BC\\u09BE: \\u09A8\\u09BF\\u099A\\u09C7\\u09B0 \\u0995\\u09CB\\u09A8\\u099F\\u09BF \\u09AD\\u09C7\\u0995\\u09CD\\u099F\\u09B0 \\u09B0\\u09BE\\u09B6\\u09BF \\u09A8\\u09AF\\u09BC?\",\"options\":[{\"label\":\"ka\",\"body\":\"\\u09AD\\u09B0\",\"isCorrect\":false},{\"label\":\"kha\",\"body\":\"\\u09B8\\u09AE\\u09AF\\u09BC\",\"isCorrect\":false},{\"label\":\"ga\",\"body\":\"\\u09B8\\u09B0\\u09A3\",\"isCorrect\":true},{\"label\":\"gha\",\"body\":\"\\u09A4\\u09BE\\u09AA\\u09AE\\u09BE\\u09A4\\u09CD\\u09B0\\u09BE\",\"isCorrect\":false}],\"statements\":[],\"cqParts\":[],\"answer\":null}",
                             CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
@@ -1276,6 +5411,108 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             TotalMarks = 25m,
                             UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
                             Year = 2024
+                        },
+                        new
+                        {
+                            Id = 6L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DurationMin = 25,
+                            Filter = "board",
+                            InstitutionId = 22L,
+                            IsFree = true,
+                            IsPublished = true,
+                            Kind = "board_mcq",
+                            PaperId = 3L,
+                            PublicId = "sp_vm8cmZtuE",
+                            SubjectId = 2L,
+                            TitleBn = "রাজশাহী বোর্ড ২০২৫ · রসায়ন ১ম পত্র",
+                            TotalMarks = 25m,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Year = 2025
+                        },
+                        new
+                        {
+                            Id = 7L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DurationMin = 25,
+                            Filter = "board",
+                            InstitutionId = 23L,
+                            IsFree = true,
+                            IsPublished = true,
+                            Kind = "board_mcq",
+                            PaperId = 5L,
+                            PublicId = "sp_PWjPceJpd",
+                            SubjectId = 3L,
+                            TitleBn = "চট্টগ্রাম বোর্ড ২০২৬ · উচ্চতর গণিত ১ম পত্র",
+                            TotalMarks = 25m,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Year = 2026
+                        },
+                        new
+                        {
+                            Id = 8L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DurationMin = 25,
+                            Filter = "madrasa",
+                            InstitutionId = 30L,
+                            IsFree = true,
+                            IsPublished = true,
+                            Kind = "board_mcq",
+                            PaperId = 7L,
+                            PublicId = "sp_T2X5UVAmr",
+                            SubjectId = 4L,
+                            TitleBn = "মাদ্রাসা বোর্ড (আলিম) ২০২৫ · জীববিজ্ঞান ১ম পত্র",
+                            TotalMarks = 25m,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Year = 2025
+                        },
+                        new
+                        {
+                            Id = 9L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DurationMin = 60,
+                            InstitutionId = 3L,
+                            IsFree = true,
+                            IsPublished = true,
+                            Kind = "admission_mcq",
+                            PublicId = "sp_x4kwBwBrK",
+                            SessionLabel = "24-25",
+                            TitleBn = "মেডিকেল ভর্তি পরীক্ষা ২০২৪-২৫",
+                            TotalMarks = 100m,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Year = 2025
+                        },
+                        new
+                        {
+                            Id = 10L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DurationMin = 45,
+                            InstitutionId = 2L,
+                            IsFree = true,
+                            IsPublished = true,
+                            Kind = "admission_mcq",
+                            PublicId = "sp_UhzMed7az",
+                            SessionLabel = "24-25",
+                            TitleBn = "ঢাবি ক ইউনিট ২০২৪-২৫",
+                            TotalMarks = 60m,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Year = 2025
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            DurationMin = 60,
+                            InstitutionId = 5L,
+                            IsFree = true,
+                            IsPublished = true,
+                            Kind = "admission_mcq",
+                            PublicId = "sp_Qkae2eVjU",
+                            SessionLabel = "24-25",
+                            TitleBn = "চুকুরুয়েট গুচ্ছ ২০২৪-২৫",
+                            TotalMarks = 100m,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Year = 2025
                         });
                 });
 
@@ -1425,6 +5662,276 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                             QuestionNo = 1,
                             SourcePaperId = 5L,
                             UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 11L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 11L,
+                            QuestionNo = 1,
+                            SourcePaperId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 12L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 12L,
+                            QuestionNo = 2,
+                            SourcePaperId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 13L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 18L,
+                            QuestionNo = 3,
+                            SourcePaperId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 14L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 19L,
+                            QuestionNo = 4,
+                            SourcePaperId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 15L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 20L,
+                            QuestionNo = 5,
+                            SourcePaperId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 16L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 22L,
+                            QuestionNo = 6,
+                            SourcePaperId = 6L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 17L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 23L,
+                            QuestionNo = 1,
+                            SourcePaperId = 7L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 18L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 24L,
+                            QuestionNo = 2,
+                            SourcePaperId = 7L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 19L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 25L,
+                            QuestionNo = 3,
+                            SourcePaperId = 7L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 20L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 27L,
+                            QuestionNo = 4,
+                            SourcePaperId = 7L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 21L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 28L,
+                            QuestionNo = 1,
+                            SourcePaperId = 8L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 22L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 29L,
+                            QuestionNo = 2,
+                            SourcePaperId = 8L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 23L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 30L,
+                            QuestionNo = 3,
+                            SourcePaperId = 8L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 24L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 28L,
+                            QuestionNo = 1,
+                            SourcePaperId = 9L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 25L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 29L,
+                            QuestionNo = 2,
+                            SourcePaperId = 9L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 26L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 30L,
+                            QuestionNo = 3,
+                            SourcePaperId = 9L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 27L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 18L,
+                            QuestionNo = 4,
+                            SourcePaperId = 9L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 28L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 16L,
+                            QuestionNo = 5,
+                            SourcePaperId = 9L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 29L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 22L,
+                            QuestionNo = 6,
+                            SourcePaperId = 9L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 30L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 15L,
+                            QuestionNo = 1,
+                            SourcePaperId = 10L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 31L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 25L,
+                            QuestionNo = 2,
+                            SourcePaperId = 10L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 32L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 27L,
+                            QuestionNo = 3,
+                            SourcePaperId = 10L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 33L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 32L,
+                            QuestionNo = 4,
+                            SourcePaperId = 10L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 34L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 14L,
+                            QuestionNo = 1,
+                            SourcePaperId = 11L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 35L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 15L,
+                            QuestionNo = 2,
+                            SourcePaperId = 11L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 36L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 19L,
+                            QuestionNo = 3,
+                            SourcePaperId = 11L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
+                        },
+                        new
+                        {
+                            Id = 37L,
+                            CreatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Marks = 1m,
+                            QuestionId = 23L,
+                            QuestionNo = 4,
+                            SourcePaperId = 11L,
+                            UpdatedAt = new DateTime(2026, 12, 10, 0, 0, 0, 0, DateTimeKind.Utc)
                         });
                 });
 
@@ -1457,6 +5964,26 @@ namespace SikkhaMontri.Modules.Questions.Infrastructure.Migrations
                         .HasConstraintName("fk_questions_stimuli_stimulus_id");
 
                     b.Navigation("Stimulus");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.QuestionBookmark", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Questions.Domain.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_bookmarks_questions_question_id");
+                });
+
+            modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.QuestionReport", b =>
+                {
+                    b.HasOne("SikkhaMontri.Modules.Questions.Domain.Question", null)
+                        .WithMany()
+                        .HasForeignKey("QuestionId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired()
+                        .HasConstraintName("fk_question_reports_questions_question_id");
                 });
 
             modelBuilder.Entity("SikkhaMontri.Modules.Questions.Domain.QuestionSourceLabel", b =>

@@ -3,7 +3,7 @@ import { useWindowDimensions } from 'react-native';
 import { AppTabBar } from '@/components/shell/AppTabBar';
 import { useTheme } from '@/theme/ThemeProvider';
 
-/** AppShell: five tabs at the bottom under 900 px; a side rail at 900 px and up. Each tab keeps its own history. */
+/** AppShell: five tabs (Home, Question bank, Exam, History, Progress) at the bottom under 900 px; a side rail at 900 px and up. */
 export default function TabsLayout() {
   const { width } = useWindowDimensions();
   const { layout, colors } = useTheme();
@@ -15,9 +15,9 @@ export default function TabsLayout() {
     >
       <Tabs.Screen name="home" />
       <Tabs.Screen name="questions" />
-      <Tabs.Screen name="ai" />
       <Tabs.Screen name="exam" />
-      <Tabs.Screen name="lessons" />
+      <Tabs.Screen name="history" />
+      <Tabs.Screen name="progress" />
     </Tabs>
   );
 }

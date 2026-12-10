@@ -1,4 +1,4 @@
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using SikkhaMontri.BuildingBlocks.Persistence;
 using SikkhaMontri.Modules.Questions.Domain;
@@ -19,6 +19,41 @@ public sealed class QuestionsDbContext(DbContextOptions<QuestionsDbContext> opti
     public DbSet<SourcePaperQuestion> SourcePaperQuestions => Set<SourcePaperQuestion>();
     public DbSet<Explanation> Explanations => Set<Explanation>();
     public DbSet<ExplanationUnlock> ExplanationUnlocks => Set<ExplanationUnlock>();
+    public DbSet<QuestionBookmark> Bookmarks => Set<QuestionBookmark>();
+    public DbSet<QuestionReport> Reports => Set<QuestionReport>();
+}
+
+internal sealed class QuestionBookmarkConfiguration : IEntityTypeConfiguration<QuestionBookmark>
+{
+    public void Configure(EntityTypeBuilder<QuestionBookmark> b)
+    {
+        b.ToTable("question_bookmarks");
+        b.Property(x => x.UserPublicId).HasMaxLength(12).IsUnicode(false);
+        b.HasOne<Question>().WithMany().HasForeignKey(x => x.QuestionId).OnDelete(DeleteBehavior.Cascade);
+        b.HasIndex(x => new { x.UserPublicId, x.QuestionId }).IsUnique();
+    }
+}
+
+internal sealed class QuestionReportConfiguration : IEntityTypeConfiguration<QuestionReport>
+{
+    public void Configure(EntityTypeBuilder<QuestionReport> b)
+    {
+        b.ToTable("question_reports", t =>
+        {
+            t.HasCheckConstraint("ck_question_reports_reason", "reason IN ('wrong_answer','wrong_question','typo','explanation','other')");
+            t.HasCheckConstraint("ck_question_reports_status", "status IN ('open','fixed','rejected')");
+        });
+        b.Property(x => x.PublicId).HasMaxLength(12).IsUnicode(false);
+        b.HasIndex(x => x.PublicId).IsUnique();
+        b.Property(x => x.UserPublicId).HasMaxLength(12).IsUnicode(false);
+        b.Property(x => x.Reason).HasMaxLength(20).IsUnicode(false);
+        b.Property(x => x.Note).HasMaxLength(500);
+        b.Property(x => x.Status).HasMaxLength(10).IsUnicode(false);
+        b.Property(x => x.ResolutionNote).HasMaxLength(500);
+        b.HasOne<Question>().WithMany().HasForeignKey(x => x.QuestionId).OnDelete(DeleteBehavior.Cascade);
+        b.HasIndex(x => new { x.QuestionId, x.Status });
+        b.HasIndex(x => new { x.UserPublicId, x.CreatedAt });
+    }
 }
 
 internal sealed class ExplanationConfiguration : IEntityTypeConfiguration<Explanation>
@@ -72,6 +107,8 @@ internal sealed class QuestionConfiguration : IEntityTypeConfiguration<Question>
         b.Property(x => x.Status).HasMaxLength(20).IsUnicode(false);
         b.Property(x => x.Marks).HasPrecision(5, 2);
         b.Property(x => x.RowVersion).IsRowVersion();
+        // Binary collation: the text is normalised in C# (QuestionSearchText), and the default Latin collation gives Bangla letters no weight.
+        b.Property(x => x.SearchText).HasColumnType("nvarchar(max)").UseCollation("Latin1_General_100_BIN2");
         b.HasOne(x => x.Stimulus).WithMany().HasForeignKey(x => x.StimulusId).OnDelete(DeleteBehavior.Restrict);
         b.HasMany(x => x.Versions).WithOne().HasForeignKey(v => v.QuestionId).OnDelete(DeleteBehavior.Cascade);
         b.HasMany(x => x.Standards).WithOne().HasForeignKey(s => s.QuestionId).OnDelete(DeleteBehavior.Cascade);

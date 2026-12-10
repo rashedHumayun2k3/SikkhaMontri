@@ -4,7 +4,7 @@ Exam-prep platform for Bangladeshi students (HSC, SSC, admission). It has a stud
 
 ## Product rules from the owner (9 Dec 2026)
 
-- **The student app is Bangla only.** There is no English option and no English text in the UI: every string is in `bn.json`, digits are Bangla (১২৩), and loanwords are written in Bangla script (কোড, গুগল, এআই, এমবি). The app always sends `Accept-Language: bn`. Catalogue data still has `nameEn` in the API, but the app shows only `nameBn`.
+- **The student app is Bangla and English, Bangla by default** (owner decision 10 Dec 2026, replacing "Bangla only" from 9 Dec). Every string is in both `bn.json` and `en.json` with the same keys (`locales.test.ts` checks keys and placeholders). In Bangla, digits are Bangla (১২৩) and loanwords are in Bangla script (কোড, গুগল, এআই); in English, digits are 0–9. The student switches language on the sign-in screens and on the profile page (App settings); the choice is kept on the device and in `/me/settings`. The app sends `Accept-Language: bn|en`, and the API answers built text (exam titles, history headings, problem titles) in that language. Catalogue names come through `name(x)` (`nameBn` or `nameEn`). Question content and paper titles are not translated.
 - **Phone first.** About 90% of students use phones and 10% use desktop. Design and check every screen at phone width (about 360–412 px) first, then make sure it also works on wide screens (side rail at 900 px and up).
 - **Build the whole app step by step**, one `docs/BUILD_PLAN.md` task at a time, in order, finishing each (tests, lint, browser check) before starting the next.
 
@@ -101,7 +101,7 @@ npx tsc --noEmit && npx eslint . && npx jest
 - Strict TypeScript, ESLint and Prettier. No `any` without a comment explaining why.
 - Server data goes through TanStack Query hooks in `src/api/`; app state uses Zustand stores.
 - Colours, spacing and fonts come only from the theme tokens, never hex values in components.
-- All UI text comes from `i18n/bn.json` (Bangla only, no English file). Show Bangla digits through the formatters in `useI18n()`.
+- All UI text comes from `i18n/bn.json` and `i18n/en.json` (same keys; Bangla is the default). Show numbers, digits, dates and catalogue names only through `useI18n()` (`n`, `d`, `date`, `name`, `pick`, `glyph`), never `nameBn` or Bangla digits directly. English strings must read right for a count of 1 (use `_one`/`_other` with `count`, or a count-neutral wording).
 - Every data screen handles the loading, empty, error, offline, locked, limit-reached and not-unlocked states (see the UX technical doc).
 - Tests: Jest + React Native Testing Library for components and hooks; Playwright for critical admin flows.
 

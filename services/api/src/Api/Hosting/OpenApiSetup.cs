@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.OpenApi;
+﻿using Microsoft.AspNetCore.OpenApi;
 using Microsoft.OpenApi.Models;
 
 namespace SikkhaMontri.Api.Hosting;
@@ -21,6 +21,15 @@ public static class OpenApiSetup
                 {
                     [new OpenApiSecurityScheme { Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "bearer" } }] = [],
                 });
+                return Task.CompletedTask;
+            });
+            // [AsParameters] records name query parameters after their PascalCase properties; binding is case-insensitive,
+            // so publish them camelCase as the API doc writes them (q, limit, includeAnswers).
+            o.AddOperationTransformer((op, _, _) =>
+            {
+                foreach (var p in op.Parameters ?? [])
+                    if (p.In == ParameterLocation.Query && p.Name.Length > 0 && char.IsUpper(p.Name[0]))
+                        p.Name = char.ToLowerInvariant(p.Name[0]) + p.Name[1..];
                 return Task.CompletedTask;
             });
         });

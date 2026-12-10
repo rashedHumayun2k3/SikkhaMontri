@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
-import { useRouter } from 'expo-router';
+import { useRouter, type Href } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useMe } from '@/api/queries';
@@ -8,6 +8,7 @@ import { useI18n } from '@/i18n';
 import { useAuth } from '@/store/auth';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Avatar } from '../ui/Avatar';
+import { MORE_LINKS } from './moreLinks';
 import { Logo } from './Logo';
 import { Txt } from '../ui/Txt';
 
@@ -16,23 +17,16 @@ type IconName = keyof typeof Ionicons.glyphMap;
 const TABS: Record<string, { label: string; icon: IconName; active: IconName }> = {
   home: { label: 'tabs.home', icon: 'home-outline', active: 'home' },
   questions: { label: 'tabs.questions', icon: 'library-outline', active: 'library' },
-  ai: { label: 'tabs.ai', icon: 'sparkles-outline', active: 'sparkles' },
-  exam: { label: 'tabs.exam', icon: 'document-text-outline', active: 'document-text' },
-  lessons: { label: 'tabs.lessons', icon: 'play-circle-outline', active: 'play-circle' },
+  exam: { label: 'tabs.exam', icon: 'create-outline', active: 'create' },
+  history: { label: 'tabs.history', icon: 'bookmarks-outline', active: 'bookmarks' },
+  progress: { label: 'tabs.progress', icon: 'speedometer-outline', active: 'speedometer' },
 };
 
-/** Rail order from mockup 04: Home, Questions, Exam, Lessons, AI; then screens that arrive in later milestones. */
-const RAIL_ORDER = ['home', 'questions', 'exam', 'lessons', 'ai'];
-const LATER: { label: string; icon: IconName }[] = [
-  { label: 'tabs.leaderboard', icon: 'trophy-outline' },
-  { label: 'tabs.progress', icon: 'stats-chart-outline' },
-  { label: 'tabs.history', icon: 'time-outline' },
-  { label: 'tabs.friends', icon: 'people-outline' },
-  { label: 'tabs.premium', icon: 'diamond-outline' },
-  { label: 'tabs.settings', icon: 'settings-outline' },
-];
+/** Rail order: the five tabs, then the other pages (lessons, AI, leaderboard …) from MORE_LINKS. */
+const RAIL_ORDER = ['home', 'questions', 'exam', 'history', 'progress'];
 
-/** Bottom tab bar under 900 px (AI as the raised centre button), side rail at 900 px and up. */
+
+/** Bottom tab bar under 900 px, side rail at 900 px and up. */
 export function AppTabBar(props: BottomTabBarProps & { wide: boolean }) {
   return props.wide ? <SideRail {...props} /> : <BottomBar {...props} />;
 }
@@ -60,21 +54,12 @@ function BottomBar(props: BottomTabBarProps) {
       {Object.keys(TABS).map((name) => {
         const tab = TABS[name];
         const focused = current === name;
-        if (name === 'ai') {
-          return (
-            <Pressable key={name} onPress={() => go(name)} accessibilityRole="tab" accessibilityState={{ selected: focused }} accessibilityLabel={t('tabs.aiFull')}
-              style={{ flex: 1, alignItems: 'center' }}>
-              <View style={{ marginTop: -18, width: 56, height: 56, borderRadius: 28, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', borderWidth: 4, borderColor: colors.bg }}>
-                <Ionicons name="sparkles" size={24} color={colors.onPrimary} />
-              </View>
-              <Txt size="xs" weight={focused ? 'semibold' : 'medium'} color={focused ? 'primary' : 'text3'}>{t(tab.label)}</Txt>
-            </Pressable>
-          );
-        }
         return (
           <Pressable key={name} onPress={() => go(name)} accessibilityRole="tab" accessibilityState={{ selected: focused }}
             style={{ flex: 1, alignItems: 'center', justifyContent: 'center', gap: 2, minHeight: layout.touchMin }}>
-            <Ionicons name={focused ? tab.active : tab.icon} size={22} color={focused ? colors.primary : colors.text3} />
+            <View style={{ paddingHorizontal: 16, paddingVertical: 3, borderRadius: 16, backgroundColor: focused ? colors.primary50 : 'transparent' }}>
+              <Ionicons name={focused ? tab.active : tab.icon} size={22} color={focused ? colors.primary : colors.text3} />
+            </View>
             <Txt size="xs" weight={focused ? 'semibold' : 'medium'} color={focused ? 'primary' : 'text3'}>{t(tab.label)}</Txt>
           </Pressable>
         );
@@ -87,6 +72,7 @@ function SideRail(props: BottomTabBarProps) {
   const { colors, radius, space } = useTheme();
   const { t } = useI18n();
   const go = useTabNav(props);
+  const router = useRouter();
   const current = props.state.routes[props.state.index]?.name;
 
   return (
@@ -102,12 +88,18 @@ function SideRail(props: BottomTabBarProps) {
             <Pressable key={name} onPress={() => go(name)} accessibilityRole="tab" accessibilityState={{ selected: focused }}
               style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, height: 44, paddingHorizontal: space.md, borderRadius: radius.md, backgroundColor: focused ? colors.primary50 : 'transparent' }}>
               <Ionicons name={focused ? tab.active : tab.icon} size={20} color={focused ? colors.primary : colors.text2} />
-              <Txt weight={focused ? 'semibold' : 'medium'} color={focused ? 'primary' : 'text2'}>{t(name === 'ai' ? 'tabs.aiFull' : tab.label)}</Txt>
+              <Txt weight={focused ? 'semibold' : 'medium'} color={focused ? 'primary' : 'text2'}>{t(tab.label)}</Txt>
             </Pressable>
           );
         })}
         <View style={{ height: 1, backgroundColor: colors.border, marginVertical: space.sm }} />
-        {LATER.map((item) => (
+        {MORE_LINKS.map((item) => item.href ? (
+          <Pressable key={item.label} onPress={() => router.push(item.href as Href)} accessibilityRole="link"
+            style={({ pressed }) => ({ flexDirection: 'row', alignItems: 'center', gap: space.md, height: 44, paddingHorizontal: space.md, borderRadius: radius.md, opacity: pressed ? 0.7 : 1 })}>
+            <Ionicons name={item.icon} size={20} color={colors.text2} />
+            <Txt weight="medium" color="text2" style={{ flex: 1 }}>{t(item.label)}</Txt>
+          </Pressable>
+        ) : (
           <View key={item.label} style={{ flexDirection: 'row', alignItems: 'center', gap: space.md, height: 44, paddingHorizontal: space.md, opacity: 0.5 }}
             accessibilityState={{ disabled: true }}>
             <Ionicons name={item.icon} size={20} color={colors.text3} />
@@ -124,7 +116,7 @@ function SideRail(props: BottomTabBarProps) {
 
 function UserCard() {
   const { colors, radius, space } = useTheme();
-  const { t, d } = useI18n();
+  const { t, name } = useI18n();
   const status = useAuth((s) => s.status);
   const leaveGuest = useAuth((s) => s.leaveGuest);
   const router = useRouter();
@@ -144,7 +136,7 @@ function UserCard() {
       <Avatar name={me?.name} uri={me?.avatarUrl} size={36} />
       <View style={{ flex: 1 }}>
         <Txt size="sm" weight="semibold" numberOfLines={1}>{me?.name ?? ''}</Txt>
-        {batch ? <Txt size="xs" color="text2" numberOfLines={1}>{d(batch.nameBn)}</Txt> : null}
+        {batch ? <Txt size="xs" color="text2" numberOfLines={1}>{name(batch)}</Txt> : null}
       </View>
     </View>
   );

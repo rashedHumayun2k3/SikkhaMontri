@@ -11,5 +11,8 @@ describe('phone', () => {
 
   it.each(['', '0171234567', '01212345678', '017123456789'])('rejects %s', (input) => expect(localPart(input)).toBeNull());
 
-  it('formats for display', () => expect(displayPhone('1712345678')).toBe('+৮৮০ ১৭১২-৩৪৫৬৭৮'));
+  it('formats for display', () => {
+    expect(displayPhone('1712345678', 'bn')).toBe('+৮৮০ ১৭১২-৩৪৫৬৭৮');
+    expect(displayPhone('1712345678', 'en')).toBe('+880 1712-345678');
+  });
 });

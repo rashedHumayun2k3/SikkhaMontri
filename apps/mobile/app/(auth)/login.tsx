@@ -93,7 +93,7 @@ export default function LoginScreen() {
 
         <TextField
           label={t('login.phoneLabel')}
-          prefix="+৮৮০"
+          prefix={d('+880')}
           value={phone}
           onChangeText={(v) => { setPhone(v.replace(/[^\d]/g, '')); setFieldError(null); }}
           placeholder={t('login.phonePlaceholder')}

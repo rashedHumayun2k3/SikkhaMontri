@@ -21,6 +21,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/practice/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The student's topic progress in a subject (?subject=) or a chapter (?chapter=); untouched topics are left out. */
+        get: operations["GetPracticeProgress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/catalog/levels": {
         parameters: {
             query?: never;
@@ -104,6 +121,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/questions/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Text search across published questions (q, Bangla-aware); every word must match. Optional subject filter. */
+        get: operations["SearchQuestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/questions/{id}": {
         parameters: {
             query?: never;
@@ -165,6 +199,279 @@ export interface paths {
         put?: never;
         /** Unlock and return a question's (or CQ part's) explanation; counts toward the daily free limit, re-opening today is free. */
         post: operations["UnlockExplanation"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/questions/{id}/bookmark": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Bookmark a question (idempotent). */
+        post: operations["AddBookmark"];
+        /** Remove a bookmark (idempotent). */
+        delete: operations["RemoveBookmark"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/bookmarks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Bookmarked questions, newest first, with answers and subject counts. */
+        get: operations["GetMyBookmarks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/questions/{id}/reports": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Report a question with a reason and optional note; reporting again while one is open returns the open report. */
+        post: operations["ReportQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/exams/mock": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Build a mock exam from chapters/topics, standards, type, count, time and negative marking. Needs Idempotency-Key; free limit per day. */
+        post: operations["CreateMockExam"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/exams/practice": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Build a quick-practice drill (10 MCQs) for a topic or a chapter. */
+        post: operations["CreatePracticeExam"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/exams/from-paper/{paperId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Open a past paper as a timed exam (one shared exam per paper). */
+        post: operations["CreatePaperExam"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/exams/{examId}/attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start the exam, or resume the open sitting with its original deadline (200). */
+        post: operations["StartAttempt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/exams/revision": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** A quick-practice drill from the student's own mistakes (optionally one subject). */
+        post: operations["CreateRevisionExam"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/attempts/{attemptId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The sitting with its questions (no answers before submit), saved answers, deadline and server time. */
+        get: operations["GetAttempt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/attempts/{attemptId}/answers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save answers ({ questionId, option }; option null clears). After the deadline: 409 attempt_closed. */
+        put: operations["SaveAnswers"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/attempts/{attemptId}/submit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit (with any last answers) and get the result. Needs Idempotency-Key; submitting again returns the same result. */
+        post: operations["SubmitAttempt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/attempts/{attemptId}/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Marks, accuracy, time, points, rank (past papers), per-topic results and the answer review. */
+        get: operations["GetAttemptResult"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/mistakes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Previous mistakes, newest first, with the answer given, the correct options and subject counts. */
+        get: operations["GetMyMistakes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Submitted exams and drills, newest first (filter by subject or kind), with subject counts and each sitting's chapters. */
+        get: operations["GetMyAttempts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Home in one call: points, streak and week strip, daily goal, open exam, recent exams, league, setup checklist, report. */
+        get: operations["GetHome"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/me/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Progress screen: points, rank, exams, streak, a week of daily points, a month of streak days, subject accuracy, badges. 403 not_unlocked before the first exam. */
+        get: operations["GetMyProgress"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -340,17 +647,47 @@ export interface components {
             nameEn: string;
             groupCode: string | null;
         };
+        AnswerFeedbackDto: {
+            questionId: string;
+            selected: string;
+            isCorrect: boolean;
+            correctOptions: string[];
+        };
+        AnswerInput: {
+            questionId: string | null;
+            option: string | null;
+        };
         ApiMeta: {
             nextCursor: string | null;
             /** Format: date-time */
             serverTime: string;
         };
+        ApiResponseOfAttemptDto: {
+            data: components["schemas"]["AttemptDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfAttemptResultDto: {
+            data: components["schemas"]["AttemptResultDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
         ApiResponseOfAuthResponse: {
             data: components["schemas"]["AuthResponse"];
             meta: components["schemas"]["ApiMeta"];
         };
+        ApiResponseOfBookmarksDto: {
+            data: components["schemas"]["BookmarksDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfExamCreatedDto: {
+            data: components["schemas"]["ExamCreatedDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
         ApiResponseOfExplanationDto: {
             data: components["schemas"]["ExplanationDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfHomeDto: {
+            data: components["schemas"]["HomeDto"];
             meta: components["schemas"]["ApiMeta"];
         };
         ApiResponseOfIReadOnlyListOfInstitutionDto: {
@@ -373,6 +710,14 @@ export interface components {
             data: components["schemas"]["MeDto"];
             meta: components["schemas"]["ApiMeta"];
         };
+        ApiResponseOfMistakesDto: {
+            data: components["schemas"]["MistakesDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfMyAttemptsDto: {
+            data: components["schemas"]["MyAttemptsDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
         ApiResponseOfPaperDetailDto: {
             data: components["schemas"]["PaperDetailDto"];
             meta: components["schemas"]["ApiMeta"];
@@ -381,8 +726,24 @@ export interface components {
             data: components["schemas"]["PhotoResponse"];
             meta: components["schemas"]["ApiMeta"];
         };
+        ApiResponseOfPracticeProgressDto: {
+            data: components["schemas"]["PracticeProgressDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfProgressDto: {
+            data: components["schemas"]["ProgressDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
         ApiResponseOfQuestionDto: {
             data: components["schemas"]["QuestionDto2"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfQuestionReportDto: {
+            data: components["schemas"]["QuestionReportDto"];
+            meta: components["schemas"]["ApiMeta"];
+        };
+        ApiResponseOfSaveAnswersResult: {
+            data: components["schemas"]["SaveAnswersResult"];
             meta: components["schemas"]["ApiMeta"];
         };
         ApiResponseOfSendOtpResponse: {
@@ -409,6 +770,57 @@ export interface components {
             data: components["schemas"]["TokenPairResponse"];
             meta: components["schemas"]["ApiMeta"];
         };
+        AttemptDto: {
+            id: string;
+            exam: components["schemas"]["ExamInfoDto"];
+            status: string;
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: date-time */
+            deadlineAt: string | null;
+            /** Format: date-time */
+            serverNow: string;
+            items: components["schemas"]["AttemptItemDto"][];
+            answers: components["schemas"]["SavedAnswerDto"][];
+        } | null;
+        AttemptItemDto: {
+            /** Format: int32 */
+            position: number;
+            /** Format: double */
+            marks: number;
+            question: components["schemas"]["ExamQuestionDto"];
+        };
+        AttemptResultDto: {
+            attemptId: string;
+            exam: components["schemas"]["ExamInfoDto"];
+            /** Format: date-time */
+            startedAt: string;
+            /** Format: date-time */
+            submittedAt: string;
+            autoSubmitted: boolean;
+            /** Format: int32 */
+            timeTakenSec: number;
+            /** Format: double */
+            score: number;
+            /** Format: double */
+            totalMarks: number;
+            /** Format: int32 */
+            correct: number;
+            /** Format: int32 */
+            wrong: number;
+            /** Format: int32 */
+            skipped: number;
+            /** Format: int32 */
+            accuracyPct: number;
+            /** Format: int32 */
+            pointsAwarded: number;
+            /** Format: int32 */
+            rank: number | null;
+            /** Format: int32 */
+            participants: number | null;
+            topics: components["schemas"]["TopicResultDto"][];
+            review: components["schemas"]["ReviewItemDto"][];
+        } | null;
         AuthResponse: {
             accessToken: string;
             refreshToken: string;
@@ -421,6 +833,10 @@ export interface components {
             id: string;
             name: string | null;
             batch: components["schemas"]["BatchRef"];
+        };
+        BadgeDto: {
+            code: string;
+            earned: boolean;
         };
         BatchDto: {
             id: string;
@@ -438,6 +854,36 @@ export interface components {
             examYear: number;
             kind: string;
         } | null;
+        BookmarkItemDto: {
+            /** Format: date-time */
+            savedAt: string;
+            question: components["schemas"]["QuestionDto"];
+        };
+        BookmarksDto: {
+            /** Format: int32 */
+            total: number;
+            subjects: components["schemas"]["BookmarkSubjectDto"][];
+            items: components["schemas"]["BookmarkItemDto"][];
+        } | null;
+        BookmarkSubjectDto: {
+            code: string;
+            nameBn: string;
+            nameEn: string;
+            /** Format: int32 */
+            count: number;
+        };
+        CalendarDayDto: {
+            /** Format: date */
+            date: string;
+            status: string;
+        };
+        ChapterCountDto: {
+            code: string;
+            nameBn: string;
+            nameEn: string;
+            /** Format: int32 */
+            count: number;
+        };
         ChapterNode: {
             code: string;
             /** Format: int32 */
@@ -458,9 +904,114 @@ export interface components {
             body: string;
             answer: string | null;
         };
+        CreateMockRequest: {
+            scopes: components["schemas"]["MockScopeRequest"][] | null;
+            standards: string[] | null;
+            syllabus: string | null;
+            questionType: string | null;
+            /** Format: int32 */
+            questionCount: number | null;
+            /** Format: int32 */
+            durationMin: number | null;
+            negativeMarking: boolean | null;
+            includePastMistakes: boolean | null;
+        };
+        CreatePracticeRequest: {
+            topic: string | null;
+            chapter: string | null;
+        };
+        CreateRevisionRequest: {
+            subject: string | null;
+        } | null;
+        DailyGoalDto: {
+            /** Format: int32 */
+            target: number;
+            /** Format: int32 */
+            answered: number;
+            /** Format: int32 */
+            pointsToday: number;
+            /** Format: int32 */
+            bonus: number;
+            met: boolean;
+        };
+        DayPointsDto: {
+            /** Format: date */
+            date: string;
+            /** Format: int32 */
+            points: number;
+        };
         DeviceInfo: {
             platform: string | null;
             name: string | null;
+        } | null;
+        ExamCqPartDto: {
+            part: string;
+            kind: string;
+            /** Format: double */
+            marks: number;
+            body: string;
+            answer: string | null;
+        };
+        ExamCreatedDto: {
+            examId: string;
+            kind: string;
+            title: string;
+            /** Format: int32 */
+            questionCount: number;
+            /** Format: int32 */
+            durationMin: number | null;
+            /** Format: double */
+            totalMarks: number;
+            negativeMarking: boolean;
+            /** Format: double */
+            negativeMarkValue: number;
+            /** Format: int32 */
+            mocksLeftToday: number | null;
+        } | null;
+        ExamInfoDto: {
+            id: string;
+            kind: string;
+            title: string;
+            questionType: string;
+            /** Format: int32 */
+            questionCount: number;
+            /** Format: int32 */
+            durationMin: number | null;
+            /** Format: double */
+            totalMarks: number;
+            negativeMarking: boolean;
+            /** Format: double */
+            negativeMarkValue: number;
+        };
+        ExamNodeDto: {
+            id: string;
+            nameBn: string;
+            nameEn: string;
+        } | null;
+        ExamOptionDto: {
+            label: string;
+            body: string;
+            isCorrect: boolean | null;
+        };
+        ExamQuestionDto: {
+            id: string;
+            type: string;
+            body: string;
+            stimulus: components["schemas"]["ExamStimulusDto"];
+            /** Format: int32 */
+            stimulusOrder: number | null;
+            options: components["schemas"]["ExamOptionDto"][];
+            statements: components["schemas"]["ExamStatementDto"][];
+            cqParts: components["schemas"]["ExamCqPartDto"][];
+            modelAnswer: string | null;
+        };
+        ExamStatementDto: {
+            numeral: string;
+            body: string;
+        };
+        ExamStimulusDto: {
+            id: string;
+            body: string;
         } | null;
         ExplanationDto: {
             questionId: string;
@@ -496,6 +1047,30 @@ export interface components {
             nameBn: string;
             nameEn: string;
         } | null;
+        HomeDto: {
+            stats: components["schemas"]["HomeStatsDto"];
+            dailyGoal: components["schemas"]["DailyGoalDto"];
+            week: components["schemas"]["StreakDayDto"][];
+            resume: components["schemas"]["ResumeAttempt"];
+            recentExams: components["schemas"]["RecentAttempt"][];
+            league: components["schemas"]["LeagueCardDto"];
+            setup: components["schemas"]["SetupCardDto"];
+            report: components["schemas"]["ReportCardDto"];
+            lessons: components["schemas"]["LessonsCardDto"];
+        } | null;
+        HomeStatsDto: {
+            /** Format: int32 */
+            totalPoints: number;
+            /** Format: int32 */
+            currentStreak: number;
+            /** Format: int32 */
+            longestStreak: number;
+            /** Format: int32 */
+            freezesLeft: number;
+            /** Format: int32 */
+            examsTaken: number;
+            activeToday: boolean;
+        };
         InstitutionDto: {
             id: string;
             type: string;
@@ -517,6 +1092,39 @@ export interface components {
             nameBn: string;
             nameEn: string;
         } | null;
+        LeagueCardDto: {
+            unlocked: boolean;
+            /** Format: int32 */
+            examsNeeded: number;
+            code: string;
+            nameBn: string;
+            nameEn: string;
+            nextNameBn: string | null;
+            nextNameEn: string | null;
+            /** Format: int32 */
+            rank: number | null;
+            /** Format: int32 */
+            members: number;
+            /** Format: int32 */
+            weekPoints: number;
+            /** Format: int32 */
+            pointsToPromotion: number;
+            /** Format: int32 */
+            promoteCount: number;
+            rows: components["schemas"]["LeagueRowDto"][];
+        };
+        LeagueRowDto: {
+            /** Format: int32 */
+            rank: number;
+            name: string;
+            avatarUrl: string | null;
+            /** Format: int32 */
+            points: number;
+            isMe: boolean;
+        };
+        LessonsCardDto: {
+            available: boolean;
+        };
         LevelDto: {
             code: string;
             nameBn: string;
@@ -545,6 +1153,37 @@ export interface components {
             role: string;
             onboardingCompleted: boolean;
             academic: components["schemas"]["AcademicDto"];
+        } | null;
+        MistakeItemDto: {
+            question: components["schemas"]["ExamQuestionDto"];
+            selected: string | null;
+            /** Format: int32 */
+            wrongCount: number;
+            /** Format: date-time */
+            lastAttemptedAt: string;
+            topic: components["schemas"]["ExamNodeDto"];
+            subjectCode: string | null;
+        };
+        MistakesDto: {
+            /** Format: int32 */
+            total: number;
+            subjects: components["schemas"]["SubjectCountDto"][];
+            items: components["schemas"]["MistakeItemDto"][];
+        } | null;
+        MockScopeRequest: {
+            chapter: string | null;
+            topics: string[] | null;
+        };
+        MyAttemptItemDto: {
+            attempt: components["schemas"]["RecentAttempt"];
+            subjects: unknown[];
+            chapters: components["schemas"]["ChapterCountDto"][];
+        };
+        MyAttemptsDto: {
+            /** Format: int32 */
+            total: number;
+            subjects: components["schemas"]["SubjectCountDto"][];
+            items: components["schemas"]["MyAttemptItemDto"][];
         } | null;
         NodeRef: {
             id: string;
@@ -606,6 +1245,22 @@ export interface components {
         PhotoResponse: {
             avatarUrl: string | null;
         } | null;
+        PointsWeekDto: {
+            /** Format: int32 */
+            offset: number;
+            /** Format: date */
+            start: string;
+            /** Format: int32 */
+            total: number;
+            days: components["schemas"]["DayPointsDto"][];
+        };
+        PracticeProgressDto: {
+            /** Format: int32 */
+            masteredPct: number;
+            /** Format: int32 */
+            drillSize: number;
+            topics: components["schemas"]["TopicProgressDto"][];
+        } | null;
         ProblemDetails: {
             type?: string | null;
             title?: string | null;
@@ -613,6 +1268,30 @@ export interface components {
             status?: number | null;
             detail?: string | null;
             instance?: string | null;
+        };
+        ProgressDto: {
+            stats: components["schemas"]["ProgressStatsDto"];
+            week: components["schemas"]["PointsWeekDto"];
+            month: components["schemas"]["StreakMonthDto"];
+            subjects: components["schemas"]["SubjectProgressDto"][];
+            badges: components["schemas"]["BadgeDto"][];
+            report: components["schemas"]["ReportCardDto"];
+        } | null;
+        ProgressStatsDto: {
+            /** Format: int32 */
+            totalPoints: number;
+            /** Format: int32 */
+            rank: number;
+            /** Format: int32 */
+            students: number;
+            /** Format: int32 */
+            examsTaken: number;
+            /** Format: int32 */
+            currentStreak: number;
+            /** Format: int32 */
+            longestStreak: number;
+            /** Format: int32 */
+            freezesLeft: number;
         };
         QuestionDto: {
             id: string;
@@ -637,6 +1316,8 @@ export interface components {
             standards: string[];
             sources: components["schemas"]["SourceTagDto"][];
             explanation?: components["schemas"]["ExplanationStateDto"];
+            /** @default null */
+            isBookmarked: boolean | null;
         };
         QuestionDto2: {
             id: string;
@@ -661,9 +1342,93 @@ export interface components {
             standards: string[];
             sources: components["schemas"]["SourceTagDto"][];
             explanation?: components["schemas"]["ExplanationStateDto"];
+            /** @default null */
+            isBookmarked: boolean | null;
         } | null;
+        QuestionReportDto: {
+            id: string;
+            questionId: string;
+            reason: string;
+            note: string | null;
+            status: string;
+            /** Format: date-time */
+            createdAt: string;
+        } | null;
+        RecentAttempt: {
+            attemptId: string;
+            kind: string;
+            title: string;
+            heading: string;
+            detail: string | null;
+            subjectCode: string | null;
+            /** Format: date-time */
+            submittedAt: string;
+            /** Format: int32 */
+            correct: number;
+            /** Format: int32 */
+            wrong: number;
+            /** Format: int32 */
+            skipped: number;
+            /** Format: int32 */
+            questionCount: number;
+            /** Format: double */
+            score: number;
+            /** Format: double */
+            totalMarks: number;
+            /** Format: int32 */
+            accuracyPct: number;
+        };
         RefreshRequest: {
             refreshToken: string;
+        };
+        ReportCardDto: {
+            unlocked: boolean;
+            /** Format: int32 */
+            examsNeeded: number;
+            weakTopics: components["schemas"]["WeakTopic"][];
+        };
+        ReportQuestionRequest: {
+            reason: string | null;
+            note: string | null;
+        };
+        ResumeAttempt: {
+            attemptId: string;
+            kind: string;
+            title: string;
+            /** Format: int32 */
+            answered: number;
+            /** Format: int32 */
+            questionCount: number;
+            /** Format: date-time */
+            deadlineAt: string | null;
+        } | null;
+        ReviewItemDto: {
+            /** Format: int32 */
+            position: number;
+            /** Format: double */
+            marks: number;
+            question: components["schemas"]["ExamQuestionDto"];
+            selected: string | null;
+            isCorrect: boolean | null;
+            /** Format: double */
+            marksAwarded: number;
+        };
+        SaveAnswersRequest: {
+            answers: components["schemas"]["AnswerInput"][] | null;
+        };
+        SaveAnswersResult: {
+            /** Format: int32 */
+            answered: number;
+            /** Format: date-time */
+            serverNow: string;
+            /** Format: date-time */
+            deadlineAt: string | null;
+            /** @default null */
+            feedback: components["schemas"]["AnswerFeedbackDto"][] | null;
+        } | null;
+        SavedAnswerDto: {
+            questionId: string;
+            option: string;
         };
         SendOtpRequest: {
             phone: string;
@@ -697,6 +1462,19 @@ export interface components {
             whatsappPhone: string | null;
             whatsappOptIn: boolean;
         };
+        SetupCardDto: {
+            /** Format: int32 */
+            percent: number;
+            tasks: components["schemas"]["SetupTaskDto"][];
+        };
+        SetupTaskDto: {
+            code: string;
+            /** Format: int32 */
+            progress: number;
+            /** Format: int32 */
+            target: number;
+            done: boolean;
+        };
         SourceTagDto: {
             paperId: string;
             label: string;
@@ -717,6 +1495,27 @@ export interface components {
             id: string;
             body: string;
         } | null;
+        StreakDayDto: {
+            /** Format: date */
+            date: string;
+            status: string;
+        };
+        StreakMonthDto: {
+            /** Format: int32 */
+            year: number;
+            /** Format: int32 */
+            month: number;
+            /** Format: int32 */
+            activeDays: number;
+            days: components["schemas"]["CalendarDayDto"][];
+        };
+        SubjectCountDto: {
+            code: string;
+            nameBn: string;
+            nameEn: string;
+            /** Format: int32 */
+            count: number;
+        };
         SubjectDto: {
             code: string;
             nameBn: string;
@@ -734,6 +1533,19 @@ export interface components {
             /** Format: int32 */
             solvedCount: number;
         };
+        SubjectProgressDto: {
+            code: string;
+            nameBn: string;
+            nameEn: string;
+            /** Format: int32 */
+            correct: number;
+            /** Format: int32 */
+            wrong: number;
+            /** Format: int32 */
+            skipped: number;
+            /** Format: int32 */
+            accuracyPct: number;
+        };
         SubjectRef: {
             code: string;
             nameBn: string;
@@ -750,6 +1562,10 @@ export interface components {
             subject: components["schemas"]["SubjectRef"];
             papers: components["schemas"]["PaperNode"][];
         } | null;
+        /** @default null */
+        SubmitAttemptRequest: {
+            answers: components["schemas"]["AnswerInput"][] | null;
+        } | null;
         TokenPairResponse: {
             accessToken: string;
             refreshToken: string;
@@ -764,6 +1580,30 @@ export interface components {
             questionCount: number;
             /** Format: int32 */
             solvedCount: number;
+        };
+        TopicProgressDto: {
+            topic: string;
+            chapter: string;
+            /** Format: int32 */
+            attempted: number;
+            /** Format: int32 */
+            correct: number;
+            /** Format: int32 */
+            progressPct: number;
+            /** Format: date-time */
+            lastPracticedAt: string;
+        };
+        TopicResultDto: {
+            topic: components["schemas"]["ExamNodeDto"];
+            chapter: components["schemas"]["ExamNodeDto"];
+            /** Format: int32 */
+            correct: number;
+            /** Format: int32 */
+            wrong: number;
+            /** Format: int32 */
+            skipped: number;
+            /** Format: int32 */
+            total: number;
         };
         UnlockExplanationRequest: {
             /** @default null */
@@ -796,6 +1636,22 @@ export interface components {
             code: string;
             device: components["schemas"]["DeviceInfo"];
         };
+        WeakTopic: {
+            topicId: string;
+            topicBn: string;
+            chapterBn: string | null;
+            subjectCode: string | null;
+            /** Format: int32 */
+            attempted: number;
+            /** Format: int32 */
+            correct: number;
+            /** Format: int32 */
+            accuracyPct: number;
+            /** @default  */
+            topicEn: string;
+            /** @default null */
+            chapterEn: string | null;
+        };
     };
     responses: never;
     parameters: never;
@@ -808,12 +1664,12 @@ export interface operations {
     GetInstitutions: {
         parameters: {
             query?: {
-                Type?: string;
-                Category?: string;
-                AdmissionTarget?: boolean;
-                Q?: string;
-                Limit?: number;
-                Cursor?: string;
+                type?: string;
+                category?: string;
+                admissionTarget?: boolean;
+                q?: string;
+                limit?: number;
+                cursor?: string;
             };
             header?: never;
             path?: never;
@@ -832,6 +1688,56 @@ export interface operations {
             };
             /** @description Bad Request */
             400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetPracticeProgress: {
+        parameters: {
+            query?: {
+                subject?: string;
+                chapter?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfPracticeProgressDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -975,15 +1881,58 @@ export interface operations {
     GetQuestions: {
         parameters: {
             query?: {
-                Subject?: string;
-                Chapter?: string;
-                Topic?: string;
-                Standard?: string;
-                Type?: string;
-                Difficulty?: number;
-                IncludeAnswers?: boolean;
-                Limit?: number;
-                Cursor?: string;
+                subject?: string;
+                chapter?: string;
+                topic?: string;
+                standard?: string;
+                type?: string;
+                difficulty?: number;
+                includeAnswers?: boolean;
+                limit?: number;
+                cursor?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfIReadOnlyListOfQuestionDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    SearchQuestions: {
+        parameters: {
+            query?: {
+                q?: string;
+                subject?: string;
+                limit?: number;
+                cursor?: string;
             };
             header?: never;
             path?: never;
@@ -1056,14 +2005,14 @@ export interface operations {
     GetPapers: {
         parameters: {
             query?: {
-                Subject?: string;
-                Paper?: string;
-                Institution?: string;
-                Kind?: string;
-                Year?: number;
-                Filter?: string;
-                Limit?: number;
-                Cursor?: string;
+                subject?: string;
+                paper?: string;
+                institution?: string;
+                kind?: string;
+                year?: number;
+                filter?: string;
+                limit?: number;
+                cursor?: string;
             };
             header?: never;
             path?: never;
@@ -1168,6 +2117,845 @@ export interface operations {
             };
             /** @description Too Many Requests */
             429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    AddBookmark: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    RemoveBookmark: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description No Content */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetMyBookmarks: {
+        parameters: {
+            query?: {
+                subject?: string;
+                cursor?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfBookmarksDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    ReportQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReportQuestionRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfQuestionReportDto"];
+                };
+            };
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfQuestionReportDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreateMockExam: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateMockRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfExamCreatedDto"];
+                };
+            };
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfExamCreatedDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Too Many Requests */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreatePracticeExam: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePracticeRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfExamCreatedDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreatePaperExam: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                paperId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfExamCreatedDto"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    StartAttempt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                examId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfAttemptDto"];
+                };
+            };
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfAttemptDto"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    CreateRevisionExam: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["CreateRevisionRequest"];
+            };
+        };
+        responses: {
+            /** @description Created */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfExamCreatedDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetAttempt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attemptId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfAttemptDto"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    SaveAnswers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attemptId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveAnswersRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfSaveAnswersResult"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    SubmitAttempt: {
+        parameters: {
+            query?: never;
+            header?: {
+                "Idempotency-Key"?: string;
+            };
+            path: {
+                attemptId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "application/json": components["schemas"]["SubmitAttemptRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfAttemptResultDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetAttemptResult: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attemptId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfAttemptResultDto"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Conflict */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetMyMistakes: {
+        parameters: {
+            query?: {
+                subject?: string;
+                cursor?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfMistakesDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetMyAttempts: {
+        parameters: {
+            query?: {
+                subject?: string;
+                kind?: string;
+                cursor?: string;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfMyAttemptsDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Not Found */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetHome: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfHomeDto"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+        };
+    };
+    GetMyProgress: {
+        parameters: {
+            query?: {
+                weekOffset?: number;
+                month?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ApiResponseOfProgressDto"];
+                };
+            };
+            /** @description Bad Request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Unauthorized */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/problem+json": components["schemas"]["ProblemDetails"];
+                };
+            };
+            /** @description Forbidden */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

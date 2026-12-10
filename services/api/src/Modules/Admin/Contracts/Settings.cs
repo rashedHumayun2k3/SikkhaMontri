@@ -1,4 +1,4 @@
-namespace SikkhaMontri.Modules.Admin.Contracts;
+﻿namespace SikkhaMontri.Modules.Admin.Contracts;
 
 /// <summary>A business-rule number or flag stored in admin.settings, with the default from docs/requirement-analysis.md.</summary>
 public sealed record SettingKey<T>(string Name, T Default, string Description);
@@ -62,6 +62,9 @@ public static class SettingKeys
 
     // Guests (requirement analysis: guests browse subjects and "a sample of questions")
     public static readonly SettingKey<int> GuestQuestionSample = new("guest.question_sample", 10, "Questions a guest sees per list without signing in");
+
+    // Practice (new keys go last: seed ids follow this order)
+    public static readonly SettingKey<int> PracticeQuestionCount = new("practice.question_count", 10, "Questions in a quick-practice drill");
 
     /// <summary>Every key with its default, for seeding.</summary>
     public static IEnumerable<(string Name, object Default, string Description)> All() =>

@@ -15,7 +15,7 @@ import { Card } from '@/components/ui/Card';
 import { ErrorCard, ProgressBar, Skeleton } from '@/components/ui/States';
 import { TextField } from '@/components/ui/TextField';
 import { Txt } from '@/components/ui/Txt';
-import { useI18n } from '@/i18n';
+import { useI18n, type Lang } from '@/i18n';
 import { useAuth } from '@/store/auth';
 import { useSettings } from '@/store/settings';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -165,19 +165,21 @@ function StepName(props: {
 const TILE_GRADIENTS: [string, string][] = [
   ['#0284C7', '#6366F1'], ['#059669', '#84CC16'], ['#D97706', '#EF4444'], ['#4F46E5', '#7C3AED'], ['#0D9488', '#0EA5E9'], ['#E11D48', '#F97316'], ['#334155', '#64748B'],
 ];
-const TILE_GLYPH: Record<string, string> = { class_5_8: '৫', ssc: 'এস', dakhil: 'দা', hsc_admission: 'এই', alim: 'আ' };
+const TILE_GLYPH: Record<Lang, Record<string, string>> = {
+  bn: { class_5_8: '৫', ssc: 'এস', dakhil: 'দা', hsc_admission: 'এই', alim: 'আ' },
+  en: { class_5_8: '5', ssc: 'S', dakhil: 'D', hsc_admission: 'H', alim: 'A' },
+};
 
 function StepBatch(props: {
   levelCode: string | null; setLevelCode: (c: string) => void; groupCode: string | null; setGroupCode: (c: string | null) => void;
   batchId: string | null; setBatchId: (id: string) => void; onDone: () => void;
 }) {
-  const { t, d } = useI18n();
+  const { t, d, lang, name } = useI18n();
   const { colors, radius, space } = useTheme();
   const { width } = useWindowDimensions();
   const levels = useLevels();
   const columns = width >= 600 ? 3 : 2;
 
-  const name = (x: { nameBn: string }) => d(x.nameBn);
   const level: LevelDto | undefined = levels.data?.levels.find((l) => l.code === props.levelCode);
 
   return (
@@ -202,7 +204,7 @@ function StepBatch(props: {
                     <LinearGradient aria-hidden accessible={false} importantForAccessibility="no-hide-descendants"
                       colors={TILE_GRADIENTS[i % TILE_GRADIENTS.length]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
                       style={{ width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' }}>
-                      <Txt weight="bold" color="onPrimary" size="sm">{TILE_GLYPH[l.code] ?? l.nameBn.charAt(0)}</Txt>
+                      <Txt weight="bold" color="onPrimary" size="sm">{TILE_GLYPH[lang][l.code] ?? name(l).charAt(0)}</Txt>
                     </LinearGradient>
                     {selected ? <Ionicons name="checkmark-circle" size={20} color={colors.primary} /> : null}
                   </View>
@@ -244,7 +246,7 @@ function StepBatch(props: {
 function StepExtras({ institution, setInstitution, choice }: {
   institution: string; setInstitution: (v: string) => void; choice: { levelCode: string; groupCode: string | null; batchId: string };
 }) {
-  const { t, d } = useI18n();
+  const { t, d, name } = useI18n();
   const { colors, space } = useTheme();
   const updateAcademic = useUpdateAcademic();
   const subjects = useSubjects(choice.batchId, choice.groupCode);
@@ -287,7 +289,7 @@ function StepExtras({ institution, setInstitution, choice }: {
           <Txt size="sm" weight="semibold" color="text2">{t('onboarding.optionalSubject')}</Txt>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: space.sm }} accessibilityRole="radiogroup">
             {optionalSubjects.map((s) => (
-              <Chip key={s.code} label={d(s.nameBn)} selected={optional === s.code}
+              <Chip key={s.code} label={name(s)} selected={optional === s.code}
                 onPress={() => setOptional(optional === s.code ? null : s.code)} />
             ))}
           </View>

@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- What other modules may use from Exams (history for Home and Progress). -->
+</Project>

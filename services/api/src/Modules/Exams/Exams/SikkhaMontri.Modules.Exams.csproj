@@ -1,0 +1,20 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Exams module (M4): exams with frozen question lists, attempts and results. Questions come only through Questions.Contracts. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="SikkhaMontri.Api.Tests" />
+  </ItemGroup>
+  <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\..\BuildingBlocks\SikkhaMontri.BuildingBlocks.csproj" />
+    <ProjectReference Include="..\..\Questions\Contracts\SikkhaMontri.Modules.Questions.Contracts.csproj" />
+    <ProjectReference Include="..\..\Catalogue\Contracts\SikkhaMontri.Modules.Catalogue.Contracts.csproj" />
+    <ProjectReference Include="..\..\Admin\Contracts\SikkhaMontri.Modules.Admin.Contracts.csproj" />
+    <ProjectReference Include="..\Contracts\SikkhaMontri.Modules.Exams.Contracts.csproj" />
+    <ProjectReference Include="..\..\Progress\Contracts\SikkhaMontri.Modules.Progress.Contracts.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
+  </ItemGroup>
+</Project>

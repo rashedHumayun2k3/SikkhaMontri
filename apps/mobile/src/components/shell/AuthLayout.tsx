@@ -6,8 +6,9 @@ import { useI18n } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
 import { gradients } from '@/theme/tokens';
 import { Txt } from '../ui/Txt';
+import { LanguagePicker } from './LanguageSwitch';
 
-/** Mockups 01–03: form panel (max 460 px); at ≥900 px a gradient brand panel fills the left side. */
+/** Mockups 01–03: form panel (max 460 px) with the language pill on top; at ≥900 px a gradient brand panel fills the left side. */
 export function AuthLayout({ children }: { children: ReactNode }) {
   const { width } = useWindowDimensions();
   const { colors, layout } = useTheme();
@@ -20,7 +21,10 @@ export function AuthLayout({ children }: { children: ReactNode }) {
         <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
           <ScrollView contentContainerStyle={{ flexGrow: 1, justifyContent: wide ? 'center' : 'flex-start', alignItems: 'center', padding: wide ? 48 : 20, paddingTop: wide ? 48 : 24 }}
             keyboardShouldPersistTaps="handled">
-            <View style={{ width: '100%', maxWidth: 460 }}>{children}</View>
+            <View style={{ width: '100%', maxWidth: 460 }}>
+              <View style={{ alignItems: 'flex-end', marginBottom: 12 }}><LanguagePicker compact /></View>
+              {children}
+            </View>
           </ScrollView>
         </KeyboardAvoidingView>
       </SafeAreaView>

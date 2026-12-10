@@ -58,6 +58,10 @@ public sealed class Question : Entity, IHasPublicId, ISoftDelete
     public DateTime? PublishAt { get; set; }
     public DateTime? PublishedAt { get; set; }
     public DateTime? DeletedAt { get; set; }
+    /// <summary>Normalised text of the published version (body, options, statements, CQ parts, stimulus) for search (QB-08).</summary>
+    public string SearchText { get; set; } = "";
+    /// <summary>Set when reports.auto_hide_threshold students have open reports: exams (M4) leave the question out until staff resolve it.</summary>
+    public DateTime? ReportHoldAt { get; set; }
     public byte[] RowVersion { get; set; } = [];
     public List<QuestionVersion> Versions { get; set; } = [];
     public List<QuestionStandardTag> Standards { get; set; } = [];
@@ -176,4 +180,42 @@ public sealed class ExplanationUnlock : Entity
     public long QuestionId { get; set; }
     public string CqPart { get; set; } = "";
     public DateOnly UnlockedOn { get; set; }
+}
+
+/// <summary>questions.question_bookmarks — the "দাগাও" button; History › Bookmarked (QB-09, GM-07).</summary>
+public sealed class QuestionBookmark : Entity
+{
+    public string UserPublicId { get; set; } = "";
+    public long QuestionId { get; set; }
+}
+
+public static class ReportReasons
+{
+    public const string WrongAnswer = "wrong_answer";
+    public const string WrongQuestion = "wrong_question";
+    public const string Typo = "typo";
+    public const string Explanation = "explanation";
+    public const string Other = "other";
+    public static readonly string[] All = [WrongAnswer, WrongQuestion, Typo, Explanation, Other];
+}
+
+public static class ReportStatuses
+{
+    public const string Open = "open";
+    public const string Fixed = "fixed";
+    public const string Rejected = "rejected";
+}
+
+/// <summary>questions.question_reports — a student flags a question with a reason (QB-09). Staff resolve them in the admin queue (later).</summary>
+public sealed class QuestionReport : Entity, IHasPublicId
+{
+    public string PublicId { get; set; } = "";
+    public string UserPublicId { get; set; } = "";
+    public long QuestionId { get; set; }
+    public string Reason { get; set; } = ReportReasons.Other;
+    public string? Note { get; set; }
+    public string Status { get; set; } = ReportStatuses.Open;
+    public long? ResolvedBy { get; set; }
+    public DateTime? ResolvedAt { get; set; }
+    public string? ResolutionNote { get; set; }
 }

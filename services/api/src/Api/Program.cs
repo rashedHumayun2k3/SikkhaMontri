@@ -1,4 +1,4 @@
-using System.Threading.RateLimiting;
+﻿using System.Threading.RateLimiting;
 using Hangfire;
 using Hangfire.SqlServer;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -14,6 +14,11 @@ using SikkhaMontri.BuildingBlocks.Time;
 using SikkhaMontri.Modules.Admin;
 using SikkhaMontri.Modules.Catalogue;
 using SikkhaMontri.Modules.Catalogue.Api;
+using SikkhaMontri.Modules.Exams;
+using SikkhaMontri.Modules.Exams.Api;
+using SikkhaMontri.Modules.Exams.Application;
+using SikkhaMontri.Modules.Progress;
+using SikkhaMontri.Modules.Progress.Api;
 using SikkhaMontri.Modules.Questions;
 using SikkhaMontri.Modules.Questions.Api;
 using SikkhaMontri.Modules.Identity;
@@ -34,6 +39,7 @@ var connectionString = builder.Configuration.GetConnectionString("Main")
 
 // Shared plumbing
 builder.Services.AddHttpContextAccessor();
+builder.Services.AddScoped<IRequestLocale, RequestLocale>();
 builder.Services.AddSingleton<IClock, SystemClock>();
 builder.Services.AddScoped<ICurrentUser, HttpCurrentUser>();
 builder.Services.AddSingleton<IRateLimitStore, InMemoryRateLimitStore>();
@@ -44,6 +50,8 @@ builder.Services.ConfigureHttpJsonOptions(o => o.SerializerOptions.DefaultIgnore
 builder.Services.AddAdminModule(connectionString);
 builder.Services.AddCatalogueModule(connectionString);
 builder.Services.AddQuestionsModule(connectionString);
+builder.Services.AddExamsModule(connectionString);
+builder.Services.AddProgressModule(connectionString);
 builder.Services.AddIdentityModule(builder.Configuration, connectionString);
 
 // Auth: student tokens (aud sm-app). Admin tokens (sm-admin) arrive with T1.8.
@@ -101,6 +109,10 @@ var app = builder.Build();
 if (!buildTimeDocs && app.Configuration.GetValue("Database:MigrateOnStartup", false))
     await Database.MigrateAllAsync(app.Services);
 
+// Local demo student and classmates (made-up names and phones) so Home, Progress and History have data.
+if (!buildTimeDocs && app.Environment.IsDevelopment() && app.Configuration.GetValue("DemoData:Enabled", false))
+    await DemoData.SeedAsync(app.Services, app.Logger);
+
 app.UseSerilogRequestLogging(o => o.GetLevel = (_, _, ex) => ex is null ? Serilog.Events.LogEventLevel.Information : Serilog.Events.LogEventLevel.Error);
 app.UseMiddleware<ErrorHandlingMiddleware>();
 app.UseCors();
@@ -122,12 +134,15 @@ if (app.Environment.IsDevelopment())
 app.MapHealthChecks("/health").AllowAnonymous();
 app.MapCatalogueEndpoints();
 app.MapQuestionEndpoints();
+app.MapExamEndpoints();
+app.MapProgressEndpoints();
 app.MapIdentityEndpoints(app.Environment);
 
 if (jobsEnabled)
 {
     if (app.Environment.IsDevelopment()) app.MapHangfireDashboard("/hangfire");
     RecurringJob.AddOrUpdate<IdentityCleanup>("identity-cleanup", j => j.RunAsync(CancellationToken.None), "5 18 * * *"); // 00:05 Dhaka
+    RecurringJob.AddOrUpdate<AutoSubmitExpiredAttempts>("exams-auto-submit", j => j.RunAsync(CancellationToken.None), "* * * * *");
 }
 
 app.Run();

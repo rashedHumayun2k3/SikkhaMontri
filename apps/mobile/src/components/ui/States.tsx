@@ -52,12 +52,12 @@ export function Skeleton({ width = '100%', height = 16, radius = 8 }: { width?: 
   return <Animated.View style={{ width, height, borderRadius: radius, backgroundColor: colors.surface2, opacity: pulse }} />;
 }
 
-export function ProgressBar({ value }: { value: number }) {
+export function ProgressBar({ value, color, height = 6 }: { value: number; color?: string; height?: number }) {
   const { colors, radius } = useTheme();
   return (
-    <View style={{ height: 6, borderRadius: radius.full, backgroundColor: colors.surface2, overflow: 'hidden' }}
+    <View style={{ height, borderRadius: radius.full, backgroundColor: colors.surface2, overflow: 'hidden' }}
       accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: 100, now: Math.round(value * 100) }}>
-      <View style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%`, height: '100%', backgroundColor: colors.primary, borderRadius: radius.full }} />
+      <View style={{ width: `${Math.max(0, Math.min(1, value)) * 100}%`, height: '100%', backgroundColor: color ?? colors.primary, borderRadius: radius.full }} />
     </View>
   );
 }

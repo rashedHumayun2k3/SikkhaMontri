@@ -1,4 +1,4 @@
-using Microsoft.Extensions.DependencyInjection;
+﻿using Microsoft.Extensions.DependencyInjection;
 using SikkhaMontri.BuildingBlocks.Persistence;
 using SikkhaMontri.Modules.Questions.Application;
 using SikkhaMontri.Modules.Questions.Contracts;
@@ -19,7 +19,13 @@ public static class QuestionsModule
         services.AddScoped<GetQuestion>();
         services.AddScoped<GetPapers>();
         services.AddScoped<GetPaper>();
+        services.AddScoped<SearchQuestions>();
+        services.AddScoped<SetBookmark>();
+        services.AddScoped<GetBookmarks>();
+        services.AddScoped<Application.Dev.DemoBookmarks>();
+        services.AddScoped<ReportQuestion>();
         services.AddScoped<IQuestionStats, QuestionStats>();
+        services.AddScoped<IExamQuestionSource, ExamQuestionSource>();
         return services;
     }
 }

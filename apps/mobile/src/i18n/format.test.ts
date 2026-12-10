@@ -1,4 +1,4 @@
-import { formatCountdown, formatDate, formatNumber, toAsciiDigits, toBnDigits } from './format';
+import { formatCountdown, formatDate, formatNumber, monthName, toAsciiDigits, toBnDigits, toDigits } from './format';
 
 describe('format', () => {
   it('converts digits both ways', () => {
@@ -21,5 +21,14 @@ describe('format', () => {
     expect(formatCountdown(42)).toBe('০০:৪২');
     expect(formatCountdown(125)).toBe('০২:০৫');
     expect(formatCountdown(-3)).toBe('০০:০০');
+  });
+
+  it('formats in English with 0-9 and English month names', () => {
+    expect(toDigits('এইচএসসি ২০২৭', 'en')).toBe('এইচএসসি 2027');
+    expect(formatNumber(1000000, 'en')).toBe('10,00,000');
+    expect(formatDate('2026-12-08T10:00:00Z', 'en')).toBe('8 December 2026');
+    expect(formatCountdown(125, 'en')).toBe('02:05');
+    expect(monthName(1, 'en')).toBe('January');
+    expect(monthName(1)).toBe('জানুয়ারি');
   });
 });

@@ -14,35 +14,35 @@
         "operationId": "GetInstitutions",
         "parameters": [
           {
-            "name": "Type",
+            "name": "type",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Category",
+            "name": "category",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "AdmissionTarget",
+            "name": "admissionTarget",
             "in": "query",
             "schema": {
               "type": "boolean"
             }
           },
           {
-            "name": "Q",
+            "name": "q",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Limit",
+            "name": "limit",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -50,7 +50,7 @@
             }
           },
           {
-            "name": "Cursor",
+            "name": "cursor",
             "in": "query",
             "schema": {
               "type": "string"
@@ -70,6 +70,73 @@
           },
           "400": {
             "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/practice/progress": {
+      "get": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "The student's topic progress in a subject (?subject=) or a chapter (?chapter=); untouched topics are left out.",
+        "operationId": "GetPracticeProgress",
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "chapter",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfPracticeProgressDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -231,42 +298,42 @@
         "operationId": "GetQuestions",
         "parameters": [
           {
-            "name": "Subject",
+            "name": "subject",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Chapter",
+            "name": "chapter",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Topic",
+            "name": "topic",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Standard",
+            "name": "standard",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Type",
+            "name": "type",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Difficulty",
+            "name": "difficulty",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -274,14 +341,14 @@
             }
           },
           {
-            "name": "IncludeAnswers",
+            "name": "includeAnswers",
             "in": "query",
             "schema": {
               "type": "boolean"
             }
           },
           {
-            "name": "Limit",
+            "name": "limit",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -289,7 +356,79 @@
             }
           },
           {
-            "name": "Cursor",
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfIReadOnlyListOfQuestionDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/questions/search": {
+      "get": {
+        "tags": [
+          "Questions"
+        ],
+        "summary": "Text search across published questions (q, Bangla-aware); every word must match. Optional subject filter.",
+        "operationId": "SearchQuestions",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "subject",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "cursor",
             "in": "query",
             "schema": {
               "type": "string"
@@ -386,35 +525,35 @@
         "operationId": "GetPapers",
         "parameters": [
           {
-            "name": "Subject",
+            "name": "subject",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Paper",
+            "name": "paper",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Institution",
+            "name": "institution",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Kind",
+            "name": "kind",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Year",
+            "name": "year",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -422,14 +561,14 @@
             }
           },
           {
-            "name": "Filter",
+            "name": "filter",
             "in": "query",
             "schema": {
               "type": "string"
             }
           },
           {
-            "name": "Limit",
+            "name": "limit",
             "in": "query",
             "schema": {
               "type": "integer",
@@ -437,7 +576,7 @@
             }
           },
           {
-            "name": "Cursor",
+            "name": "cursor",
             "in": "query",
             "schema": {
               "type": "string"
@@ -575,6 +714,1097 @@
           },
           "429": {
             "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/questions/{id}/bookmark": {
+      "post": {
+        "tags": [
+          "Questions"
+        ],
+        "summary": "Bookmark a question (idempotent).",
+        "operationId": "AddBookmark",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "Questions"
+        ],
+        "summary": "Remove a bookmark (idempotent).",
+        "operationId": "RemoveBookmark",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "No Content"
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/bookmarks": {
+      "get": {
+        "tags": [
+          "History"
+        ],
+        "summary": "Bookmarked questions, newest first, with answers and subject counts.",
+        "operationId": "GetMyBookmarks",
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfBookmarksDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/questions/{id}/reports": {
+      "post": {
+        "tags": [
+          "Questions"
+        ],
+        "summary": "Report a question with a reason and optional note; reporting again while one is open returns the open report.",
+        "operationId": "ReportQuestion",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ReportQuestionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfQuestionReportDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfQuestionReportDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exams/mock": {
+      "post": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "Build a mock exam from chapters/topics, standards, type, count, time and negative marking. Needs Idempotency-Key; free limit per day.",
+        "operationId": "CreateMockExam",
+        "parameters": [
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateMockRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfExamCreatedDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfExamCreatedDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exams/practice": {
+      "post": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "Build a quick-practice drill (10 MCQs) for a topic or a chapter.",
+        "operationId": "CreatePracticeExam",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePracticeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfExamCreatedDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exams/from-paper/{paperId}": {
+      "post": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "Open a past paper as a timed exam (one shared exam per paper).",
+        "operationId": "CreatePaperExam",
+        "parameters": [
+          {
+            "name": "paperId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfExamCreatedDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exams/{examId}/attempts": {
+      "post": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "Start the exam, or resume the open sitting with its original deadline (200).",
+        "operationId": "StartAttempt",
+        "parameters": [
+          {
+            "name": "examId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfAttemptDto"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfAttemptDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/exams/revision": {
+      "post": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "A quick-practice drill from the student's own mistakes (optionally one subject).",
+        "operationId": "CreateRevisionExam",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateRevisionRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Created",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfExamCreatedDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/attempts/{attemptId}": {
+      "get": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "The sitting with its questions (no answers before submit), saved answers, deadline and server time.",
+        "operationId": "GetAttempt",
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfAttemptDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/attempts/{attemptId}/answers": {
+      "put": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "Save answers ({ questionId, option }; option null clears). After the deadline: 409 attempt_closed.",
+        "operationId": "SaveAnswers",
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SaveAnswersRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfSaveAnswersResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/attempts/{attemptId}/submit": {
+      "post": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "Submit (with any last answers) and get the result. Needs Idempotency-Key; submitting again returns the same result.",
+        "operationId": "SubmitAttempt",
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "Idempotency-Key",
+            "in": "header",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SubmitAttemptRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfAttemptResultDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/attempts/{attemptId}/result": {
+      "get": {
+        "tags": [
+          "Exams"
+        ],
+        "summary": "Marks, accuracy, time, points, rank (past papers), per-topic results and the answer review.",
+        "operationId": "GetAttemptResult",
+        "parameters": [
+          {
+            "name": "attemptId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfAttemptResultDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/mistakes": {
+      "get": {
+        "tags": [
+          "History"
+        ],
+        "summary": "Previous mistakes, newest first, with the answer given, the correct options and subject counts.",
+        "operationId": "GetMyMistakes",
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfMistakesDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/attempts": {
+      "get": {
+        "tags": [
+          "History"
+        ],
+        "summary": "Submitted exams and drills, newest first (filter by subject or kind), with subject counts and each sitting's chapters.",
+        "operationId": "GetMyAttempts",
+        "parameters": [
+          {
+            "name": "subject",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfMyAttemptsDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/home": {
+      "get": {
+        "tags": [
+          "Progress"
+        ],
+        "summary": "Home in one call: points, streak and week strip, daily goal, open exam, recent exams, league, setup checklist, report.",
+        "operationId": "GetHome",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfHomeDto"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/v1/me/progress": {
+      "get": {
+        "tags": [
+          "Progress"
+        ],
+        "summary": "Progress screen: points, rank, exams, streak, a week of daily points, a month of streak days, subject accuracy, badges. 403 not_unlocked before the first exam.",
+        "operationId": "GetMyProgress",
+        "parameters": [
+          {
+            "name": "weekOffset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "month",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiResponseOfProgressDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/problem+json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetails"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
             "content": {
               "application/problem+json": {
                 "schema": {
@@ -1105,6 +2335,49 @@
           }
         }
       },
+      "AnswerFeedbackDto": {
+        "required": [
+          "questionId",
+          "selected",
+          "isCorrect",
+          "correctOptions"
+        ],
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string"
+          },
+          "selected": {
+            "type": "string"
+          },
+          "isCorrect": {
+            "type": "boolean"
+          },
+          "correctOptions": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "AnswerInput": {
+        "required": [
+          "questionId",
+          "option"
+        ],
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string",
+            "nullable": true
+          },
+          "option": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
       "ApiMeta": {
         "required": [
           "nextCursor",
@@ -1119,6 +2392,36 @@
           "serverTime": {
             "type": "string",
             "format": "date-time"
+          }
+        }
+      },
+      "ApiResponseOfAttemptDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AttemptDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfAttemptResultDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/AttemptResultDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
           }
         }
       },
@@ -1137,6 +2440,36 @@
           }
         }
       },
+      "ApiResponseOfBookmarksDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/BookmarksDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfExamCreatedDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ExamCreatedDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
       "ApiResponseOfExplanationDto": {
         "required": [
           "data",
@@ -1146,6 +2479,21 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/ExplanationDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfHomeDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/HomeDto"
           },
           "meta": {
             "$ref": "#/components/schemas/ApiMeta"
@@ -1239,6 +2587,36 @@
           }
         }
       },
+      "ApiResponseOfMistakesDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MistakesDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfMyAttemptsDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/MyAttemptsDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
       "ApiResponseOfPaperDetailDto": {
         "required": [
           "data",
@@ -1269,6 +2647,36 @@
           }
         }
       },
+      "ApiResponseOfPracticeProgressDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/PracticeProgressDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfProgressDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/ProgressDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
       "ApiResponseOfQuestionDto": {
         "required": [
           "data",
@@ -1278,6 +2686,36 @@
         "properties": {
           "data": {
             "$ref": "#/components/schemas/QuestionDto2"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfQuestionReportDto": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/QuestionReportDto"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/ApiMeta"
+          }
+        }
+      },
+      "ApiResponseOfSaveAnswersResult": {
+        "required": [
+          "data",
+          "meta"
+        ],
+        "type": "object",
+        "properties": {
+          "data": {
+            "$ref": "#/components/schemas/SaveAnswersResult"
           },
           "meta": {
             "$ref": "#/components/schemas/ApiMeta"
@@ -1374,6 +2812,173 @@
           }
         }
       },
+      "AttemptDto": {
+        "required": [
+          "id",
+          "exam",
+          "status",
+          "startedAt",
+          "deadlineAt",
+          "serverNow",
+          "items",
+          "answers"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "exam": {
+            "$ref": "#/components/schemas/ExamInfoDto"
+          },
+          "status": {
+            "type": "string"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deadlineAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "serverNow": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AttemptItemDto"
+            }
+          },
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SavedAnswerDto"
+            }
+          }
+        },
+        "nullable": true
+      },
+      "AttemptItemDto": {
+        "required": [
+          "position",
+          "marks",
+          "question"
+        ],
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "marks": {
+            "type": "number",
+            "format": "double"
+          },
+          "question": {
+            "$ref": "#/components/schemas/ExamQuestionDto"
+          }
+        }
+      },
+      "AttemptResultDto": {
+        "required": [
+          "attemptId",
+          "exam",
+          "startedAt",
+          "submittedAt",
+          "autoSubmitted",
+          "timeTakenSec",
+          "score",
+          "totalMarks",
+          "correct",
+          "wrong",
+          "skipped",
+          "accuracyPct",
+          "pointsAwarded",
+          "rank",
+          "participants",
+          "topics",
+          "review"
+        ],
+        "type": "object",
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "exam": {
+            "$ref": "#/components/schemas/ExamInfoDto"
+          },
+          "startedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "autoSubmitted": {
+            "type": "boolean"
+          },
+          "timeTakenSec": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "score": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalMarks": {
+            "type": "number",
+            "format": "double"
+          },
+          "correct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wrong": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "accuracyPct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsAwarded": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rank": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "participants": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopicResultDto"
+            }
+          },
+          "review": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ReviewItemDto"
+            }
+          }
+        },
+        "nullable": true
+      },
       "AuthResponse": {
         "required": [
           "accessToken",
@@ -1420,6 +3025,21 @@
           },
           "batch": {
             "$ref": "#/components/schemas/BatchRef"
+          }
+        }
+      },
+      "BadgeDto": {
+        "required": [
+          "code",
+          "earned"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "earned": {
+            "type": "boolean"
           }
         }
       },
@@ -1479,6 +3099,113 @@
           }
         },
         "nullable": true
+      },
+      "BookmarkItemDto": {
+        "required": [
+          "savedAt",
+          "question"
+        ],
+        "type": "object",
+        "properties": {
+          "savedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "question": {
+            "$ref": "#/components/schemas/QuestionDto"
+          }
+        }
+      },
+      "BookmarksDto": {
+        "required": [
+          "total",
+          "subjects",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookmarkSubjectDto"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BookmarkItemDto"
+            }
+          }
+        },
+        "nullable": true
+      },
+      "BookmarkSubjectDto": {
+        "required": [
+          "code",
+          "nameBn",
+          "nameEn",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "CalendarDayDto": {
+        "required": [
+          "date",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "ChapterCountDto": {
+        "required": [
+          "code",
+          "nameBn",
+          "nameEn",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
       },
       "ChapterNode": {
         "required": [
@@ -1550,6 +3277,139 @@
           }
         }
       },
+      "CreateMockRequest": {
+        "required": [
+          "scopes",
+          "standards",
+          "syllabus",
+          "questionType",
+          "questionCount",
+          "durationMin",
+          "negativeMarking",
+          "includePastMistakes"
+        ],
+        "type": "object",
+        "properties": {
+          "scopes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MockScopeRequest"
+            },
+            "nullable": true
+          },
+          "standards": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          },
+          "syllabus": {
+            "type": "string",
+            "nullable": true
+          },
+          "questionType": {
+            "type": "string",
+            "nullable": true
+          },
+          "questionCount": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "durationMin": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "negativeMarking": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "includePastMistakes": {
+            "type": "boolean",
+            "nullable": true
+          }
+        }
+      },
+      "CreatePracticeRequest": {
+        "required": [
+          "topic",
+          "chapter"
+        ],
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string",
+            "nullable": true
+          },
+          "chapter": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "CreateRevisionRequest": {
+        "required": [
+          "subject"
+        ],
+        "type": "object",
+        "properties": {
+          "subject": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "nullable": true
+      },
+      "DailyGoalDto": {
+        "required": [
+          "target",
+          "answered",
+          "pointsToday",
+          "bonus",
+          "met"
+        ],
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "answered": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsToday": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "bonus": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "met": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DayPointsDto": {
+        "required": [
+          "date",
+          "points"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "points": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "DeviceInfo": {
         "required": [
           "platform",
@@ -1564,6 +3424,260 @@
           "name": {
             "type": "string",
             "nullable": true
+          }
+        },
+        "nullable": true
+      },
+      "ExamCqPartDto": {
+        "required": [
+          "part",
+          "kind",
+          "marks",
+          "body",
+          "answer"
+        ],
+        "type": "object",
+        "properties": {
+          "part": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "marks": {
+            "type": "number",
+            "format": "double"
+          },
+          "body": {
+            "type": "string"
+          },
+          "answer": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "ExamCreatedDto": {
+        "required": [
+          "examId",
+          "kind",
+          "title",
+          "questionCount",
+          "durationMin",
+          "totalMarks",
+          "negativeMarking",
+          "negativeMarkValue",
+          "mocksLeftToday"
+        ],
+        "type": "object",
+        "properties": {
+          "examId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "questionCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "durationMin": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "totalMarks": {
+            "type": "number",
+            "format": "double"
+          },
+          "negativeMarking": {
+            "type": "boolean"
+          },
+          "negativeMarkValue": {
+            "type": "number",
+            "format": "double"
+          },
+          "mocksLeftToday": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          }
+        },
+        "nullable": true
+      },
+      "ExamInfoDto": {
+        "required": [
+          "id",
+          "kind",
+          "title",
+          "questionType",
+          "questionCount",
+          "durationMin",
+          "totalMarks",
+          "negativeMarking",
+          "negativeMarkValue"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "questionType": {
+            "type": "string"
+          },
+          "questionCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "durationMin": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "totalMarks": {
+            "type": "number",
+            "format": "double"
+          },
+          "negativeMarking": {
+            "type": "boolean"
+          },
+          "negativeMarkValue": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "ExamNodeDto": {
+        "required": [
+          "id",
+          "nameBn",
+          "nameEn"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          }
+        },
+        "nullable": true
+      },
+      "ExamOptionDto": {
+        "required": [
+          "label",
+          "body",
+          "isCorrect"
+        ],
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "isCorrect": {
+            "type": "boolean",
+            "nullable": true
+          }
+        }
+      },
+      "ExamQuestionDto": {
+        "required": [
+          "id",
+          "type",
+          "body",
+          "stimulus",
+          "stimulusOrder",
+          "options",
+          "statements",
+          "cqParts",
+          "modelAnswer"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "stimulus": {
+            "$ref": "#/components/schemas/ExamStimulusDto"
+          },
+          "stimulusOrder": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamOptionDto"
+            }
+          },
+          "statements": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamStatementDto"
+            }
+          },
+          "cqParts": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ExamCqPartDto"
+            }
+          },
+          "modelAnswer": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "ExamStatementDto": {
+        "required": [
+          "numeral",
+          "body"
+        ],
+        "type": "object",
+        "properties": {
+          "numeral": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          }
+        }
+      },
+      "ExamStimulusDto": {
+        "required": [
+          "id",
+          "body"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
           }
         },
         "nullable": true
@@ -1701,6 +3815,92 @@
         },
         "nullable": true
       },
+      "HomeDto": {
+        "required": [
+          "stats",
+          "dailyGoal",
+          "week",
+          "resume",
+          "recentExams",
+          "league",
+          "setup",
+          "report",
+          "lessons"
+        ],
+        "type": "object",
+        "properties": {
+          "stats": {
+            "$ref": "#/components/schemas/HomeStatsDto"
+          },
+          "dailyGoal": {
+            "$ref": "#/components/schemas/DailyGoalDto"
+          },
+          "week": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StreakDayDto"
+            }
+          },
+          "resume": {
+            "$ref": "#/components/schemas/ResumeAttempt"
+          },
+          "recentExams": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/RecentAttempt"
+            }
+          },
+          "league": {
+            "$ref": "#/components/schemas/LeagueCardDto"
+          },
+          "setup": {
+            "$ref": "#/components/schemas/SetupCardDto"
+          },
+          "report": {
+            "$ref": "#/components/schemas/ReportCardDto"
+          },
+          "lessons": {
+            "$ref": "#/components/schemas/LessonsCardDto"
+          }
+        },
+        "nullable": true
+      },
+      "HomeStatsDto": {
+        "required": [
+          "totalPoints",
+          "currentStreak",
+          "longestStreak",
+          "freezesLeft",
+          "examsTaken",
+          "activeToday"
+        ],
+        "type": "object",
+        "properties": {
+          "totalPoints": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentStreak": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "longestStreak": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "freezesLeft": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "examsTaken": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeToday": {
+            "type": "boolean"
+          }
+        }
+      },
       "InstitutionDto": {
         "required": [
           "id",
@@ -1790,6 +3990,118 @@
           }
         },
         "nullable": true
+      },
+      "LeagueCardDto": {
+        "required": [
+          "unlocked",
+          "examsNeeded",
+          "code",
+          "nameBn",
+          "nameEn",
+          "nextNameBn",
+          "nextNameEn",
+          "rank",
+          "members",
+          "weekPoints",
+          "pointsToPromotion",
+          "promoteCount",
+          "rows"
+        ],
+        "type": "object",
+        "properties": {
+          "unlocked": {
+            "type": "boolean"
+          },
+          "examsNeeded": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "nextNameBn": {
+            "type": "string",
+            "nullable": true
+          },
+          "nextNameEn": {
+            "type": "string",
+            "nullable": true
+          },
+          "rank": {
+            "type": "integer",
+            "format": "int32",
+            "nullable": true
+          },
+          "members": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weekPoints": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "pointsToPromotion": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "promoteCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LeagueRowDto"
+            }
+          }
+        }
+      },
+      "LeagueRowDto": {
+        "required": [
+          "rank",
+          "name",
+          "avatarUrl",
+          "points",
+          "isMe"
+        ],
+        "type": "object",
+        "properties": {
+          "rank": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "name": {
+            "type": "string"
+          },
+          "avatarUrl": {
+            "type": "string",
+            "nullable": true
+          },
+          "points": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "isMe": {
+            "type": "boolean"
+          }
+        }
+      },
+      "LessonsCardDto": {
+        "required": [
+          "available"
+        ],
+        "type": "object",
+        "properties": {
+          "available": {
+            "type": "boolean"
+          }
+        }
       },
       "LevelDto": {
         "required": [
@@ -1915,6 +4227,138 @@
           },
           "academic": {
             "$ref": "#/components/schemas/AcademicDto"
+          }
+        },
+        "nullable": true
+      },
+      "MistakeItemDto": {
+        "required": [
+          "question",
+          "selected",
+          "wrongCount",
+          "lastAttemptedAt",
+          "topic",
+          "subjectCode"
+        ],
+        "type": "object",
+        "properties": {
+          "question": {
+            "$ref": "#/components/schemas/ExamQuestionDto"
+          },
+          "selected": {
+            "type": "string",
+            "nullable": true
+          },
+          "wrongCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastAttemptedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "topic": {
+            "$ref": "#/components/schemas/ExamNodeDto"
+          },
+          "subjectCode": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "MistakesDto": {
+        "required": [
+          "total",
+          "subjects",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectCountDto"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MistakeItemDto"
+            }
+          }
+        },
+        "nullable": true
+      },
+      "MockScopeRequest": {
+        "required": [
+          "chapter",
+          "topics"
+        ],
+        "type": "object",
+        "properties": {
+          "chapter": {
+            "type": "string",
+            "nullable": true
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "nullable": true
+          }
+        }
+      },
+      "MyAttemptItemDto": {
+        "required": [
+          "attempt",
+          "subjects",
+          "chapters"
+        ],
+        "type": "object",
+        "properties": {
+          "attempt": {
+            "$ref": "#/components/schemas/RecentAttempt"
+          },
+          "subjects": {
+            "type": "array",
+            "items": { }
+          },
+          "chapters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ChapterCountDto"
+            }
+          }
+        }
+      },
+      "MyAttemptsDto": {
+        "required": [
+          "total",
+          "subjects",
+          "items"
+        ],
+        "type": "object",
+        "properties": {
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectCountDto"
+            }
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MyAttemptItemDto"
+            }
           }
         },
         "nullable": true
@@ -2145,6 +4589,60 @@
         },
         "nullable": true
       },
+      "PointsWeekDto": {
+        "required": [
+          "offset",
+          "start",
+          "total",
+          "days"
+        ],
+        "type": "object",
+        "properties": {
+          "offset": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "start": {
+            "type": "string",
+            "format": "date"
+          },
+          "total": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DayPointsDto"
+            }
+          }
+        }
+      },
+      "PracticeProgressDto": {
+        "required": [
+          "masteredPct",
+          "drillSize",
+          "topics"
+        ],
+        "type": "object",
+        "properties": {
+          "masteredPct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "drillSize": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "topics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TopicProgressDto"
+            }
+          }
+        },
+        "nullable": true
+      },
       "ProblemDetails": {
         "type": "object",
         "properties": {
@@ -2168,6 +4666,86 @@
           "instance": {
             "type": "string",
             "nullable": true
+          }
+        }
+      },
+      "ProgressDto": {
+        "required": [
+          "stats",
+          "week",
+          "month",
+          "subjects",
+          "badges",
+          "report"
+        ],
+        "type": "object",
+        "properties": {
+          "stats": {
+            "$ref": "#/components/schemas/ProgressStatsDto"
+          },
+          "week": {
+            "$ref": "#/components/schemas/PointsWeekDto"
+          },
+          "month": {
+            "$ref": "#/components/schemas/StreakMonthDto"
+          },
+          "subjects": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SubjectProgressDto"
+            }
+          },
+          "badges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BadgeDto"
+            }
+          },
+          "report": {
+            "$ref": "#/components/schemas/ReportCardDto"
+          }
+        },
+        "nullable": true
+      },
+      "ProgressStatsDto": {
+        "required": [
+          "totalPoints",
+          "rank",
+          "students",
+          "examsTaken",
+          "currentStreak",
+          "longestStreak",
+          "freezesLeft"
+        ],
+        "type": "object",
+        "properties": {
+          "totalPoints": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "rank": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "students": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "examsTaken": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "currentStreak": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "longestStreak": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "freezesLeft": {
+            "type": "integer",
+            "format": "int32"
           }
         }
       },
@@ -2267,6 +4845,11 @@
           },
           "explanation": {
             "$ref": "#/components/schemas/ExplanationStateDto"
+          },
+          "isBookmarked": {
+            "type": "boolean",
+            "default": null,
+            "nullable": true
           }
         }
       },
@@ -2366,9 +4949,121 @@
           },
           "explanation": {
             "$ref": "#/components/schemas/ExplanationStateDto"
+          },
+          "isBookmarked": {
+            "type": "boolean",
+            "default": null,
+            "nullable": true
           }
         },
         "nullable": true
+      },
+      "QuestionReportDto": {
+        "required": [
+          "id",
+          "questionId",
+          "reason",
+          "note",
+          "status",
+          "createdAt"
+        ],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "questionId": {
+            "type": "string"
+          },
+          "reason": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          },
+          "status": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "nullable": true
+      },
+      "RecentAttempt": {
+        "required": [
+          "attemptId",
+          "kind",
+          "title",
+          "heading",
+          "detail",
+          "subjectCode",
+          "submittedAt",
+          "correct",
+          "wrong",
+          "skipped",
+          "questionCount",
+          "score",
+          "totalMarks",
+          "accuracyPct"
+        ],
+        "type": "object",
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "heading": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string",
+            "nullable": true
+          },
+          "subjectCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "submittedAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "correct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wrong": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "questionCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "score": {
+            "type": "number",
+            "format": "double"
+          },
+          "totalMarks": {
+            "type": "number",
+            "format": "double"
+          },
+          "accuracyPct": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
       },
       "RefreshRequest": {
         "required": [
@@ -2377,6 +5072,180 @@
         "type": "object",
         "properties": {
           "refreshToken": {
+            "type": "string"
+          }
+        }
+      },
+      "ReportCardDto": {
+        "required": [
+          "unlocked",
+          "examsNeeded",
+          "weakTopics"
+        ],
+        "type": "object",
+        "properties": {
+          "unlocked": {
+            "type": "boolean"
+          },
+          "examsNeeded": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "weakTopics": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WeakTopic"
+            }
+          }
+        }
+      },
+      "ReportQuestionRequest": {
+        "required": [
+          "reason",
+          "note"
+        ],
+        "type": "object",
+        "properties": {
+          "reason": {
+            "type": "string",
+            "nullable": true
+          },
+          "note": {
+            "type": "string",
+            "nullable": true
+          }
+        }
+      },
+      "ResumeAttempt": {
+        "required": [
+          "attemptId",
+          "kind",
+          "title",
+          "answered",
+          "questionCount",
+          "deadlineAt"
+        ],
+        "type": "object",
+        "properties": {
+          "attemptId": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "answered": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "questionCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "deadlineAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "nullable": true
+      },
+      "ReviewItemDto": {
+        "required": [
+          "position",
+          "marks",
+          "question",
+          "selected",
+          "isCorrect",
+          "marksAwarded"
+        ],
+        "type": "object",
+        "properties": {
+          "position": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "marks": {
+            "type": "number",
+            "format": "double"
+          },
+          "question": {
+            "$ref": "#/components/schemas/ExamQuestionDto"
+          },
+          "selected": {
+            "type": "string",
+            "nullable": true
+          },
+          "isCorrect": {
+            "type": "boolean",
+            "nullable": true
+          },
+          "marksAwarded": {
+            "type": "number",
+            "format": "double"
+          }
+        }
+      },
+      "SaveAnswersRequest": {
+        "required": [
+          "answers"
+        ],
+        "type": "object",
+        "properties": {
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnswerInput"
+            },
+            "nullable": true
+          }
+        }
+      },
+      "SaveAnswersResult": {
+        "required": [
+          "answered",
+          "serverNow",
+          "deadlineAt"
+        ],
+        "type": "object",
+        "properties": {
+          "answered": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "serverNow": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "deadlineAt": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          },
+          "feedback": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnswerFeedbackDto"
+            },
+            "default": null,
+            "nullable": true
+          }
+        },
+        "nullable": true
+      },
+      "SavedAnswerDto": {
+        "required": [
+          "questionId",
+          "option"
+        ],
+        "type": "object",
+        "properties": {
+          "questionId": {
+            "type": "string"
+          },
+          "option": {
             "type": "string"
           }
         }
@@ -2499,6 +5368,50 @@
           }
         }
       },
+      "SetupCardDto": {
+        "required": [
+          "percent",
+          "tasks"
+        ],
+        "type": "object",
+        "properties": {
+          "percent": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SetupTaskDto"
+            }
+          }
+        }
+      },
+      "SetupTaskDto": {
+        "required": [
+          "code",
+          "progress",
+          "target",
+          "done"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "progress": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "target": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "done": {
+            "type": "boolean"
+          }
+        }
+      },
       "SourceTagDto": {
         "required": [
           "paperId",
@@ -2579,6 +5492,75 @@
         },
         "nullable": true
       },
+      "StreakDayDto": {
+        "required": [
+          "date",
+          "status"
+        ],
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "type": "string"
+          }
+        }
+      },
+      "StreakMonthDto": {
+        "required": [
+          "year",
+          "month",
+          "activeDays",
+          "days"
+        ],
+        "type": "object",
+        "properties": {
+          "year": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "month": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "activeDays": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CalendarDayDto"
+            }
+          }
+        }
+      },
+      "SubjectCountDto": {
+        "required": [
+          "code",
+          "nameBn",
+          "nameEn",
+          "count"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "count": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
       "SubjectDto": {
         "required": [
           "code",
@@ -2629,6 +5611,45 @@
             "format": "int32"
           },
           "solvedCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "SubjectProgressDto": {
+        "required": [
+          "code",
+          "nameBn",
+          "nameEn",
+          "correct",
+          "wrong",
+          "skipped",
+          "accuracyPct"
+        ],
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "nameBn": {
+            "type": "string"
+          },
+          "nameEn": {
+            "type": "string"
+          },
+          "correct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wrong": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "accuracyPct": {
             "type": "integer",
             "format": "int32"
           }
@@ -2704,6 +5725,23 @@
         },
         "nullable": true
       },
+      "SubmitAttemptRequest": {
+        "required": [
+          "answers"
+        ],
+        "type": "object",
+        "properties": {
+          "answers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AnswerInput"
+            },
+            "nullable": true
+          }
+        },
+        "default": null,
+        "nullable": true
+      },
       "TokenPairResponse": {
         "required": [
           "accessToken",
@@ -2749,6 +5787,76 @@
             "format": "int32"
           },
           "solvedCount": {
+            "type": "integer",
+            "format": "int32"
+          }
+        }
+      },
+      "TopicProgressDto": {
+        "required": [
+          "topic",
+          "chapter",
+          "attempted",
+          "correct",
+          "progressPct",
+          "lastPracticedAt"
+        ],
+        "type": "object",
+        "properties": {
+          "topic": {
+            "type": "string"
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "attempted": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "correct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "progressPct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "lastPracticedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "TopicResultDto": {
+        "required": [
+          "topic",
+          "chapter",
+          "correct",
+          "wrong",
+          "skipped",
+          "total"
+        ],
+        "type": "object",
+        "properties": {
+          "topic": {
+            "$ref": "#/components/schemas/ExamNodeDto"
+          },
+          "chapter": {
+            "$ref": "#/components/schemas/ExamNodeDto"
+          },
+          "correct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "wrong": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "skipped": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "total": {
             "type": "integer",
             "format": "int32"
           }
@@ -2869,6 +5977,55 @@
             "$ref": "#/components/schemas/DeviceInfo"
           }
         }
+      },
+      "WeakTopic": {
+        "required": [
+          "topicId",
+          "topicBn",
+          "chapterBn",
+          "subjectCode",
+          "attempted",
+          "correct",
+          "accuracyPct"
+        ],
+        "type": "object",
+        "properties": {
+          "topicId": {
+            "type": "string"
+          },
+          "topicBn": {
+            "type": "string"
+          },
+          "chapterBn": {
+            "type": "string",
+            "nullable": true
+          },
+          "subjectCode": {
+            "type": "string",
+            "nullable": true
+          },
+          "attempted": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "correct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "accuracyPct": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "topicEn": {
+            "type": "string",
+            "default": ""
+          },
+          "chapterEn": {
+            "type": "string",
+            "default": null,
+            "nullable": true
+          }
+        }
       }
     },
     "securitySchemes": {
@@ -2889,7 +6046,16 @@
       "name": "Catalogue"
     },
     {
+      "name": "Exams"
+    },
+    {
       "name": "Questions"
+    },
+    {
+      "name": "History"
+    },
+    {
+      "name": "Progress"
     },
     {
       "name": "Auth"

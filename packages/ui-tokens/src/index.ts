@@ -47,3 +47,24 @@ export const gradients = {
   hero: ['#4F46E5', '#8B5CF6'],
   brand: ['#4F46E5', '#7C3AED', '#DB2777'],
 } as const;
+
+/** Subject tile colour pairs (catalogue `colour` → background + glyph colour), light and dark. Unknown names fall back to `slate`. */
+export const tiles = {
+  light: {
+    indigo: { bg: '#EEF0FF', fg: '#4F46E5' }, emerald: { bg: '#E7F8F1', fg: '#059669' }, amber: { bg: '#FFF6E5', fg: '#D97706' },
+    rose: { bg: '#FDECEF', fg: '#E11D48' }, violet: { bg: '#F3EEFF', fg: '#7C3AED' }, sky: { bg: '#E6F5FD', fg: '#0284C7' },
+    teal: { bg: '#E6F7F5', fg: '#0D9488' }, orange: { bg: '#FFF0E6', fg: '#EA580C' }, pink: { bg: '#FDEEF6', fg: '#DB2777' },
+    slate: { bg: '#F0F2F7', fg: '#475569' },
+  },
+  dark: {
+    indigo: { bg: 'rgba(109,106,246,0.18)', fg: '#A5A3FF' }, emerald: { bg: 'rgba(16,185,129,0.16)', fg: '#34D399' },
+    amber: { bg: 'rgba(245,158,11,0.16)', fg: '#FBBF24' }, rose: { bg: 'rgba(244,63,94,0.16)', fg: '#FB7185' },
+    violet: { bg: 'rgba(139,92,246,0.18)', fg: '#C4B5FD' }, sky: { bg: 'rgba(14,165,233,0.16)', fg: '#38BDF8' },
+    teal: { bg: 'rgba(20,184,166,0.16)', fg: '#2DD4BF' }, orange: { bg: 'rgba(249,115,22,0.16)', fg: '#FB923C' },
+    pink: { bg: 'rgba(236,72,153,0.16)', fg: '#F472B6' }, slate: { bg: '#1A2440', fg: '#A9B3C7' },
+  },
+} as const;
+export type TileName = keyof typeof tiles.light;
+
+/** White overlays for text and controls on the hero gradient (same in light and dark). */
+export const heroOverlay = { soft: 'rgba(255,255,255,0.18)', track: 'rgba(255,255,255,0.28)', text2: 'rgba(255,255,255,0.86)', solid: '#FFFFFF' } as const;

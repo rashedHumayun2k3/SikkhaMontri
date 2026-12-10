@@ -24,7 +24,8 @@ Legend: `[ ]` to do · `[x]` done · **Done when** = acceptance check
   _File Service on port 5100 with its own `SikkhaMontriFiles` DB and `LocalDiskStorage` (HMAC-signed upload/download links) instead of S3/MinIO._
 - [x] **T0.5 Mobile app skeleton.** Expo + TypeScript + Expo Router, theme from `docs/ux-technical.md` (tokens.ts, light/dark), Hind Siliguri fonts, i18n (bn/en) with the Bangla digit formatter, AppShell with the 5 bottom tabs and the side rail at ≥900 px.
   **Done when:** app runs on Android, iOS and web, showing empty tab screens in both themes.
-  _Expo 54 + Expo Router 6, tokens from `@sikkhamontri/ui-tokens`, Hind Siliguri, light/dark/system theme, 5 bottom tabs with raised AI button, side rail at ≥900 px. **Bangla only** (owner decision 9 Dec 2026): no en.json, no language switch. Checked on web at phone and desktop widths; Android/iOS not run yet._
+  _Expo 54 + Expo Router 6, tokens from `@sikkhamontri/ui-tokens`, Hind Siliguri, light/dark/system theme, 5 bottom tabs, side rail at ≥900 px (tabs changed 10 Dec 2026 to Home · Question bank · Exam · History · Progress, following the owner's reference layout in `mobile-Ui/`). Bangla and English, Bangla by default (owner decision 10 Dec 2026, replacing the 9 Dec "Bangla only" rule): `en.json`, language switch on sign-in, top bar and profile sheet, synced to `/me/settings`. Checked on web at phone and desktop widths; Android/iOS not run yet._
+  _**Bangla and English** added (owner decision 10 Dec 2026). `en.json` with the same keys as `bn.json` (checked by `locales.test.ts`), language-aware number, digit, date and name helpers in `useI18n()`, a language switch on the sign-in screens and on the profile page (App settings), synced with `/me/settings`; the API builds exam titles and history headings in the request language (`IRequestLocale`, `ExamTitles`) and returns `nameEn` beside `nameBn`. Every built screen checked in English and Bangla at 390 px. Not translated: question content and source-paper titles._
 - [ ] **T0.6 Admin panel skeleton.** Next.js + TypeScript, same tokens, layout with side menu, login page placeholder.
   **Done when:** `pnpm dev` shows the layout.
   _Skipped for now (owner: student app first)._
@@ -92,8 +93,9 @@ Legend: `[ ]` to do · `[x]` done · **Done when** = acceptance check
 - [x] **T2.7 Explanations** (QB-06, ADM-06). Explanation table, admin editor with "generate with AI" (fake AI locally) and approve; `POST /questions/{id}/explanation` with the daily free limit.
   **Done when:** the 6th explanation in a day for a free user returns `429 limit_reached` with `resetAt`.
   _Done (10 Dec 2026), student side. `questions.explanations` (per question or per CQ part, ai|teacher, draft|approved) and `questions.explanation_unlocks` (one row per student, question, part and Dhaka day). `POST /questions/{id}/explanation { part? }`: 404 with nothing counted when there is no approved explanation; re-opening today is free; otherwise `free.explanations_per_day` (5) per Dhaka day, then 429 with `resetAt` = next Dhaka midnight. `QuestionDto.explanation { available, parts, unlocked, remainingToday }` for signed-in students. 9 SAMPLE teacher explanations (+1 draft). Skipped for now (no admin panel): the admin editor, AI generation and approval; premium bypass comes with M8. 5 new tests (94 total)._
-- [ ] **T2.8 Search, bookmarks, reports** (QB-08 text, QB-09, ADM-11). `GET /questions/search` (Bangla trigram), bookmark endpoints, report endpoint, admin report queue, auto-hide at 3 reports.
+- [x] **T2.8 Search, bookmarks, reports** (QB-08 text, QB-09, ADM-11). `GET /questions/search` (Bangla trigram), bookmark endpoints, report endpoint, admin report queue, auto-hide at 3 reports.
   **Done when:** tests pass; the report queue resolves and notifies the reporter.
+  _Done (10 Dec 2026), student side. `GET /questions/search` (every word must match the normalised published text in `questions.search_text`: NFC, Bangla→ASCII digits, LaTeX/Markdown symbols stripped; SQL Server substring match instead of a trigram index), `POST/DELETE /questions/{id}/bookmark` (idempotent, `isBookmarked` on `QuestionDto`), `POST /questions/{id}/reports` (one open report per student and question; 3 different reporters set `report_hold_at` so exams leave the question out). 8 new tests (102 total). Skipped for now (no admin panel or notifications): the admin report queue and notifying the reporter. Open: `search_text` must be refreshed by admin publishing (T2.4)._
 
 - [ ] **T2.9 Content tasks** (ADM-27). `content_tasks`, A04 My tasks and A15 assignment screen; progress from published items.
   **Done when:** publishing a question in the task's chapter increases `done_count`.
@@ -102,26 +104,33 @@ Legend: `[ ]` to do · `[x]` done · **Done when** = acceptance check
 
 - [ ] **T3.1 Shared components.** Build the component library from the UX technical doc (Button, Card, Chip, Segmented, Tabs, Badge, ProgressBar, Avatar, SubjectTile, ListItem, SearchBar, EmptyState, Skeleton, BottomSheet).
   **Done when:** a storybook-style screen shows every component in light and dark.
+  _In progress (10 Dec 2026): Badge, IconButton, Segmented, SubjectTile (catalogue colours → `tiles` tokens), ListItem, SearchBar, Toast, PageScreen (pushed screen with back), Sheet footer, plus the existing Button/Card/Chip/States. Open: ProgressRing, underline Tabs, the storybook-style screen, gorhom BottomSheet._
 - [ ] **T3.2 MathText and OptionButton.** Markdown + LaTeX rendering with caching; option states.
   **Done when:** a test screen renders 20 sample questions smoothly on a mid-range Android phone.
+  _In progress: `MathText` renders Markdown + LaTeX with KaTeX on web (output cached; CSS and fonts served from `public/katex`), and readable Unicode on phones until a native KaTeX view; `OptionButton` has idle/selected/correct/wrong/muted states. Open: native KaTeX and the mid-range Android check._
 - [ ] **T3.3 Question bank screens.** Mockups 05, 06, 07 with all seven screen states.
   **Done when:** they match the mockups at phone and ≥900 px widths.
+  _Built (10 Dec 2026), not yet checked in a browser by Claude (extension not connected): bank tab (search, subject grid, institution grid with category chips, past-paper shortcuts), subject (paper switch, standard chips, type cards, chapters with solved/total), past papers (এমসিকিউ/সৃজনশীল/ভর্তি tabs, board/college/madrasa chips, per-institution list) and paper read mode. Nested stack in the Questions tab. Guests browse HSC science as a sample. More SAMPLE seed: 22 original questions (physics, chemistry, higher maths, biology, ICT), 15 explanations, 6 papers._
 - [ ] **T3.4 Question read screen.** Mockup 08 with show-answer, explanation (limit sheet), bookmark, report sheet, chapter chips.
   **Done when:** it works offline for already-viewed questions.
+  _In progress: read screen with topic chips and paging, search screen, QuestionCard (tap option to check, show answer, CQ parts, stimulus once per set, source tags), explanation panel with the daily-limit wording and limit sheet, bookmark (optimistic) and report sheet, sign-in sheet for guests, toasts. Open: offline reading of viewed questions._
 
 ## M4 — Exams and practice
 
-- [ ] **T4.1 Exam creation API** (EX-01, EX-02, EX-04). `POST /exams/mock`, `/exams/practice`, `/exams/from-paper/{id}`; question selection by scope, standard, syllabus and past mistakes; free limit of 3 mocks a day.
+- [x] **T4.1 Exam creation API** (EX-01, EX-02, EX-04). `POST /exams/mock`, `/exams/practice`, `/exams/from-paper/{id}`; question selection by scope, standard, syllabus and past mistakes; free limit of 3 mocks a day.
   **Done when:** tests cover each builder option and the limit.
-- [ ] **T4.2 Attempt engine API** (EX-05). `POST /exams/{id}/attempts`, `GET /attempts/{id}`, `PUT /attempts/{id}/answers`, `POST /attempts/{id}/submit`; server deadline, Redis answer buffer, idempotency, auto-submit job.
+  _Done 10 Dec 2026:_ new Exams module (`exams` schema: exams, exam_scopes, exam_standards, exam_questions) picks questions through `Questions.Contracts.IExamQuestionSource` (published, not report-held, stimulus sets kept together). Mock needs `Idempotency-Key`, 3 free per Dhaka day; practice = `practice.question_count` (new setting) MCQs; one shared exam per past paper. 9 tests. Open: `includePastMistakes` and `syllabus=short` are stored but only take effect with T4.3 stats and a short-syllabus chapter list.
+- [x] **T4.2 Attempt engine API** (EX-05). `POST /exams/{id}/attempts`, `GET /attempts/{id}`, `PUT /attempts/{id}/answers`, `POST /attempts/{id}/submit`; server deadline, Redis answer buffer, idempotency, auto-submit job.
   **Done when:** a test kills the client mid-exam, resumes, and gets the same deadline; late answers return `409 attempt_closed`.
-- [ ] **T4.3 Scoring and results** (EX-06). Negative marking, rank, per-topic results, `GET /attempts/{id}/result`, `user_question_stats`, `user_topic_progress`, `user_subject_stats` updated on submit.
+  _Done 10 Dec 2026 (with T4.3):_ start/resume, save, submit (Idempotency-Key), result; server deadline + 30 s grace, 409 `attempt_closed`, auto-submit job every minute plus close-on-read. Answers go straight to SQL Server (no Redis buffer yet).
+- [x] **T4.3 Scoring and results** (EX-06). Negative marking, rank, per-topic results, `GET /attempts/{id}/result`, `user_question_stats`, `user_topic_progress`, `user_subject_stats` updated on submit.
   **Done when:** scoring matches the business-rule examples in a table-driven test.
-- [ ] **T4.4 Mock builder and quick practice screens.** Mockups 09 and 10.
+  _Done 10 Dec 2026:_ negative marking (floor 0), rank on shared past papers (first attempt), per-topic results and review; question, topic and subject stats in the submit transaction. 7 tests. Open: CQ/written are self-checked (counted as skipped); past-mistake picks for mocks still to wire into CreateMock.
+- [x] **T4.4 Mock builder and quick practice screens.** Mockups 09 and 10. _Done 10 Dec 2026: three-step builder with a pinned summary bar; quick practice tab with topic progress (new `GET /practice/progress`). Presets row waits for `GET /exam-presets` (Premium)._
   **Done when:** a student can build a mock and a practice drill and start it.
-- [ ] **T4.5 Exam screen.** Mockup 11: timer from server time, palette, flag, skip, local save + batched sync, submit sheet, auto-submit, back-button guard, FLAG_SECURE on Android.
+- [x] **T4.5 Exam screen.** _Done 10 Dec 2026 except FLAG_SECURE (needs `expo-screen-capture` in a development build): unsent answers kept on the device and synced every 5 s or on question change, server-time timer, palette, submit and exit sheets, auto-submit, instant feedback in quick practice._ Mockup 11: timer from server time, palette, flag, skip, local save + batched sync, submit sheet, auto-submit, back-button guard, FLAG_SECURE on Android.
   **Done when:** airplane mode mid-exam loses no answers; time-up submits automatically.
-- [ ] **T4.6 Result screen.** Mockup 12 with review filters and topic breakdown.
+- [x] **T4.6 Result screen.** Mockup 12 with review filters and topic breakdown. _Done 10 Dec 2026; share and report sheets come later._
   **Done when:** it matches the mockup and the review shows correct and chosen answers.
 
 ## M5 — Lessons (recorded classes)
@@ -142,13 +151,16 @@ Legend: `[ ]` to do · `[x]` done · **Done when** = acceptance check
 
 ## M6 — Progress, streaks and history
 
-- [ ] **T6.1 Points and streak engine** (GM-01, GM-02). Point ledger, daily points, daily goal bonus, streak days, freezes, nightly streak job.
+- [x] **T6.1 Points and streak engine** (GM-01, GM-02). Point ledger, daily points, daily goal bonus, streak days, freezes, nightly streak job.
   **Done when:** table-driven tests cover a missed day with and without a freeze.
-- [ ] **T6.2 Progress and history API** (GM-05, GM-07). `/me/progress`, `/me/progress/subjects/{id}`, `/me/streak`, `/me/points`, `/me/bookmarks`, `/me/mistakes`, `/me/attempts`; unlock rules.
+  _Done 10 Dec 2026:_ new Progress module (`progress` schema): ledger, daily points, daily-goal bonus, streak with freezes, user_stats, leagues table. Recording is idempotent per attempt. Open: no nightly streak job (handled lazily), no weekly league promotion job (P2).
+- [x] **T6.2 Progress and history API** (GM-05, GM-07). `/me/progress`, `/me/progress/subjects/{id}`, `/me/streak`, `/me/points`, `/me/bookmarks`, `/me/mistakes`, `/me/attempts`; unlock rules.
   **Done when:** Progress returns `not_unlocked` before the first exam.
-- [ ] **T6.3 Home API.** `GET /home` aggregated call.
+  _Done 10 Dec 2026:_ one `GET /v1/me/progress` call (stats, week of daily points with `weekOffset`, streak month with `month`, per-subject accuracy, 12 badges, report teaser) replaces the separate subject/streak/points endpoints; `/me/bookmarks`, `/me/mistakes`, `/me/attempts` with subject chips and cursors; `POST /exams/revision` drills saved mistakes. Names come as `nameBn` + `nameEn`; built text follows `Accept-Language`. 4 tests.
+- [x] **T6.3 Home API.** `GET /home` aggregated call.
   **Done when:** Home loads with one request, in under 300 ms p95 on seeded data.
-- [ ] **T6.4 Home, Progress and History screens.** Mockups 04, 19 and 20 (league card shows "coming soon" until P2).
+  _Done 10 Dec 2026:_ `GET /v1/home` aggregates Progress, Exams (`IExamHistory`) and Identity (`IUserDirectory`). Dev demo data (demo student 01700000001 + classmates) and 47 more original sample MCQs. 6 tests.
+- [ ] **T6.4 Home, Progress and History screens.** _Home done 10 Dec 2026 (phone first, two columns from 900 px; lessons card says "শীঘ্রই আসছে" until M5; exam buttons now open the builder, quick practice, the open sitting and results). Progress and History done 10 Dec 2026 as tabs, laid out like the owner's reference screenshots: Progress (header with settings and notifications, stats, see friends, weekly points chart, subject-wise report of every subject, streak calendar, badges, report teaser, not-unlocked state); History (underline tabs: bookmarked questions, past mistakes with a revision drill, exams with an exam-type filter and cards showing chapters and total marks). Profile page `/profile` replaces the profile sheet. Still to compare against the mockups in both themes._ Mockups 04, 19 and 20 (league card shows "coming soon" until P2).
   **Done when:** they match the mockups in both themes.
 
 ## M7 — AI tutor

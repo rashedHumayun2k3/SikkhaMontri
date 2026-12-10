@@ -12,8 +12,10 @@ import { useEffect, useState } from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { ApiError } from '@/api/http';
+import { useLanguageSync } from '@/api/language';
 import { useMe } from '@/api/queries';
-import '@/i18n'; // initialises Bangla text before any screen renders
+import { ToastHost } from '@/components/ui/Toast';
+import '@/i18n'; // initialises the text (Bangla by default) before any screen renders
 import { useAuth } from '@/store/auth';
 import { useSettings } from '@/store/settings';
 import { ThemeProvider, useTheme } from '@/theme/ThemeProvider';
@@ -65,6 +67,7 @@ function Gate() {
   const segments = useSegments();
   const router = useRouter();
   const me = useMe();
+  useLanguageSync();
 
   // Keep the stored session in step with the server (batch chosen on another device, account removed …).
   useEffect(() => {
@@ -92,6 +95,7 @@ function Gate() {
     <>
       <StatusBar style={name === 'dark' ? 'light' : 'dark'} />
       <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: colors.bg } }} />
+      <ToastHost />
     </>
   );
 }

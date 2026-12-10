@@ -7,7 +7,7 @@ import { Button } from './Button';
 import { Txt } from './Txt';
 
 /** Simple bottom sheet (the gorhom sheet replaces it with the component library in T3.1). */
-export function Sheet({ open, title, children, onClose }: { open: boolean; title: string; children: ReactNode; onClose: () => void }) {
+export function Sheet({ open, title, children, onClose, footer }: { open: boolean; title: string; children: ReactNode; onClose: () => void; footer?: ReactNode }) {
   const { colors, radius, space } = useTheme();
   const { t } = useI18n();
   const insets = useSafeAreaInsets();
@@ -18,7 +18,7 @@ export function Sheet({ open, title, children, onClose }: { open: boolean; title
         <View style={{ alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border }} />
         <Txt size="lg" weight="bold">{title}</Txt>
         {children}
-        <Button title={t('common.close')} variant="outline" onPress={onClose} block />
+        {footer ?? <Button title={t('common.close')} variant="outline" onPress={onClose} block />}
       </View>
     </Modal>
   );

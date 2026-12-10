@@ -1,4 +1,4 @@
-using System.Net;
+﻿using System.Net;
 using System.Net.Http.Json;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
@@ -61,7 +61,7 @@ public class QuestionBankTests(ApiFactory api)
         statement.Statements.Select(s => s.Numeral).Should().Equal("i", "ii", "iii");
         statement.Options.Single(o => o.IsCorrect == true).Label.Should().Be("kha");
 
-        var cq = all.Single(q => q.Type == "cq");
+        var cq = all.First(q => q.Type == "cq");
         cq.CqParts.Select(p => p.Part).Should().Equal("ka", "kha", "ga", "gha");
         cq.CqParts.Select(p => p.Kind).Should().Equal("knowledge", "comprehension", "application", "higher");
         cq.CqParts.Should().OnlyContain(p => p.Answer != null);
@@ -93,7 +93,7 @@ public class QuestionBankTests(ApiFactory api)
     {
         var (client, _) = await api.SignInAsync();
         var vectors = await List(client, "chapter=phys_1_2&limit=50");
-        vectors.Should().HaveCount(9); // question 13 is a draft
+        vectors.Should().HaveCount(42); // question 13 is a draft
         vectors.Should().NotContain(q => q.Body.Contains("খসড়া"));
 
         var first = vectors.Single(q => q.Body == "নিচের কোনটি ভেক্টর রাশি?");
@@ -115,21 +115,25 @@ public class QuestionBankTests(ApiFactory api)
         set.Select(q => q.Stimulus!.Id).Distinct().Should().ContainSingle();
         set.Select(q => q.StimulusOrder).Should().Equal(1, 2);
 
-        (await List(client, "subject=phys&standard=engineering&limit=50")).Should().HaveCount(3)
+        (await List(client, "subject=phys&standard=engineering&limit=50")).Should().HaveCount(13)
             .And.OnlyContain(q => q.Standards.Contains("engineering"));
         (await List(client, "chapter=phys_1_2&type=mcq_statement")).Should().ContainSingle();
         (await List(client, "subject=phys&difficulty=1&limit=50")).Should().OnlyContain(q => q.Difficulty == 1);
-        (await List(client, "subject=chem&standard=medical")).Should().ContainSingle();
+        (await List(client, "subject=chem&standard=medical")).Should().HaveCount(3);
     }
 
     [Fact]
     public async Task Source_tags_name_the_papers_a_question_appeared_in()
     {
         var (client, _) = await api.SignInAsync();
-        var dot = (await List(client, "chapter=phys_1_2&limit=50")).Single(q => q.Topic?.NameBn == "ডট গুণন");
+        // The first sample question on each topic (later sample questions sit in no paper).
+        static string First(long topic) => QuestionsSeed.Questions.Where(q => q.TopicId == topic).MinBy(q => q.Id)!.PublicId;
+        var dot = (await List(client, "chapter=phys_1_2&limit=50")).Single(q => q.Id == First(QuestionsSeed.TDot));
         dot.Sources.Select(s => s.Label).Should().Equal("বুয়েট ২৪-২৫"); // its unpublished 2024 paper is not a source tag
-        var flame = (await List(client, "chapter=chem_1_2")).Single(q => q.Topic?.NameBn == "শিখা পরীক্ষা");
-        flame.Sources.Should().BeEmpty();
+        var flame = (await List(client, "chapter=chem_1_2&limit=50")).Single(q => q.Id == First(QuestionsSeed.TFlame));
+        flame.Sources.Select(s => s.Label).Should().Equal("রাজশাহী ২০২৫");
+        var solubility = (await List(client, "chapter=chem_1_2&limit=50")).Single(q => q.Id == First(QuestionsSeed.TSolubility));
+        solubility.Sources.Should().BeEmpty(); // in no paper
     }
 
     [Fact]
@@ -147,8 +151,8 @@ public class QuestionBankTests(ApiFactory api)
             cursor = page.Meta.NextCursor;
             pages++;
         } while (cursor is not null);
-        pages.Should().Be(3);
-        ids.Should().HaveCount(9).And.OnlyHaveUniqueItems();
+        pages.Should().Be(11);
+        ids.Should().HaveCount(42).And.OnlyHaveUniqueItems();
     }
 
     [Fact]
@@ -210,12 +214,12 @@ public class QuestionBankTests(ApiFactory api)
     {
         var client = api.CreateClient();
         var subjects = (await client.GetFromJsonAsync<Envelope<SubjectsResponse>>("/v1/catalog/subjects?batchId=b_Hs27qK4m&group=science"))!.Data;
-        subjects.Subjects.Single(s => s.Code == "phys").QuestionCount.Should().Be(10);
-        subjects.Subjects.Single(s => s.Code == "chem").QuestionCount.Should().Be(2);
+        subjects.Subjects.Single(s => s.Code == "phys").QuestionCount.Should().Be(57);
+        subjects.Subjects.Single(s => s.Code == "chem").QuestionCount.Should().Be(18);
 
         var tree = (await client.GetFromJsonAsync<Envelope<SubjectTreeResponse>>("/v1/catalog/subjects/phys/tree"))!.Data;
         var vectors = tree.Papers[0].Chapters[1];
-        vectors.QuestionCount.Should().Be(9);
-        vectors.Topics.Single(t => t.NameBn == "ডট গুণন").QuestionCount.Should().Be(1);
+        vectors.QuestionCount.Should().Be(42);
+        vectors.Topics.Single(t => t.NameBn == "ডট গুণন").QuestionCount.Should().Be(3);
     }
 }

@@ -1,4 +1,5 @@
-import { toAsciiDigits, toBnDigits } from '@/i18n/format';
+import { currentLang } from '@/i18n';
+import { toAsciiDigits, toDigits, type Lang } from '@/i18n/format';
 
 /** "01712345678", "1712345678", "+8801712345678" → "1712345678" (the part after +880), or null if not a Bangladesh mobile. */
 export function localPart(input: string): string | null {
@@ -8,7 +9,7 @@ export function localPart(input: string): string | null {
   return /^1[3-9]\d{8}$/.test(d) ? d : null;
 }
 
-/** "+৮৮০ ১৭১২-৩৪৫৬৭৮" for display. */
-export function displayPhone(local: string): string {
-  return toBnDigits(`+880 ${local.slice(0, 4)}-${local.slice(4)}`);
+/** "+৮৮০ ১৭১২-৩৪৫৬৭৮" (Bangla) or "+880 1712-345678" (English) for display. */
+export function displayPhone(local: string, lang: Lang = currentLang()): string {
+  return toDigits(`+880 ${local.slice(0, 4)}-${local.slice(4)}`, lang);
 }

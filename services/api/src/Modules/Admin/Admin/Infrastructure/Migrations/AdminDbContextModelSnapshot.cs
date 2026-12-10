@@ -346,6 +346,15 @@ namespace SikkhaMontri.Modules.Admin.Infrastructure.Migrations
                             Key = "guest.question_sample",
                             UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
                             Value = "10"
+                        },
+                        new
+                        {
+                            Id = 32L,
+                            CreatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Description = "Questions in a quick-practice drill",
+                            Key = "practice.question_count",
+                            UpdatedAt = new DateTime(2026, 12, 9, 0, 0, 0, 0, DateTimeKind.Utc),
+                            Value = "10"
                         });
                 });
 #pragma warning restore 612, 618

@@ -2,8 +2,10 @@
 
 Dec 8, 2026 · @Humayun Rashed
 
-> **Owner decisions (9 Dec 2026).** The student app is **Bangla only**: no English option, no `en.json`, no English words in the UI
-> (loanwords in Bangla script: কোড, গুগল, এআই, এমবি), Bangla digits everywhere, catalogue names from `nameBn`.
+> **Owner decisions (10 Dec 2026, replacing the 9 Dec "Bangla only" rule).** The student app is **Bangla and English, Bangla by
+> default**. Bangla text keeps loanwords in Bangla script (কোড, গুগল, এআই, এমবি) and Bangla digits; English text uses 0–9.
+> Catalogue names come from `nameBn` or `nameEn` by language. The language switch is on the sign-in screens (বাংলা | English),
+> and on the profile page under App settings (language and theme).
 > **Phone first:** about 90% of students use phones, so every screen is designed and checked at 360–412 px first, then at ≥900 px.
 > Device storage uses Expo SecureStore (phones) and localStorage (web) behind `src/lib/storage.ts` instead of MMKV.
 
@@ -27,11 +29,21 @@ This document turns the 25 HTML mockups into build rules for the React Native ap
 
 navigation map · auth, 5 tabs, 3 full-screen flows
 
+> **Layout update (owner decision, 10 Dec 2026).** The phone layout follows the owner's reference screenshots (`mobile-Ui/`; layout
+> only, our own colours and artwork). The five tabs are **Home · Question bank · Exam · History · Progress**. Lessons and AI are
+> pages opened from Home's shortcut row (Lessons, Question bank, Exam, AI) and from the side rail. Home's top bar is streak ·
+> logo · avatar; the avatar opens the **Profile page** (`/profile`): photo, name, batch, "complete your profile", then one menu
+> (personal info, photo, history, upgrade, subscription, notifications, reported questions, support, about, terms, privacy,
+> app settings with language and theme, delete account, sign out). Exam and History use underline tabs as their top bar;
+> Exam opens on a "By subject" grid; the question bank keeps the search box on top, shows the subject grid and then the
+> institution grid on one page, with a pill at the bottom that jumps between them; Progress shows header and stats, see
+> friends, daily points, the subject-wise report (every subject, 0% until practised), then the streak calendar.
+
 Signed-out users see only the auth stack (guests can still browse the question bank and lessons). Each tab keeps its own back history, so switching tabs never loses place; the three full-screen flows hide the tab bar and return to where they were opened.
 
 ## Screen inventory
 
-Each mockup file becomes one Expo Router screen; routes in brackets take a parameter. API paths refer to the Backend API document.
+Each mockup file becomes one Expo Router screen; routes in brackets take a parameter. API paths refer to the Backend API document. The question bank screens (5–8) live in a stack inside the Questions tab, so the tab bar stays visible and the tab keeps its own history.
 
 | \#  | Screen         | Route                             | Mockup                 | Sign-in  | Main API calls                                                             |
 |-----|----------------|-----------------------------------|------------------------|----------|----------------------------------------------------------------------------|
@@ -40,21 +52,21 @@ Each mockup file becomes one Expo Router screen; routes in brackets take a param
 | 3   | Onboarding     | /(auth)/onboarding                | 03-onboarding.html     | Yes      | GET /catalog/levels, PUT /me/academic                                      |
 | 4   | Home           | /(tabs)/home                      | 04-home.html           | Yes      | GET /home (one aggregated call)                                            |
 | 5   | Question bank  | /(tabs)/questions                 | 05-question-bank.html  | Guest OK | GET /catalog/subjects, GET /institutions                                   |
-| 6   | Subject        | /subject/\[id\]                   | 06-subject.html        | Guest OK | GET /catalog/subjects/{id}/tree                                            |
-| 7   | Past papers    | /papers                           | 07-past-papers.html    | Guest OK | GET /papers                                                                |
-| 8   | Question read  | /questions/read                   | 08-question-read.html  | Guest OK | GET /questions, POST /questions/{id}/explanation                           |
+| 6   | Subject        | /questions/subject/\[code\]       | 06-subject.html        | Guest OK | GET /catalog/subjects/{id}/tree                                            |
+| 7   | Past papers    | /questions/papers (+ /\[id\])     | 07-past-papers.html    | Guest OK | GET /papers                                                                |
+| 8   | Question read  | /questions/read, /questions/search | 08-question-read.html  | Guest OK | GET /questions, POST /questions/{id}/explanation                           |
 | 9   | Mock builder   | /(tabs)/exam                      | 09-mock-builder.html   | Yes      | GET /exam-presets, POST /exams/mock                                        |
-| 10  | Quick practice | /practice/\[chapterId\]           | 10-quick-practice.html | Yes      | GET /practice/progress, POST /exams/practice                               |
+| 10  | Quick practice | /(tabs)/exam?mode=practice        | 10-quick-practice.html | Yes      | GET /practice/progress, POST /exams/practice                               |
 | 11  | Exam           | /exam/\[attemptId\] (full screen) | 11-exam.html           | Yes      | GET /attempts/{id}, PUT /attempts/{id}/answers, POST /attempts/{id}/submit |
 | 12  | Result         | /result/\[attemptId\]             | 12-exam-result.html    | Yes      | GET /attempts/{id}/result                                                  |
-| 13  | Lessons        | /(tabs)/lessons                   | 13-lessons.html        | Guest OK | GET /lessons                                                               |
+| 13  | Lessons        | /lessons                          | 13-lessons.html        | Guest OK | GET /lessons                                                               |
 | 14  | Routine        | /lessons/routine                  | 14-routine.html        | Yes      | GET /routine?week=                                                         |
 | 15  | Video player   | /class/\[id\] (full screen)       | 15-video-player.html   | Yes      | GET /classes/{id}/play, PUT /classes/{id}/progress                         |
-| 16  | AI chat        | /(tabs)/ai                        | 16-ai-chat.html        | Yes      | POST /ai/conversations/{id}/messages (streamed)                            |
+| 16  | AI chat        | /ai                               | 16-ai-chat.html        | Yes      | POST /ai/conversations/{id}/messages (streamed)                            |
 | 17  | AI Canvas      | /ai/canvas                        | 17-ai-canvas.html      | Yes      | POST /ai/canvas, GET /ai/canvas/gallery                                    |
 | 18  | Leaderboard    | /leaderboard                      | 18-leaderboard.html    | Yes      | GET /leagues/current                                                       |
-| 19  | Progress       | /progress                         | 19-progress.html       | Yes      | GET /me/progress                                                           |
-| 20  | History        | /history                          | 20-history.html        | Yes      | GET /me/bookmarks, GET /me/mistakes, GET /me/attempts                      |
+| 19  | Progress       | /(tabs)/progress                  | 19-progress.html       | Yes      | GET /me/progress                                                           |
+| 20  | History        | /(tabs)/history                   | 20-history.html        | Yes      | GET /me/bookmarks, GET /me/mistakes, GET /me/attempts                      |
 | 21  | Friends        | /friends                          | 21-friends.html        | Yes      | GET /friends, GET /feed                                                    |
 | 22  | Premium        | /premium (modal)                  | 22-premium.html        | Yes      | GET /plans, POST /orders                                                   |
 | 23  | Notifications  | /notifications                    | 23-notifications.html  | Yes      | GET /notifications                                                         |
@@ -177,6 +189,14 @@ These six behaviours carry the most risk; each is specified so the app and the A
 
 8.  Android: block screenshots during live exams (FLAG_SECURE).
 
+As built (T4.4–T4.6, 10 Dec 2026):
+
+- Quick practice is the second tab of the Exam screen (`/exam?mode=practice`), as in mockups 09 and 10, instead of a separate `/practice/[chapterId]` route. Home's buttons open `?mode=practice` and `?mode=mock`.
+- Local copy: answers not yet confirmed by the server are kept per attempt under `sm.exam.<attemptId>` through `src/lib/storage.ts` (localStorage on the web, SecureStore on phones) until MMKV arrives with the development build. Only unsent answers are stored, so the value stays small.
+- Quick practice sends each answer at once and shows the correct option from the save response (`feedback`); there is no timer and a checked answer is final.
+- The exam screen uses `beforeRemove` to ask before leaving; the result screen refreshes Home (points, streak, recent exams) and the practice list.
+- Not done yet: FLAG_SECURE (needs `expo-screen-capture` in a development build) and the admission presets row (needs `GET /exam-presets`, Premium).
+
 ### Video player
 
 - react-native-video (or expo-video) with HLS; the play URL is signed and expires after 2 hours, so it is fetched when the screen opens.
@@ -229,11 +249,17 @@ Push notifications carry one of these links; tapping opens the right screen even
 
 **Localisation**
 
-- All UI text lives in src/i18n/bn.json (i18next, Bangla only); no text is written inside components.
+- All UI text lives in src/i18n/bn.json and src/i18n/en.json (i18next, same keys, Bangla by default); no text is written inside components. `locales.test.ts` fails if a key or a {{placeholder}} is missing in either file, or if English text contains Bangla script.
 
-- Numbers, dates and durations go through one formatter that converts to Bangla digits when the language is Bangla (১২৩ not 123), and prints dates like ৮ ডিসেম্বর ২০২৬.
+- The language is kept in the settings store (`sm.settings` on the device) and in `/me/settings`. A device where the student never picked a language takes the account's language after sign-in; a language picked on the device is saved to the account. Changing language refetches every query, because the API builds some text (exam titles, history headings, problem titles) in the `Accept-Language` it receives.
 
-- Question content is not translated; it is shown as stored.
+- Catalogue names go through `useI18n().name(x)` (nameEn in English, nameBn otherwise), loose pairs through `pick(bn, en)`, and subject tiles through `glyph(subject)` (English initial in place of a Bangla letter). Option and creative-part letters are ক খ গ ঘ in Bangla and A B C D in English.
+
+- English plurals: use i18next `_one` / `_other` keys with `count` where a count can be 1 (streak days, "N more exams"), otherwise a count-neutral wording ("Marks: 1", "Freezes left: 1").
+
+- Numbers, dates and durations go through one formatter that converts to Bangla digits when the language is Bangla (১২৩ not 123), and prints dates like ৮ ডিসেম্বর ২০২৬ (8 December 2026 in English).
+
+- Question content and source-paper titles are not translated; they are shown as stored.
 
 - Bundle Hind Siliguri (400, 500, 600, 700) with the app so Bangla never falls back to a system font.
 

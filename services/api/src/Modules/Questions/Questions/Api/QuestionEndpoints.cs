@@ -1,4 +1,4 @@
-using Microsoft.AspNetCore.Builder;
+﻿using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
 using SikkhaMontri.BuildingBlocks.Http;
@@ -20,6 +20,18 @@ public static class QuestionEndpoints
             })
             .WithName("GetQuestions")
             .WithSummary("Published questions by subject, chapter, topic, standard, type or difficulty; answers only with includeAnswers=true.")
+            .Produces<ApiResponse<IReadOnlyList<QuestionDto>>>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        // Registered before /questions/{id} so "search" is never read as an id.
+        g.MapGet("/questions/search", async ([AsParameters] SearchQuery query, SearchQuestions useCase, CancellationToken ct) =>
+            {
+                var (items, next) = await useCase.HandleAsync(query, ct);
+                return Results.Ok(ApiResponse.Of(items, next));
+            })
+            .WithName("SearchQuestions")
+            .WithSummary("Text search across published questions (q, Bangla-aware); every word must match. Optional subject filter.")
             .Produces<ApiResponse<IReadOnlyList<QuestionDto>>>()
             .ProducesProblem(StatusCodes.Status400BadRequest)
             .ProducesProblem(StatusCodes.Status404NotFound);
@@ -57,6 +69,56 @@ public static class QuestionEndpoints
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status404NotFound)
             .ProducesProblem(StatusCodes.Status429TooManyRequests);
+
+        auth.MapPost("/questions/{id}/bookmark", async (string id, SetBookmark useCase, CancellationToken ct) =>
+            {
+                await useCase.HandleAsync(id, bookmarked: true, ct);
+                return Results.NoContent();
+            })
+            .WithName("AddBookmark")
+            .WithSummary("Bookmark a question (idempotent).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        auth.MapDelete("/questions/{id}/bookmark", async (string id, SetBookmark useCase, CancellationToken ct) =>
+            {
+                await useCase.HandleAsync(id, bookmarked: false, ct);
+                return Results.NoContent();
+            })
+            .WithName("RemoveBookmark")
+            .WithSummary("Remove a bookmark (idempotent).")
+            .Produces(StatusCodes.Status204NoContent)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        auth.MapGet("/me/bookmarks", async (string? subject, string? cursor, int? limit, GetBookmarks useCase, CancellationToken ct) =>
+            {
+                var (data, next) = await useCase.HandleAsync(subject, cursor, limit, ct);
+                return Results.Ok(ApiResponse.Of(data, next));
+            })
+            .WithTags("History")
+            .WithName("GetMyBookmarks")
+            .WithSummary("Bookmarked questions, newest first, with answers and subject counts.")
+            .Produces<ApiResponse<BookmarksDto>>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
+
+        auth.MapPost("/questions/{id}/reports", async (string id, ReportQuestionRequest body, ReportQuestion useCase, CancellationToken ct) =>
+            {
+                var (report, created) = await useCase.HandleAsync(id, body, ct);
+                return created
+                    ? Results.Created($"/v1/questions/{id}", ApiResponse.Of(report))
+                    : Results.Ok(ApiResponse.Of(report));
+            })
+            .WithName("ReportQuestion")
+            .WithSummary("Report a question with a reason and optional note; reporting again while one is open returns the open report.")
+            .Produces<ApiResponse<QuestionReportDto>>(StatusCodes.Status201Created)
+            .Produces<ApiResponse<QuestionReportDto>>()
+            .ProducesProblem(StatusCodes.Status400BadRequest)
+            .ProducesProblem(StatusCodes.Status401Unauthorized)
+            .ProducesProblem(StatusCodes.Status404NotFound);
 
         return app;
     }

@@ -4,6 +4,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Options;
 using SikkhaMontri.BuildingBlocks.Persistence;
+using SikkhaMontri.Modules.Identity.Application;
 using SikkhaMontri.Modules.Identity.Application.Auth;
 using SikkhaMontri.Modules.Identity.Application.Me;
 using SikkhaMontri.Modules.Identity.Infrastructure;
@@ -46,6 +47,8 @@ public static class IdentityModule
         else services.AddSingleton<IGoogleTokenVerifier, GoogleTokenVerifier>();
 
         services.AddScoped<UserProvisioning>();
+        services.AddScoped<SikkhaMontri.Modules.Identity.Application.Dev.DemoAccounts>();
+        services.AddScoped<SikkhaMontri.Modules.Identity.Contracts.IUserDirectory, UserDirectory>();
         services.AddScoped<SessionIssuer>();
         services.AddScoped<SendOtp>();
         services.AddScoped<VerifyOtp>();

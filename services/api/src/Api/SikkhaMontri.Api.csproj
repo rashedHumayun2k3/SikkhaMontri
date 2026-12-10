@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk.Web">
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
   <!-- Main API host: wires the modules together. Business logic lives in the modules. -->
   <PropertyGroup>
     <UserSecretsId>sikkhamontri-api</UserSecretsId>
@@ -13,6 +13,8 @@
     <ProjectReference Include="..\Modules\Catalogue\Catalogue\SikkhaMontri.Modules.Catalogue.csproj" />
     <ProjectReference Include="..\Modules\Identity\Identity\SikkhaMontri.Modules.Identity.csproj" />
     <ProjectReference Include="..\Modules\Questions\Questions\SikkhaMontri.Modules.Questions.csproj" />
+    <ProjectReference Include="..\Modules\Exams\Exams\SikkhaMontri.Modules.Exams.csproj" />
+    <ProjectReference Include="..\Modules\Progress\Progress\SikkhaMontri.Modules.Progress.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Hangfire.AspNetCore" />

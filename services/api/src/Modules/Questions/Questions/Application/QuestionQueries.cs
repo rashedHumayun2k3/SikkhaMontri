@@ -1,4 +1,4 @@
-using System.Text;
+﻿using System.Text;
 using Microsoft.EntityFrameworkCore;
 using SikkhaMontri.BuildingBlocks.Errors;
 using SikkhaMontri.BuildingBlocks.Security;
@@ -17,7 +17,7 @@ public sealed record QuestionDto(
     string Id, string Type, int Version, string Body, StimulusDto? Stimulus, int? StimulusOrder,
     IReadOnlyList<OptionDto> Options, IReadOnlyList<StatementDto> Statements, IReadOnlyList<CqPartDto> CqParts, string? Answer,
     int Difficulty, decimal Marks, NodeRef Subject, NodeRef? Chapter, NodeRef? Topic, IReadOnlyList<string> Standards,
-    IReadOnlyList<SourceTagDto> Sources, ExplanationStateDto? Explanation = null);
+    IReadOnlyList<SourceTagDto> Sources, ExplanationStateDto? Explanation = null, bool? IsBookmarked = null);
 
 public sealed record StimulusDto(string Id, string Body);
 public sealed record OptionDto(string Label, string Body, bool? IsCorrect);
@@ -82,6 +82,10 @@ public sealed class QuestionMapper(QuestionsDbContext db, ICatalogueApi catalogu
 
         // Explanation state only for signed-in students (guests must sign in to unlock).
         var explanations = current.IsAuthenticated ? await quota.StatesAsync(current.PublicId, ids, ct) : null;
+        var bookmarked = current.IsAuthenticated
+            ? (await db.Bookmarks.AsNoTracking().Where(b => b.UserPublicId == current.PublicId && ids.Contains(b.QuestionId))
+                .Select(b => b.QuestionId).ToListAsync(ct)).ToHashSet()
+            : null;
 
         var list = new List<QuestionDto>(questions.Count);
         foreach (var q in questions)
@@ -106,7 +110,8 @@ public sealed class QuestionMapper(QuestionsDbContext db, ICatalogueApi catalogu
                     .Select(s => new SourceTagDto(s.PublicId, SourceLabel(s.InstitutionId is { } i && names.Institutions.TryGetValue(i, out var inst) ? inst : null,
                         s.Year, s.SessionLabel)))
                     .ToList(),
-                explanations?.GetValueOrDefault(q.Id)));
+                explanations?.GetValueOrDefault(q.Id),
+                bookmarked?.Contains(q.Id)));
         }
         return list;
     }
